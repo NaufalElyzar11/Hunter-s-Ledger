@@ -11,6 +11,7 @@ import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { MONSTER_TABS, SectionTabs } from "../components/SectionTabs";
 import { formatLevelRanges, freqLabel } from "../lib/format";
+import { MonsterIcon, RegionIcon } from "../components/GameIcon";
 
 const LEVELS = [1, 2, 3, 4, 5, 6, 7];
 
@@ -224,7 +225,6 @@ export function GuidingLandsPage() {
     <div className="stack-lg">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 6 / GUIDING LANDS PLANNER</p>
           <h1>Guiding Lands Planner</h1>
           <p className="journal-subtitle">
             Atur level 6 region, lihat monster apa yang muncul di tiap level (Normal dan Tempered), dan dapatkan target
@@ -293,7 +293,10 @@ export function GuidingLandsPage() {
                 return (
                   <div key={r.region} className="region-card">
                     <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                      <strong>{r.label}</strong>
+                      <strong className="with-icon">
+                        <RegionIcon region={r.region} size={38} />
+                        {r.label}
+                      </strong>
                       {needsUnlock ? (
                         <span className={`badge ${r.unlocked_in_progress ? "badge-moss" : ""}`}>
                           {r.unlocked_in_progress ? "Terbuka" : "Belum dicentang"}
@@ -408,7 +411,10 @@ export function GuidingLandsPage() {
                       {plan.regions.map((r) => (
                         <tr key={r.region}>
                           <td data-label="Region">
-                            <strong>{r.region}</strong>
+                            <strong className="with-icon">
+                              <RegionIcon region={r.region} size={26} />
+                              {r.region}
+                            </strong>
                           </td>
                           <td data-label="Sekarang" className="mono">
                             Lv {r.current_level}
@@ -513,7 +519,10 @@ export function GuidingLandsPage() {
                     <ul className="spawn-list">
                       {levelEntry.monsters.map((m) => (
                         <li key={`${m.name}-${m.tempered}`} className="spawn-row">
-                          <Link to={`/monsters/${m.slug}`}>{m.name}</Link>
+                          <Link to={`/monsters/${m.slug}`} className="with-icon">
+                            <MonsterIcon slug={m.slug} size={30} />
+                            {m.name}
+                          </Link>
                           <span className="row-wrap" style={{ gap: "0.35rem" }}>
                             {m.tempered ? <span className="badge badge-ochre">Tempered</span> : <span className="badge">Normal</span>}
                             <span className="badge">{freqLabel(m.freq)}</span>
@@ -534,7 +543,8 @@ export function GuidingLandsPage() {
                       <span className="step-detail">Tidak ada monster eksklusif.</span>
                     ) : (
                       matrix.exclusive_monsters.map((m) => (
-                        <Link key={m.slug} to={`/monsters/${m.slug}`} className="chip-button">
+                        <Link key={m.slug} to={`/monsters/${m.slug}`} className="chip-button monster-chip">
+                          <MonsterIcon slug={m.slug} size={28} />
                           {m.name}
                         </Link>
                       ))
@@ -576,7 +586,10 @@ export function GuidingLandsPage() {
                           Array.from(m.regions.entries()).map(([region, lv]) => (
                             <tr key={`${m.name}-${region}`}>
                               <td data-label="Monster">
-                                <Link to={`/monsters/${m.slug}`}>{m.name}</Link>
+                                <Link to={`/monsters/${m.slug}`} className="with-icon">
+                                  <MonsterIcon slug={m.slug} size={26} />
+                                  {m.name}
+                                </Link>
                               </td>
                               <td data-label="Region">{region}</td>
                               <td data-label="Normal" className="mono">

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
+import { ArmorIcon, ElementIcon, ItemIcon, WeaponIcon } from "../components/GameIcon";
 
 type BrowseTab = "materials" | "charms" | "weapons" | "armors";
 
@@ -76,7 +77,6 @@ export function CraftingBrowsePage() {
     <div className="stack-md">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 1 &amp; 2 / MATERIAL &amp; POHON CRAFTING</p>
           <h1>Crafting &amp; Material</h1>
           <p className="journal-subtitle">
             Cek sumber farming tercepat suatu material, atau telusuri pohon upgrade Charm, Senjata, dan Armor beserta
@@ -199,17 +199,20 @@ export function CraftingBrowsePage() {
           }
         />
       ) : (
-        <div className="card-grid">
+        <div className="card-grid deal-in" key={tab}>
           {tab === "charms" &&
-            items.map((c) => (
+            items.map((c, i) => (
               <Link
                 key={String(c.id)}
                 to={`/charms/${String(c.slug)}`}
-                className="paper-card stack-sm"
-                style={{ textDecoration: "none", color: "inherit" }}
+                className="paper-card stack-sm tile-lift"
+                style={{ textDecoration: "none", color: "inherit", "--deal-i": i } as React.CSSProperties}
               >
                 <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <strong style={{ color: "var(--accent-guild)" }}>{String(c.name).replace(/\s+I$/, "")}</strong>
+                  <strong className="with-icon" style={{ color: "var(--accent-guild)" }}>
+                    <ArmorIcon part="charm" size={32} />
+                    {String(c.name).replace(/\s+I$/, "")}
+                  </strong>
                   <span className="badge badge-ochre mono">Lv 1-{String(c.max_levels)}</span>
                 </div>
                 <div style={{ fontSize: "var(--text-sm)", color: "var(--ink-secondary)" }}>
@@ -219,10 +222,11 @@ export function CraftingBrowsePage() {
             ))}
 
           {tab === "materials" &&
-            items.map((m) => (
-              <div key={String(m.id)} className="paper-card stack-sm">
+            items.map((m, i) => (
+              <div key={String(m.id)} className="paper-card stack-sm" style={{ "--deal-i": i } as React.CSSProperties}>
                 <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <Link to={`/items/${String(m.slug)}`} style={{ fontWeight: 700 }}>
+                  <Link to={`/items/${String(m.slug)}`} className="with-icon" style={{ fontWeight: 700 }}>
+                    <ItemIcon slug={String(m.slug)} size={36} />
                     {String(m.name)}
                   </Link>
                   <span className="badge mono">R{String(m.rarity ?? "?")}</span>
@@ -246,22 +250,26 @@ export function CraftingBrowsePage() {
             ))}
 
           {tab === "weapons" &&
-            items.map((w) => (
+            items.map((w, i) => (
               <Link
                 key={String(w.id)}
                 to={`/weapons/${String(w.slug)}`}
-                className="paper-card stack-sm"
-                style={{ textDecoration: "none", color: "inherit" }}
+                className="paper-card stack-sm tile-lift"
+                style={{ textDecoration: "none", color: "inherit", "--deal-i": i } as React.CSSProperties}
               >
                 <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <strong style={{ color: "var(--accent-guild)" }}>{String(w.name)}</strong>
+                  <strong className="with-icon" style={{ color: "var(--accent-guild)" }}>
+                    <WeaponIcon type={String(w.weapon_type)} size={34} />
+                    {String(w.name)}
+                  </strong>
                   <span className="badge mono">R{String(w.rarity ?? "?")}</span>
                 </div>
                 <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
                   <span>ATK {String(w.attack ?? "-")}</span>
                   <span>AFF {String(w.affinity ?? 0)}%</span>
                   {w.element1 ? (
-                    <span className="badge badge-ochre">
+                    <span className="badge badge-ochre with-icon" style={{ gap: "0.3rem" }}>
+                      <ElementIcon element={String(w.element1)} size={14} />
                       {String(w.element1)} {String(w.element1_attack ?? "")}
                     </span>
                   ) : null}
@@ -275,15 +283,18 @@ export function CraftingBrowsePage() {
             ))}
 
           {tab === "armors" &&
-            items.map((a) => (
+            items.map((a, i) => (
               <Link
                 key={String(a.id)}
                 to={`/armors/${String(a.slug)}`}
-                className="paper-card stack-sm"
-                style={{ textDecoration: "none", color: "inherit" }}
+                className="paper-card stack-sm tile-lift"
+                style={{ textDecoration: "none", color: "inherit", "--deal-i": i } as React.CSSProperties}
               >
                 <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <strong style={{ color: "var(--accent-guild)" }}>{String(a.name)}</strong>
+                  <strong className="with-icon" style={{ color: "var(--accent-guild)" }}>
+                    <ArmorIcon part={String(a.armor_type)} size={32} />
+                    {String(a.name)}
+                  </strong>
                   <span className="badge mono">
                     {String(a.rank || "R" + String(a.rarity))} · {String(a.armor_type)}
                   </span>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api, type ItemFarmingPlan } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "./StateView";
+import { ItemIcon, MonsterIcon } from "./GameIcon";
 
 export function MaterialDrawer() {
   const { drawerStack, popMaterialDrawer, closeMaterialDrawer, bumpWishlist, showToast } = useLedger();
@@ -86,7 +87,10 @@ export function MaterialDrawer() {
               <span className="badge badge-ochre">Detail Material</span>
               {data?.item.rarity ? <span className="badge mono">Rarity {data.item.rarity}</span> : null}
             </div>
-            <h2 style={{ fontSize: "1.35rem" }}>{data?.item.name ?? current.label}</h2>
+            <h2 className="with-icon" style={{ fontSize: "1.35rem", gap: "0.6rem" }}>
+              <ItemIcon slug={current.slug} size={40} />
+              {data?.item.name ?? current.label}
+            </h2>
           </div>
           <button type="button" className="btn btn-compact" onClick={closeMaterialDrawer} aria-label="Tutup panel material">
             Tutup
@@ -195,6 +199,7 @@ export function MaterialDrawer() {
                                 style={{ padding: 0, minHeight: "32px", color: "var(--accent-guild)", textDecoration: "underline" }}
                                 onClick={() => openMonster(r.monster_slug)}
                               >
+                                <MonsterIcon slug={r.monster_slug} size={28} />
                                 {r.monster_name}
                               </button>
                             </td>

@@ -4,6 +4,19 @@ import { api, type CalcReferenceResponse, type CalcWeapon } from "../lib/api";
 import { computeCalc } from "../lib/calc";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
+import { WeaponIcon } from "../components/GameIcon";
+import { useCountUp } from "../lib/motion";
+
+/** A result number that rolls to its new value, like a tally in the hunter's notes. */
+function Rolling({ value, digits = 0, suffix = "" }: { value: number; digits?: number; suffix?: string }) {
+  const shown = useCountUp(value);
+  return (
+    <strong className="mono">
+      {shown.toLocaleString("id-ID", { maximumFractionDigits: digits, minimumFractionDigits: digits })}
+      {suffix}
+    </strong>
+  );
+}
 
 function fmt(v: number, digits = 1): string {
   return v.toLocaleString("id-ID", { maximumFractionDigits: digits });
@@ -145,7 +158,6 @@ export function CalculatorPage() {
       <SectionTabs label="Bagian Build" tabs={BUILD_TABS} />
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">BUILD / KALKULATOR</p>
           <h1>Kalkulator Affinity</h1>
           <p className="journal-subtitle">
             Hitung Affinity total dan Effective Raw dari senjata dan skill. Angka tiap level skill diambil dari deskripsi
@@ -191,8 +203,11 @@ export function CalculatorPage() {
                   </div>
                 ) : null}
                 {weaponName ? (
-                  <p style={{ margin: 0, fontSize: "var(--text-sm)" }}>
-                    Dipakai: <strong>{weaponName}</strong>
+                  <p className="with-icon" style={{ margin: 0, fontSize: "var(--text-sm)" }}>
+                    <WeaponIcon type={weaponType} size={34} />
+                    <span>
+                      Dipakai: <strong>{weaponName}</strong>
+                    </span>
                   </p>
                 ) : null}
                 <div className="calc-fields">
@@ -348,7 +363,7 @@ export function CalculatorPage() {
               <div className="calc-stats">
                 <div className="calc-stat">
                   <span className="step-detail">Affinity</span>
-                  <strong className="mono">{fmt(result.affinity, 0)}%</strong>
+                  <Rolling value={result.affinity} suffix="%" />
                 </div>
                 <div className="calc-stat">
                   <span className="step-detail">Damage critical</span>
@@ -356,11 +371,11 @@ export function CalculatorPage() {
                 </div>
                 <div className="calc-stat">
                   <span className="step-detail">True Raw total</span>
-                  <strong className="mono">{fmt(result.totalTrueRaw, 0)}</strong>
+                  <Rolling value={result.totalTrueRaw} />
                 </div>
                 <div className="calc-stat">
                   <span className="step-detail">Effective Raw</span>
-                  <strong className="mono">{fmt(result.effectiveRaw)}</strong>
+                  <Rolling value={result.effectiveRaw} digits={1} />
                 </div>
               </div>
               <p className="step-detail" style={{ margin: 0 }}>

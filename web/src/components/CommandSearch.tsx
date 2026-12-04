@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, type SearchHit } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
+import { ArmorIcon, ItemIcon, MonsterIcon, RegionIcon, UiIcon, WeaponIcon } from "./GameIcon";
 
 const FILTER_TABS = [
   { id: "", label: "Semua" },
@@ -54,6 +55,41 @@ function routeForHit(hit: SearchHit): string | null {
       return `/decorations?deco=${encodeURIComponent(hit.slug)}`;
     default:
       return null;
+  }
+}
+
+const BUILD_PREFIX: Record<string, string> = {
+  gs: "great-sword", ls: "long-sword", sns: "sword-and-shield", db: "dual-blades", hammer: "hammer",
+  hh: "hunting-horn", lance: "lance", gl: "gunlance", sa: "switch-axe", cb: "charge-blade",
+  ig: "insect-glaive", lbg: "light-bowgun", hbg: "heavy-bowgun", bow: "bow",
+};
+
+function HitIcon({ hit }: { hit: SearchHit }) {
+  switch (hit.entity_type) {
+    case "item":
+      return <ItemIcon slug={hit.slug} size={34} />;
+    case "monster":
+      return <MonsterIcon slug={hit.slug} size={36} />;
+    case "charm":
+      return <ArmorIcon part="charm" size={34} />;
+    case "playbook":
+      return <WeaponIcon type={hit.slug} size={34} />;
+    case "build":
+      return <WeaponIcon type={BUILD_PREFIX[hit.slug.split("-")[0]] ?? ""} size={34} />;
+    case "gl_region":
+      return <RegionIcon region={String(hit.entity_id)} size={34} />;
+    case "weapon":
+      return <WeaponIcon type={/^Weapon - ([a-z-]+)/.exec(hit.subtitle)?.[1] ?? ""} size={34} />;
+    case "armor":
+      return <ArmorIcon part={/^Armor \((\w+)\)/.exec(hit.subtitle)?.[1] ?? ""} size={34} />;
+    case "decoration":
+      return (
+        <span className="gi-socket" style={{ "--gi-size": "34px" } as React.CSSProperties} aria-hidden="true">
+          <UiIcon name="decoration_2" size={22} />
+        </span>
+      );
+    default:
+      return <ItemIcon slug="" size={34} />;
   }
 }
 
@@ -276,10 +312,15 @@ export function CommandSearch() {
                   onMouseMove={() => { if (activeIndex !== idx) setActiveIndex(idx); }}
                   onClick={() => openHit(hit)}
                 >
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, color: "var(--ink-primary)" }}>{hit.title}</div>
-                    <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{hit.subtitle}</div>
-                  </div>
+                  <span className="with-icon" style={{ minWidth: 0 }}>
+                    <HitIcon hit={hit} />
+                    <span style={{ minWidth: 0 }}>
+                      <span style={{ display: "block", fontWeight: 700, color: "var(--ink-primary)" }}>{hit.title}</span>
+                      <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                        {hit.subtitle}
+                      </span>
+                    </span>
+                  </span>
                   <div className="row-wrap" style={{ flexShrink: 0 }}>
                     {hit.rank_tag ? <span className="badge badge-ochre mono">{hit.rank_tag}</span> : null}
                     <span className="badge">{typeLabel(hit.entity_type)}</span>

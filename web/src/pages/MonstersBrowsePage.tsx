@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { MONSTER_TABS, SectionTabs } from "../components/SectionTabs";
+import { ElementIcon, MonsterIcon } from "../components/GameIcon";
 
 interface MonsterListItem {
   id: number;
@@ -19,7 +20,7 @@ interface MonsterListItem {
   dragon: number | null;
 }
 
-function topWeaknesses(m: MonsterListItem): string[] {
+function topWeaknesses(m: MonsterListItem): Array<[string, number]> {
   const elems: Array<[string, number]> = [
     ["Fire", m.fire ?? 0],
     ["Water", m.water ?? 0],
@@ -29,7 +30,7 @@ function topWeaknesses(m: MonsterListItem): string[] {
   ];
   const best = Math.max(...elems.map((e) => e[1]));
   if (best <= 0) return [];
-  return elems.filter((e) => e[1] === best).map(([name, stars]) => `${name} ${stars}*`);
+  return elems.filter((e) => e[1] === best);
 }
 
 export function MonstersBrowsePage() {
@@ -58,7 +59,6 @@ export function MonstersBrowsePage() {
     <div className="stack-md">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 6 / MID-HUNT MONSTER CHEAT SHEET</p>
           <h1>Ensiklopedia Monster</h1>
           <p className="journal-subtitle">
             Buka lembar taktis monster untuk cek kelemahan elemen per fase, Hitzone &amp; Tenderize (WEX), imunitas Trap,
@@ -111,33 +111,33 @@ export function MonstersBrowsePage() {
           }
         />
       ) : (
-        <div className="card-grid">
-          {items.map((m) => {
+        <div className="card-grid deal-in">
+          {items.map((m, i) => {
             const weak = topWeaknesses(m);
             const capturable = m.pitfall_trap === 1 || m.shock_trap === 1;
             return (
               <Link
                 key={m.id}
                 to={`/monsters/${m.slug}`}
-                className="paper-card stack-sm"
-                style={{ textDecoration: "none", color: "inherit" }}
+                className="paper-card monster-tile tile-lift"
+                style={{ "--deal-i": i } as React.CSSProperties}
               >
-                <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                  <strong style={{ color: "var(--accent-guild)" }}>{m.name}</strong>
-                  <span className={capturable ? "badge badge-moss" : "badge badge-accent"}>
-                    {capturable ? "Capture" : "Slay Only"}
-                  </span>
-                </div>
-                <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.ecology}</div>
-                {weak.length > 0 ? (
-                  <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
-                    {weak.map((w) => (
-                      <span key={w} className="badge badge-ochre">
-                        Lemah: {w}
+                <MonsterIcon slug={m.slug} size={64} />
+                <span className="monster-tile-body">
+                  <span className="monster-tile-name">{m.name}</span>
+                  <span className="monster-tile-eco">{m.ecology}</span>
+                  <span className="row-wrap" style={{ gap: "0.35rem" }}>
+                    {weak.map(([el, stars]) => (
+                      <span key={el} className="badge badge-ochre with-icon" style={{ gap: "0.3rem" }}>
+                        <ElementIcon element={el} size={14} />
+                        Lemah {el} {"★".repeat(stars)}
                       </span>
                     ))}
-                  </div>
-                ) : null}
+                    <span className={capturable ? "badge badge-moss" : "badge badge-accent"}>
+                      {capturable ? "Capture" : "Slay Only"}
+                    </span>
+                  </span>
+                </span>
               </Link>
             );
           })}

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, type ItemFarmingPlan } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
+import { ItemIcon, MonsterIcon } from "../components/GameIcon";
 
 export function ItemDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -52,9 +53,12 @@ export function ItemDetailPage() {
       <section className="journal-header">
         <div>
           <p className="journal-kicker">
-            <Link to="/crafting?tab=materials">CRAFTING &amp; MATERIAL</Link> / RARITY {data.item.rarity ?? "?"}
+            <Link to="/crafting?tab=materials">Crafting / Material</Link> / Rarity {data.item.rarity ?? "?"}
           </p>
-          <h1>{data.item.name}</h1>
+          <h1 className="with-icon" style={{ gap: "0.75rem" }}>
+            <ItemIcon slug={data.item.slug} size={56} />
+            {data.item.name}
+          </h1>
           {data.item.description ? <p className="journal-subtitle">{data.item.description}</p> : null}
         </div>
 
@@ -159,7 +163,8 @@ export function ItemDetailPage() {
                 {data.monster_rewards.map((r, idx) => (
                   <tr key={`${r.monster_id}-${r.rank}-${r.condition}-${idx}`}>
                     <td>
-                      <Link to={`/monsters/${r.monster_slug}`} style={{ fontWeight: 700 }}>
+                      <Link to={`/monsters/${r.monster_slug}`} className="with-icon" style={{ fontWeight: 700 }}>
+                        <MonsterIcon slug={r.monster_slug} size={30} />
                         {r.monster_name}
                       </Link>
                     </td>

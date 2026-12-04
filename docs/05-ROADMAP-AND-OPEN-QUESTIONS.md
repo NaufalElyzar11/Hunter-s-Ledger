@@ -1,6 +1,6 @@
 # Roadmap Implementasi dan Keputusan Final
 
-Status: Disepakati (v1.0) - Fase 0 sampai Fase 4 selesai (per 5 Desember 2026)
+Status: Disepakati (v1.0) - Fase 0 sampai Fase 5 selesai (per 5 Desember 2026)
 
 ## 0. Status Implementasi
 
@@ -11,6 +11,7 @@ Status: Disepakati (v1.0) - Fase 0 sampai Fase 4 selesai (per 5 Desember 2026)
 | Fase 2 | Selesai | Pohon prasyarat unlock (Guiding Lands, MR Cap, 20 Mantle/Booster dasar dan +, Botanical Research, Palico Gadgets + Tailraider Signal, Clutch Claw), Canteen 114 bahan + pencari skill Felyne, Guiding Lands Planner (matriks spawn Lv 1-7 enam region, batas total level, target level dari Wishlist), referensi augment (material augment senjata Rarity 10-12 per level + resep augment armor). |
 | Fase 3 | Selesai | Build & Progresi (F3) dan Playbook Senjata (F5) untuk 14 senjata. Batch 1: Great Sword, Long Sword, Sword & Shield, Dual Blades, Hammer. Batch 2: Hunting Horn, Lance, Gunlance (Normal/Long/Wide/Slaplance), Switch Axe, Charge Blade (SAED/Savage Axe), Insect Glaive. Batch 3: Light Bowgun (Rapid Fire, Elemental), Heavy Bowgun (Spread, Pierce, Normal, Elemental), Bow (Elemental Charge Step, Power Coating). Total 155 build (Low Rank, High Rank, Awal MR sampai Endgame, Anti-Fatalis, Anti-Alatreon Fire/Ice Active, Frostcraft GS), toggle Deco Meta vs Budget, alur transisi per senjata, swap dekorasi monster khusus, tombol "Jadikan Target Build", 32 arketipe dengan combo per situasi dan notasi Xbox/PS/PC, serta halaman Farming Dekorasi (peluang tiap jewel per feystone, kotak ungu investigasi, quest, dan Melding Ticket). |
 | Fase 4 | Selesai | Kalkulator Affinity dan Effective Raw (`/calculator`, bisa diisi dari build), referensi threshold skill (teks in-game), backup dan restore data pribadi ke JSON, mode install PWA. |
+| Fase 5 | Selesai | Tampilan: tema gelap ala menu game (kulit, kayu, kuningan), font judul Grenze, potret monster dan ikon item/senjata/armor/elemen/region, gerak ekspresif dengan dukungan reduced motion. Detail di `DESIGN.md` v2.0. |
 
 Catatan data augment senjata: tabel per rarity mengikuti wiki Fextralife sebagai acuan utama dan dicek silang dengan GameLeap. Selisih antar sumber (6 sel) ditampilkan di aplikasi pada bagian "Selisih antar sumber"; layar Smithy tetap acuan akhir karena sebagian sumber menyebut jumlah material bisa berbeda antar senjata.
 
@@ -31,11 +32,17 @@ Catatan Fase 4:
 - Backup (`GET /api/backup`, `POST /api/backup/restore`, panel di Beranda): satu file JSON berisi 7 tabel `user.db`. Restore divalidasi (format, versi, kolom) dan dijalankan dalam satu transaksi; data sebelumnya selalu disalin dulu ke `storage/backups/sebelum-restore-<waktu>.json`.
 - PWA: manifest, ikon, dan service worker di `web/public/`. Service worker hanya menyimpan tampilan aplikasi dan file build; data `/api` selalu diambil langsung dari server. Pemasangan penuh hanya bisa di alamat `localhost` (PC). Dari HP lewat alamat Wi-Fi `http://`, browser tidak menganggap halaman aman sehingga hanya bisa dibuat pintasan "Tambahkan ke Layar Utama".
 
+Catatan Fase 5:
+- Gambar diambil dari set gambar MHWorldData (lisensi MIT, commit yang sama dengan `game.db`), bukan dari scraping wiki: ID monster dan item di set itu sama persis dengan `game.db`, jadi tidak ada pencocokan nama yang bisa salah, dan semua file tersimpan lokal agar tetap offline. `scripts/assets/build_images.py` menulis ke `web/public/img/` beserta `manifest.json` (87 potret monster 256px, ikon untuk 1336 item dalam 372 file SVG yang diwarnai sesuai `icon_color` di game, 14 jenis senjata, 8 bagian armor, 44 ikon UI, 5 region).
+- Belum ada gambar di dataset: potret Frostfang Barioth, Furious Rajang, Raging Brachydios, Alatreon, dan Fatalis; ikon region Tundra; ikon 3 item telur. Semuanya memakai lambang pengganti, bukan gambar lain.
+- Service worker menyimpan `/img/` dengan strategi cache-first (cache `hl-assets-v2`, maksimal 600 file); `manifest.json` gambar selalu diambil dari server.
+- Stempel checkbox dipicu oleh kotak yang disentuh pengguna (atribut `data-stamp`), karena kotak baru tercentang setelah server menyimpan; tidak pernah berjalan saat halaman dimuat.
+
 Cara membangun ulang `guides.db` dari file `data/curated/` tanpa dataset mentah: `npm run etl:guides`.
 
 ## 1. Roadmap Pengembangan Bertahap
 
-Pengembangan dibagi menjadi lima fase terukur agar aplikasi sudah bisa langsung dipakai bermain di PC maupun HP (Wi-Fi lokal) sejak Fase 1 selesai, sambil melengkapi konten kurasi seluruh tahap progresi (Low Rank sampai Fatalis) dan seluruh 14 senjata secara sistematis.
+Pengembangan dibagi menjadi enam fase terukur (Fase 0 sampai Fase 5) agar aplikasi sudah bisa langsung dipakai bermain di PC maupun HP (Wi-Fi lokal) sejak Fase 1 selesai, sambil melengkapi konten kurasi seluruh tahap progresi (Low Rank sampai Fatalis) dan seluruh 14 senjata secara sistematis.
 
 ### Fase 0: Fondasi Data dan ETL
 Target keluaran:
@@ -71,6 +78,12 @@ Target keluaran:
 - Panduan farming dekorasi (selesai di Fase 3).
 - Kalkulator cepat Affinity dan Effective Raw serta referensi threshold skill (selesai; angka numerik Guard dan Evade Window belum ada sumber valid).
 - Ekspor/impor backup `user.db` ke JSON dan mode install PWA (selesai; pemasangan penuh hanya di PC lewat `localhost`).
+
+### Fase 5: Tampilan dan Gambar (Selesai)
+Target keluaran:
+- Tema gelap ala menu game sesuai pilihan pengguna, dengan kontras WCAG AA yang dihitung ulang.
+- Potret monster dan ikon dari dataset MHWorldData, tersimpan lokal.
+- Gerak ekspresif (transisi halaman, kartu, potret, stempel checkbox, angka bergulir) yang mati otomatis di mode reduced motion.
 
 ## 2. Risiko Teknis dan Mitigasi
 

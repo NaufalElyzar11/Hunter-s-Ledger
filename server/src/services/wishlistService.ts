@@ -38,6 +38,8 @@ export interface HuntSessionGroup {
   group_type: "guiding_lands" | "monster_hunt" | "melder_or_other";
   group_title: string;
   detail: string;
+  /** Set for monster_hunt groups so the UI can show the monster's portrait. */
+  monster_slug?: string;
   materials: Array<{
     item_id: number;
     item_slug: string;
@@ -115,6 +117,7 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
   group_type: HuntSessionGroup["group_type"];
   group_title: string;
   detail: string;
+  monster_slug?: string;
 } {
   const glGather = gameDb
     .prepare("SELECT region, node_type FROM guides.gl_gathering WHERE item_id = ?")
@@ -130,7 +133,7 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
 
   const topReward = gameDb
     .prepare(
-      `SELECT m.id AS monster_id, m.name AS monster_name, mr.rank, mr.condition, mr.percentage
+      `SELECT m.id AS monster_id, m.name AS monster_name, m.slug AS monster_slug, mr.rank, mr.condition, mr.percentage
        FROM monster_rewards mr
        JOIN monsters m ON m.id = mr.monster_id
        WHERE mr.item_id = ?
@@ -138,7 +141,7 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
        LIMIT 1`
     )
     .get(itemId) as
-    | { monster_id: number; monster_name: string; rank: string; condition: string; percentage: number }
+    | { monster_id: number; monster_name: string; monster_slug: string; rank: string; condition: string; percentage: number }
     | undefined;
 
   if (topReward) {
@@ -158,6 +161,7 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
     return {
       key: `hunt:${topReward.rank}:${topReward.monster_name}`,
       group_type: "monster_hunt",
+      monster_slug: topReward.monster_slug,
       group_title: `Hunt ${topReward.rank}: ${topReward.monster_name}`,
       detail: `Peluang terbaik ${topReward.percentage}% (${topReward.condition}).`,
     };
@@ -246,6 +250,7 @@ export function getWishlistSummary(gameDb: DatabaseSync, userDb: DatabaseSync) {
         group_type: cls.group_type,
         group_title: cls.group_title,
         detail: cls.detail,
+        ...(cls.monster_slug ? { monster_slug: cls.monster_slug } : {}),
         materials: [entry],
       });
     }

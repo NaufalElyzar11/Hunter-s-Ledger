@@ -1,0 +1,453 @@
+/*
+ * Game imagery and motion (Fase 5). Signature moment: embers rising behind a floating monster portrait.
+ * Everything else moves only to answer the hunter (opening a page, ticking a box, pressing a plate).
+ */
+
+/* ---------- Icons ---------- */
+.gi-socket {
+  --gi-size: 30px;
+  width: var(--gi-size);
+  height: var(--gi-size);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3A2D21, #1D1610 72%);
+  box-shadow: inset 0 0 0 1px rgba(211, 172, 98, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  vertical-align: middle;
+}
+
+.gi-socket-square {
+  border-radius: 4px;
+}
+
+.gi-socket img {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.gi-socket-empty::after {
+  content: "";
+  width: 28%;
+  height: 28%;
+  transform: rotate(45deg);
+  border: 1px solid rgba(211, 172, 98, 0.5);
+}
+
+.gi-ui {
+  display: inline-block;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
+
+.gi-medallion {
+  --gi-size: 40px;
+  width: var(--gi-size);
+  height: var(--gi-size);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #3B2C1F, #150F0B 75%);
+  box-shadow: 0 0 0 1.5px var(--accent-deep), 0 0 0 3px rgba(0, 0, 0, 0.5), inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+  color: var(--accent-guild);
+}
+
+.gi-medallion img {
+  width: 112%;
+  height: 112%;
+  object-fit: contain;
+}
+
+.gi-crest {
+  color: var(--accent-guild);
+}
+
+/* Inline icon + label pairs */
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* ---------- Monster portrait (hero) ---------- */
+.monster-portrait {
+  --portrait-size: 260px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shift-x: 0px;
+  --shift-y: 0px;
+  position: relative;
+  width: calc(var(--portrait-size) * 1.35);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+  isolation: isolate;
+}
+
+.ember-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.monster-portrait-halo {
+  position: absolute;
+  inset: 12%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(232, 160, 90, 0.28), rgba(211, 172, 98, 0.08) 45%, transparent 68%);
+  animation: halo-breathe 5.5s ease-in-out infinite;
+}
+
+.monster-portrait-halo::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid rgba(211, 172, 98, 0.35);
+  box-shadow: 0 0 0 8px rgba(211, 172, 98, 0.04), 0 0 0 9px rgba(211, 172, 98, 0.18);
+  animation: ring-turn 40s linear infinite;
+  border-style: dashed;
+}
+
+.monster-portrait-art {
+  position: relative;
+  z-index: 1;
+  width: var(--portrait-size);
+  max-width: 78%;
+  transform: translate3d(var(--shift-x), var(--shift-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 380ms var(--ease-out);
+  animation: portrait-float 6s ease-in-out infinite;
+}
+
+.monster-portrait-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(232, 160, 90, 0.18));
+  animation: portrait-reveal 900ms var(--ease-out) both;
+}
+
+.monster-portrait-fallback {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  color: var(--accent-guild);
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    translate: 0 -5px;
+  }
+  50% {
+    translate: 0 7px;
+  }
+}
+
+@keyframes portrait-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(16px);
+    filter: brightness(0.2) drop-shadow(0 0 0 transparent);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Page entrance: one orchestrated sequence per page ---------- */
+.page-enter > * > * {
+  animation: section-rise 560ms var(--ease-out) both;
+}
+
+.page-enter > * > *:nth-child(1) { animation-delay: 0ms; }
+.page-enter > * > *:nth-child(2) { animation-delay: 70ms; }
+.page-enter > * > *:nth-child(3) { animation-delay: 140ms; }
+.page-enter > * > *:nth-child(4) { animation-delay: 210ms; }
+.page-enter > * > *:nth-child(5) { animation-delay: 280ms; }
+.page-enter > * > *:nth-child(6) { animation-delay: 340ms; }
+.page-enter > * > *:nth-child(n + 7) { animation-delay: 400ms; }
+
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Grids of cards deal in one after another, like cards laid on a table. */
+.deal-in > * {
+  animation: card-deal 520ms var(--ease-out) both;
+  animation-delay: calc(min(var(--deal-i, 0), 14) * 40ms + 120ms);
+}
+
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-0.6deg) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Responses to the hunter ---------- */
+
+/* Checkbox stamp: plays when a box the hunter touched turns checked (see installCheckboxStamp), never on page load. */
+input[type="checkbox"][data-stamp]:checked {
+  animation: stamp-ring 520ms var(--ease-out);
+}
+
+input[type="checkbox"][data-stamp]:checked::before {
+  animation: stamp-press 320ms var(--ease-spring);
+}
+
+@keyframes stamp-press {
+  0% {
+    transform: scale(2.2) rotate(-18deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.9) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes stamp-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(140, 196, 140, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(140, 196, 140, 0);
+  }
+}
+
+/* Brass plate sheen on the primary action */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 248, 225, 0.55), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  animation: plate-sheen 700ms var(--ease-out);
+}
+
+@keyframes plate-sheen {
+  to {
+    left: 130%;
+  }
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Lifting tiles (monsters, playbooks, weapon pickers) */
+.tile-lift {
+  transition: transform 220ms var(--ease-out), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.tile-lift:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-deep);
+  box-shadow: var(--shadow-panel), 0 14px 28px -16px rgba(232, 160, 90, 0.35);
+}
+
+.tile-lift:hover .gi-medallion {
+  box-shadow: 0 0 0 1.5px var(--accent-guild), 0 0 18px rgba(232, 160, 90, 0.45), inset 0 -6px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating layers open with a short settle */
+.command-dialog {
+  animation: dialog-in 260ms var(--ease-out);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Hero layouts ---------- */
+.hero-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1.5rem 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse 60% 90% at 78% 55%, rgba(232, 130, 70, 0.16), transparent 70%),
+    linear-gradient(180deg, #241A13, #17110D),
+    var(--grain);
+  box-shadow: var(--shadow-panel);
+}
+
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(211, 172, 98, 0.22);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: var(--text-display);
+  line-height: 1;
+}
+
+.hero-lede {
+  color: var(--ink-secondary);
+  max-width: 52ch;
+}
+
+.hero-figure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.hero-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: -1.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.hero-caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .hero-band {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem 1.1rem;
+  }
+
+  .hero-figure {
+    order: -1;
+  }
+
+  .hero-figure .monster-portrait {
+    --portrait-size: 160px !important;
+  }
+}
+
+/* ---------- Reduced motion: everything holds still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .monster-portrait-art {
+    transform: none !important;
+  }
+}
+
+/* Monster list tiles */
+.monster-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.monster-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.monster-tile-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--accent-bright);
+  line-height: 1.15;
+}
+
+.monster-tile-eco {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.monster-tile:hover .monster-tile-name {
+  color: var(--ink-primary);
+}

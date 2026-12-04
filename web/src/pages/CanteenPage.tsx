@@ -211,7 +211,6 @@ export function CanteenPage() {
     <div className="stack-lg">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 4 / CANTEEN SELIANA &amp; ASTERA</p>
           <h1>Canteen &amp; Felyne Skill</h1>
           <p className="journal-subtitle">
             Pilih skill Felyne yang dibutuhkan, lalu lihat 6 bahan yang tepat dari bahan yang sudah kamu buka. Bahan yang

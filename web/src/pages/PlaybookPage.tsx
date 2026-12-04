@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, type ComboStep, type PlaybookIndexResponse, type PlaybookResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
+import { WeaponIcon } from "../components/GameIcon";
 
 const POSITION_LABEL: Record<string, string> = {
   stick: "Menempel",
@@ -66,7 +67,6 @@ function PlaybookIndex() {
     <div className="stack-lg">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 5 / WEAPON PLAYBOOK</p>
           <h1>Playbook Senjata</h1>
           <p className="journal-subtitle">
             Arketipe tiap senjata, posisi tempur, komitmen animasi, Clutch Claw, dan combo per situasi. Notasi tombol
@@ -79,14 +79,22 @@ function PlaybookIndex() {
       ) : !data ? (
         <LoadingState message="Memuat daftar playbook..." />
       ) : (
-        <div className="card-grid">
-          {data.weapons.map((w) =>
+        <div className="card-grid deal-in">
+          {data.weapons.map((w, i) =>
             w.available ? (
-              <Link key={w.key} to={`/playbook/${w.key}`} className="paper-card stack-sm playbook-tile">
-                <strong>{w.label}</strong>
+              <Link
+                key={w.key}
+                to={`/playbook/${w.key}`}
+                className="paper-card stack-sm playbook-tile tile-lift"
+                style={{ "--deal-i": i } as React.CSSProperties}
+              >
+                <strong className="with-icon playbook-tile-title">
+                  <WeaponIcon type={w.key} size={48} round />
+                  {w.label}
+                </strong>
                 <span className="step-detail">{w.summary}</span>
                 <span className="mono" style={{ fontSize: "var(--text-xs)" }}>
-                  {w.archetypes.map((a) => a.name).join(" · ")}
+                  {w.archetypes.map((a) => a.name).join(", ")}
                 </span>
               </Link>
             ) : (
@@ -143,7 +151,10 @@ function PlaybookDetail({ weapon }: { weapon: string }) {
             </Link>{" "}
             / {data?.label ?? weapon}
           </p>
-          <h1>{data?.label ?? "Playbook"}</h1>
+          <h1 className="with-icon" style={{ gap: "0.75rem" }}>
+            <WeaponIcon type={weapon} size={52} round />
+            {data?.label ?? "Playbook"}
+          </h1>
           {data ? <p className="journal-subtitle">{data.summary}</p> : null}
         </div>
         <span className="mono" style={{ fontSize: "var(--text-sm)", fontWeight: 600 }}>

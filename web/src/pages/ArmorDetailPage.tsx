@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, type ArmorDetailResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
+import { ArmorIcon, ItemIcon } from "../components/GameIcon";
 
 export function ArmorDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -52,9 +53,12 @@ export function ArmorDetailPage() {
       <section className="journal-header">
         <div>
           <p className="journal-kicker">
-            <Link to="/crafting?tab=armors">CRAFTING &amp; ARMOR</Link> / {a.rank || "BASE"} / {a.armor_type.toUpperCase()}
+            <Link to="/crafting?tab=armors">Crafting / Armor</Link> / {a.rank || "Base"} / {a.armor_type}
           </p>
-          <h1>{a.name}</h1>
+          <h1 className="with-icon" style={{ gap: "0.75rem" }}>
+            <ArmorIcon part={a.armor_type} size={48} />
+            {a.name}
+          </h1>
           <div className="row-wrap mono" style={{ marginTop: "0.5rem", fontSize: "var(--text-sm)" }}>
             <span className="badge">Rarity {a.rarity ?? "?"}</span>
             <span className="badge">
@@ -89,12 +93,15 @@ export function ArmorDetailPage() {
               className="material-row"
               onClick={() => openMaterialDrawer(m.item_slug, m.item_name)}
             >
-              <div>
+              <span className="with-icon" style={{ minWidth: 0 }}>
+                <ItemIcon slug={m.item_slug} size={34} />
+                <div style={{ minWidth: 0 }}>
                 <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
                   {m.item_name}
                 </div>
                 <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-              </div>
+                </div>
+              </span>
               <span className="badge badge-ochre mono">x{m.quantity}</span>
             </button>
           ))}

@@ -4,6 +4,7 @@ import { api, type WeaponTreeResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { AmmoTable } from "../components/AmmoTable";
+import { ItemIcon, WeaponIcon } from "../components/GameIcon";
 
 export function WeaponDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -59,10 +60,13 @@ export function WeaponDetailPage() {
       <section className="journal-header">
         <div>
           <p className="journal-kicker">
-            <Link to="/crafting?tab=weapons">CRAFTING &amp; SENJATA</Link> / {w.weapon_type.toUpperCase()} / RARITY{" "}
+            <Link to="/crafting?tab=weapons">Crafting / Senjata</Link> / {w.weapon_type} / Rarity{" "}
             {w.rarity ?? "?"}
           </p>
-          <h1>{w.name}</h1>
+          <h1 className="with-icon" style={{ gap: "0.75rem" }}>
+            <WeaponIcon type={w.weapon_type} size={52} />
+            {w.name}
+          </h1>
           <div className="row-wrap mono" style={{ marginTop: "0.5rem", fontSize: "var(--text-sm)" }}>
             <span className="badge">ATK {w.attack ?? "-"}</span>
             <span className="badge">Affinity {w.affinity ?? 0}%</span>
@@ -139,12 +143,15 @@ export function WeaponDetailPage() {
                 className="material-row"
                 onClick={() => openMaterialDrawer(m.item_slug, m.item_name)}
               >
-                <div style={{ minWidth: 0 }}>
+                <span className="with-icon" style={{ minWidth: 0 }}>
+                  <ItemIcon slug={m.item_slug} size={34} />
+                  <div style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
                     {m.item_name}
                   </div>
                   <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                </div>
+                  </div>
+                </span>
                 <span className="badge badge-ochre mono">x{m.total_quantity}</span>
               </button>
             ))

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, type CharmTreeResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
+import { ArmorIcon, ItemIcon } from "../components/GameIcon";
 
 export function CharmDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -68,9 +69,12 @@ export function CharmDetailPage() {
       <section className="journal-header">
         <div>
           <p className="journal-kicker">
-            <Link to="/crafting?tab=charms">CRAFTING &amp; CHARM</Link> / LV 1 SAMPAI LV {data.max_level}
+            <Link to="/crafting?tab=charms">Crafting / Charm</Link> / Lv 1 sampai Lv {data.max_level}
           </p>
-          <h1>{data.family_name}</h1>
+          <h1 className="with-icon" style={{ gap: "0.75rem" }}>
+            <ArmorIcon part="charm" size={48} />
+            {data.family_name}
+          </h1>
           <p className="journal-subtitle">
             Pilih level yang sudah kamu miliki sekarang dan target level yang ingin dicapai. Klik material mana saja
             untuk melihat lokasi dan cara farming tercepat di panel samping.
@@ -157,14 +161,17 @@ export function CharmDetailPage() {
                 className="material-row"
                 onClick={() => openMaterialDrawer(m.item_slug, m.item_name)}
               >
-                <div style={{ minWidth: 0 }}>
+                <span className="with-icon" style={{ minWidth: 0 }}>
+                  <ItemIcon slug={m.item_slug} size={34} />
+                  <div style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
                     {m.item_name}
                   </div>
                   <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
                     {m.source_hint} · Dipakai di Lv {m.needed_at_levels.join(", ")}
                   </div>
-                </div>
+                  </div>
+                </span>
                 <span className="badge badge-ochre mono">x{m.total_quantity}</span>
               </button>
             ))}
@@ -205,12 +212,15 @@ export function CharmDetailPage() {
                     className="material-row"
                     onClick={() => openMaterialDrawer(m.item_slug, m.item_name)}
                   >
-                    <div>
+                    <span className="with-icon" style={{ minWidth: 0 }}>
+                      <ItemIcon slug={m.item_slug} size={34} />
+                      <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
                         {m.item_name}
                       </div>
                       <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                    </div>
+                      </div>
+                    </span>
                     <span className="badge mono">x{m.quantity}</span>
                   </button>
                 ))}

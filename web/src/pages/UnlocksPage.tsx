@@ -276,7 +276,6 @@ export function UnlocksPage() {
     <div className="stack-lg">
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 4 / NAVIGATOR SYARAT UNLOCK</p>
           <h1>Pohon Prasyarat Unlock</h1>
           <p className="journal-subtitle">
             Urutan quest untuk membuka region Guiding Lands, batas Master Rank, seluruh Mantle dan Booster beserta versi +,

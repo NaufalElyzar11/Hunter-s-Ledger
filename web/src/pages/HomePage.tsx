@@ -5,6 +5,30 @@ import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { QrCode } from "../components/QrCode";
 import { DataAppPanel } from "../components/DataAppPanel";
+import { ItemIcon, MonsterIcon, MonsterPortrait, RegionIcon } from "../components/GameIcon";
+import { loadImageManifest } from "../lib/images";
+
+/** Same monster all day, a new one tomorrow: picks among large monsters that have a portrait. */
+function useFeaturedMonster(preferred: { slug: string; name: string } | null) {
+  const [daily, setDaily] = useState<{ slug: string; name: string } | null>(null);
+  useEffect(() => {
+    if (preferred) return;
+    let alive = true;
+    Promise.all([api.browseMonsters("large", ""), loadImageManifest()])
+      .then(([res, m]) => {
+        const pool = res.items.filter((x: { slug: string }) => m.monsters[x.slug]);
+        if (!alive || pool.length === 0) return;
+        const day = Math.floor(Date.now() / 86_400_000);
+        const pick = pool[day % pool.length] as { slug: string; name: string };
+        setDaily({ slug: pick.slug, name: pick.name });
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [preferred]);
+  return preferred ?? daily;
+}
 
 const SHORTCUTS = [
   { label: "Rathian Mantle", to: "/items/rathian-mantle" },
@@ -78,6 +102,12 @@ export function HomePage() {
     await updateHunterMr(parsed);
   };
 
+  const targetGroup = wishlist?.hunt_plan.find((g) => g.group_type === "monster_hunt" && g.monster_slug);
+  const targetMonster = targetGroup?.monster_slug
+    ? { slug: targetGroup.monster_slug, name: targetGroup.group_title.replace(/^Hunt (LR|HR|MR): /, "") }
+    : null;
+  const featured = useFeaturedMonster(targetMonster);
+
   const lanInterfaces =
     health?.lan_interfaces ?? (health?.lan_urls ?? []).map((url) => ({ url, name: "", virtual: false }));
   const primaryLan = lanInterfaces.filter((i) => !i.virtual);
@@ -85,65 +115,55 @@ export function HomePage() {
 
   return (
     <div className="stack-lg">
-      <section className="journal-header">
-        <div>
-          <p className="journal-kicker">CATATAN LAPANGAN LOKAL / MONSTER HUNTER WORLD: ICEBORNE</p>
-          <h1>Meja Persiapan Berburu</h1>
-          <p className="journal-subtitle">
+      <section className="hero-band" aria-labelledby="home-title">
+        <div className="hero-copy">
+          <h1 id="home-title" className="hero-title">
+            Meja Persiapan Berburu
+          </h1>
+          <p className="hero-lede">
             Cari sumber material tercepat, cek pohon upgrade equipment tanpa buka banyak tab, dan pantau daftar belanja
             farming yang sinkron antara PC dan HP.
           </p>
-        </div>
-
-        <form onSubmit={handleSaveMr} className="row-wrap" aria-label="Profil Master Rank">
-          <label htmlFor="hunter-mr-input" style={{ fontSize: "var(--text-sm)", fontWeight: 600 }}>
-            MR Saat Ini:
-          </label>
-          <input
-            id="hunter-mr-input"
-            type="number"
-            min={1}
-            max={999}
-            className="field-input mono"
-            style={{ width: "86px" }}
-            value={mrDraft}
-            onChange={(e) => setMrDraft(e.target.value)}
-          />
-          <button type="submit" className="btn btn-compact">
-            Simpan
+          <button type="button" className="hero-search" onClick={() => setSearchOpen(true)}>
+            <span>Cari material, charm, senjata, armor, atau monster</span>
+            <span className="keycap desktop-only">Ctrl+K</span>
           </button>
-        </form>
-      </section>
-
-      {/* Primary Focal Point: Instant Search Bar */}
-      <section className="paper-card stack-sm" aria-label="Pencarian Cepat">
-        <button
-          type="button"
-          className="field-input"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            textAlign: "left",
-            minHeight: "52px",
-            backgroundColor: "var(--bg-canvas)",
-            borderColor: "var(--accent-guild)",
-          }}
-          onClick={() => setSearchOpen(true)}
-        >
-          <span style={{ color: "var(--ink-secondary)" }}>
-            Cari material, charm, senjata, armor, atau monster (contoh: rathian mantle, charm es, alatreon)...
-          </span>
-          <span className="keycap desktop-only">Ctrl+K</span>
-        </button>
-
-        <div className="row-wrap" style={{ paddingTop: "0.2rem" }}>
-          <span style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)", fontWeight: 600 }}>Pintasan cepat:</span>
-          {SHORTCUTS.map((s) => (
-            <Link key={s.to} to={s.to} className="btn btn-compact" style={{ fontSize: "var(--text-xs)" }}>
-              {s.label}
-            </Link>
-          ))}
+          <div className="row-wrap" style={{ gap: "0.4rem" }}>
+            {SHORTCUTS.map((s) => (
+              <Link key={s.to} to={s.to} className="chip-button" style={{ minHeight: "38px", fontSize: "var(--text-xs)" }}>
+                {s.label}
+              </Link>
+            ))}
+          </div>
+          <form onSubmit={handleSaveMr} className="row-wrap" aria-label="Profil Master Rank">
+            <label htmlFor="hunter-mr-input" style={{ fontSize: "var(--text-sm)", fontWeight: 600 }}>
+              MR saat ini
+            </label>
+            <input
+              id="hunter-mr-input"
+              type="number"
+              min={1}
+              max={999}
+              className="field-input mono"
+              style={{ width: "86px" }}
+              value={mrDraft}
+              onChange={(e) => setMrDraft(e.target.value)}
+            />
+            <button type="submit" className="btn btn-compact">
+              Simpan
+            </button>
+          </form>
+        </div>
+        <div className="hero-figure">
+          <MonsterPortrait slug={featured?.slug ?? null} name={featured?.name ?? "Monster"} size={250} />
+          {featured ? (
+            <p className="hero-caption">
+              {targetMonster ? "Target buruan berikutnya" : "Monster hari ini"}
+              <Link to={`/monsters/${featured.slug}`} style={{ textDecoration: "none" }}>
+                <strong>{featured.name}</strong>
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -231,12 +251,17 @@ export function HomePage() {
                         }}
                         onClick={() => openMaterialDrawer(m.item_slug, m.item_name)}
                       >
-                        <div>
-                          <div style={{ fontWeight: 700, color: "var(--ink-primary)", textDecoration: "underline" }}>
-                            {m.item_name}
-                          </div>
-                          <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                        </div>
+                        <span className="with-icon">
+                          <ItemIcon slug={m.item_slug} size={34} />
+                          <span>
+                            <span style={{ display: "block", fontWeight: 700, color: "var(--ink-primary)", textDecoration: "underline" }}>
+                              {m.item_name}
+                            </span>
+                            <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                              {m.source_hint}
+                            </span>
+                          </span>
+                        </span>
                       </button>
 
                       <div className="row-wrap">
@@ -292,7 +317,14 @@ export function HomePage() {
                 wishlist.hunt_plan.map((group) => (
                   <div key={group.group_title} className="inset-panel stack-sm">
                     <div className="row-wrap" style={{ justifyContent: "space-between" }}>
-                      <strong>{group.group_title}</strong>
+                      <span className="with-icon">
+                        {group.monster_slug ? (
+                          <MonsterIcon slug={group.monster_slug} size={40} />
+                        ) : group.group_type === "guiding_lands" ? (
+                          <RegionIcon region={group.group_title.replace("Guiding Lands: ", "").replace(" Region", "")} size={36} />
+                        ) : null}
+                        <strong>{group.group_title}</strong>
+                      </span>
                       <span className="badge badge-ochre mono">{group.materials.length} item</span>
                     </div>
                     <p style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{group.detail}</p>
@@ -304,7 +336,10 @@ export function HomePage() {
                           className="material-row"
                           onClick={() => openMaterialDrawer(item.item_slug, item.item_name)}
                         >
-                          <span style={{ fontWeight: 600 }}>{item.item_name}</span>
+                          <span className="with-icon" style={{ fontWeight: 600 }}>
+                            <ItemIcon slug={item.item_slug} size={28} />
+                            {item.item_name}
+                          </span>
                           <span className="badge badge-accent mono">Kurang {item.remaining_qty}</span>
                         </button>
                       ))}

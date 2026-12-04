@@ -4,6 +4,7 @@ import { api, type MonsterDetailResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { formatLevelRanges } from "../lib/format";
+import { ElementIcon, ItemIcon, MonsterPortrait, RegionIcon } from "../components/GameIcon";
 
 type DamageFilter = "all" | "cut" | "impact" | "shot";
 
@@ -68,22 +69,26 @@ export function MonsterDetailPage() {
 
   return (
     <div className="stack-lg">
-      <section className="journal-header">
-        <div>
+      <section className="hero-band" aria-labelledby="monster-title">
+        <div className="hero-copy">
           <p className="journal-kicker">
-            <Link to="/monsters">ENSIKLOPEDIA MONSTER</Link> / {m.ecology.toUpperCase()}
+            <Link to="/monsters">Ensiklopedia monster</Link> / {m.ecology}
           </p>
-          <h1>{m.name}</h1>
-          {m.description ? <p className="journal-subtitle">{m.description}</p> : null}
+          <h1 id="monster-title" className="hero-title">
+            {m.name}
+          </h1>
+          {m.description ? <p className="hero-lede">{m.description}</p> : null}
+          <div className="row-wrap">
+            <span className={m.capturable ? "badge badge-moss" : "badge badge-accent"}>
+              {m.capturable ? "Bisa di-Capture (Trap Aktif)" : "Imun Trap (Slay Only)"}
+            </span>
+            {data.ailments?.roar ? <span className="badge badge-ochre">Roar: {String(data.ailments.roar)}</span> : null}
+            {data.ailments?.wind ? <span className="badge">Wind: {String(data.ailments.wind)}</span> : null}
+            {data.ailments?.tremor ? <span className="badge">Tremor: {String(data.ailments.tremor)}</span> : null}
+          </div>
         </div>
-
-        <div className="row-wrap">
-          <span className={m.capturable ? "badge badge-moss" : "badge badge-accent"}>
-            {m.capturable ? "Bisa di-Capture (Trap Aktif)" : "Imun Trap (Slay Only)"}
-          </span>
-          {data.ailments?.roar ? <span className="badge badge-ochre">Roar: {String(data.ailments.roar)}</span> : null}
-          {data.ailments?.wind ? <span className="badge">Wind: {String(data.ailments.wind)}</span> : null}
-          {data.ailments?.tremor ? <span className="badge">Tremor: {String(data.ailments.tremor)}</span> : null}
+        <div className="hero-figure">
+          <MonsterPortrait slug={m.slug} name={m.name} size={270} />
         </div>
       </section>
 
@@ -102,18 +107,48 @@ export function MonsterDetailPage() {
                   Form: {w.form === "normal" ? "Normal" : w.alt_description || w.form}
                 </div>
                 <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
-                  <span className={(w.fire ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Fire {stars(w.fire)}</span>
-                  <span className={(w.water ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Water {stars(w.water)}</span>
-                  <span className={(w.thunder ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Thunder {stars(w.thunder)}</span>
-                  <span className={(w.ice ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Ice {stars(w.ice)}</span>
-                  <span className={(w.dragon ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Dragon {stars(w.dragon)}</span>
+                  <span className={(w.fire ?? 0) >= 3 ? "badge badge-accent with-icon" : "badge with-icon"} style={{ gap: "0.3rem" }}>
+                    <ElementIcon element="fire" size={15} />
+                    Fire {stars(w.fire)}
+                  </span>
+                  <span className={(w.water ?? 0) >= 3 ? "badge badge-accent with-icon" : "badge with-icon"} style={{ gap: "0.3rem" }}>
+                    <ElementIcon element="water" size={15} />
+                    Water {stars(w.water)}
+                  </span>
+                  <span className={(w.thunder ?? 0) >= 3 ? "badge badge-accent with-icon" : "badge with-icon"} style={{ gap: "0.3rem" }}>
+                    <ElementIcon element="thunder" size={15} />
+                    Thunder {stars(w.thunder)}
+                  </span>
+                  <span className={(w.ice ?? 0) >= 3 ? "badge badge-accent with-icon" : "badge with-icon"} style={{ gap: "0.3rem" }}>
+                    <ElementIcon element="ice" size={15} />
+                    Ice {stars(w.ice)}
+                  </span>
+                  <span className={(w.dragon ?? 0) >= 3 ? "badge badge-accent with-icon" : "badge with-icon"} style={{ gap: "0.3rem" }}>
+                    <ElementIcon element="dragon" size={15} />
+                    Dragon {stars(w.dragon)}
+                  </span>
                 </div>
                 <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
-                  <span>Poison {stars(w.poison)}</span>
-                  <span>Sleep {stars(w.sleep)}</span>
-                  <span>Paralysis {stars(w.paralysis)}</span>
-                  <span>Blast {stars(w.blast)}</span>
-                  <span>Stun {stars(w.stun)}</span>
+                  <span className="with-icon" style={{ gap: "0.25rem" }}>
+                    <ElementIcon element="poison" size={14} />
+                    Poison {stars(w.poison)}
+                  </span>
+                  <span className="with-icon" style={{ gap: "0.25rem" }}>
+                    <ElementIcon element="sleep" size={14} />
+                    Sleep {stars(w.sleep)}
+                  </span>
+                  <span className="with-icon" style={{ gap: "0.25rem" }}>
+                    <ElementIcon element="paralysis" size={14} />
+                    Paralysis {stars(w.paralysis)}
+                  </span>
+                  <span className="with-icon" style={{ gap: "0.25rem" }}>
+                    <ElementIcon element="blast" size={14} />
+                    Blast {stars(w.blast)}
+                  </span>
+                  <span className="with-icon" style={{ gap: "0.25rem" }}>
+                    <ElementIcon element="stun" size={14} />
+                    Stun {stars(w.stun)}
+                  </span>
                 </div>
               </div>
             ))
@@ -151,7 +186,12 @@ export function MonsterDetailPage() {
                   className="inset-panel row-wrap"
                   style={{ justifyContent: "space-between", fontSize: "var(--text-sm)" }}
                 >
-                  <Link to={`/guiding-lands?region=${encodeURIComponent(gl.region)}`} style={{ fontWeight: 700 }}>
+                  <Link
+                    to={`/guiding-lands?region=${encodeURIComponent(gl.region)}`}
+                    className="with-icon"
+                    style={{ fontWeight: 700 }}
+                  >
+                    <RegionIcon region={gl.region} size={30} />
                     {gl.region} Region
                   </Link>
                   <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
@@ -298,12 +338,17 @@ export function MonsterDetailPage() {
               className="material-row"
               onClick={() => openMaterialDrawer(d.slug, d.name)}
             >
-              <div>
-                <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>{d.name}</div>
-                <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
-                  Rank {d.rank} · Rarity {d.rarity ?? "?"}
-                </div>
-              </div>
+              <span className="with-icon">
+                <ItemIcon slug={d.slug} size={34} />
+                <span>
+                  <span style={{ display: "block", fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
+                    {d.name}
+                  </span>
+                  <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                    Rank {d.rank} · Rarity {d.rarity ?? "?"}
+                  </span>
+                </span>
+              </span>
               <span className="badge mono">Maks {d.max_percentage}%</span>
             </button>
           ))}

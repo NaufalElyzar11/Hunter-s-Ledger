@@ -5,6 +5,7 @@ import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
 import { AmmoTable, COATING_LABEL, ammoName, recoilLabel, reloadLabel } from "../components/AmmoTable";
+import { ArmorIcon, DecorationIcon, WeaponIcon } from "../components/GameIcon";
 
 const PART_LABEL: Record<string, string> = {
   head: "Kepala",
@@ -75,7 +76,8 @@ function BuildCard({
           <div className="build-line">
             <span className="build-line-label">Senjata</span>
             <div>
-              <Link to={`/weapons/${build.weapon.slug}`} className="link-button">
+              <Link to={`/weapons/${build.weapon.slug}`} className="link-button with-icon">
+                <WeaponIcon type={build.weapon_type} size={30} />
                 {build.weapon.name}
               </Link>
               <span className="step-detail" style={{ display: "block" }}>
@@ -123,7 +125,8 @@ function BuildCard({
           {build.armor.map((a) => (
             <div key={a.part} className="build-line">
               <span className="build-line-label">{PART_LABEL[a.part] ?? a.part}</span>
-              <Link to={`/armors/${a.armor_slug}`} className="link-button">
+              <Link to={`/armors/${a.armor_slug}`} className="link-button with-icon">
+                <ArmorIcon part={a.part} size={26} />
                 {a.armor_name}
               </Link>
             </div>
@@ -131,7 +134,8 @@ function BuildCard({
           <div className="build-line">
             <span className="build-line-label">Charm</span>
             {build.charm ? (
-              <Link to={`/charms/${build.charm.slug}`} className="link-button">
+              <Link to={`/charms/${build.charm.slug}`} className="link-button with-icon">
+                <ArmorIcon part="charm" size={26} />
                 {build.charm.name}
               </Link>
             ) : (
@@ -181,8 +185,9 @@ function BuildCard({
             <ul className="deco-list">
               {v.decorations.map((d) => (
                 <li key={d.deco_slug}>
-                  <span className="slot-pill mono" aria-label={`Slot Lv ${d.slot}`}>
-                    {d.slot}
+                  <span className="deco-slot" aria-label={`Slot Lv ${d.slot}`}>
+                    <DecorationIcon slot={d.slot} size={20} />
+                    <span className="mono">{d.slot}</span>
                   </span>
                   <Link to={`/decorations?deco=${encodeURIComponent(d.deco_slug)}`} className="link-button">
                     {d.deco_name}
@@ -358,7 +363,6 @@ export function BuildsPage() {
       <SectionTabs label="Bagian Build" tabs={BUILD_TABS} />
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">FITUR 3 / BUILD &amp; PROGRESI</p>
           <h1>Build &amp; Progresi</h1>
           <p className="journal-subtitle">
             Pilih senjata, tahap progres, dan musuh target. Semua total skill dan slot dihitung dari data game, bukan
@@ -386,8 +390,11 @@ export function BuildsPage() {
                     aria-pressed={activeWeapon === w.key}
                     onClick={() => setParam("weapon", w.key)}
                   >
-                    <span>{w.label}</span>
-                    <span className="mono weapon-pick-meta">{w.build_count} build</span>
+                    <WeaponIcon type={w.key} size={40} round />
+                    <span className="weapon-pick-text">
+                      <span>{w.label}</span>
+                      <span className="mono weapon-pick-meta">{w.build_count} build</span>
+                    </span>
                   </button>
                 ))}
             </div>

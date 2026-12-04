@@ -410,6 +410,7 @@ export function createApp(dbs: DbHandles, port = 3470): Hono {
   app.use("/assets/*", serveStatic({ root: webDistRel }));
   app.use("/favicon.svg", serveStatic({ root: webDistRel }));
   app.use("/icons/*", serveStatic({ root: webDistRel }));
+  app.use("/img/*", serveStatic({ root: webDistRel }));
   app.use("/manifest.webmanifest", async (c, next) => {
     await next();
     if (c.res.ok) c.res.headers.set("Content-Type", "application/manifest+json");

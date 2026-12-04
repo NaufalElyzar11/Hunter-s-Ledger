@@ -1,111 +1,130 @@
 # DESIGN.md: Arah Visual dan Sistem Antarmuka
 
-Status: Disepakati dari Preferensi Pengguna (v1.0)
-Nama Aplikasi: **Hunter's Ledger** (wordmark tipografis `Newsreader`, tanpa logo grafis tambahan sampai disetujui sesuai R-23)
-Dial: `ENERGY 2 / RHYTHM 2 / MOTION 1`
+Status: v2.0 (Fase 5, tampilan), menggantikan tema terang v1.0 atas pilihan pengguna
+Nama Aplikasi: **Hunter's Ledger** (wordmark `Grenze` + lambang buku catatan bergores cakar)
+Dial: `ENERGY 3 / RHYTHM 2 / MOTION 3`
 
 ## 1. Identitas dan Karakter Produk
 
-Aplikasi pendamping lokal Monster Hunter World: Iceborne ini dirancang dengan nuansa **Hunter's Field Journal**: buku catatan penelitian lapangan ala Research Commission.
+Aplikasi pendamping lokal Monster Hunter World: Iceborne. Nuansanya adalah **menu game di meja Handler**: kulit gelap, kayu, dan aksen kuningan, seperti layar Item Box, Smithy, dan Hunter's Notes di dalam game.
 
-- **Sifat Tema**: Terang rendah silau (Warm Parchment Light). Permukaan utama memakai krem perkamen hangat (`#EFE9DC`), bukan putih murni (`#FFFFFF`), agar mata tetap nyaman saat layar diletakkan di monitor kedua atau dibuka di ponsel selama sesi bermain panjang.
-- **Kepadatan Informasi**: Seimbang. Jarak antar bagian cukup lega untuk dibaca cepat di layar HP (360px ke atas) maupun layar desktop tanpa harus terus menggulir panjang.
-- **Kontrol Default**: Notasi tombol combo dan panduan aksi tampil dalam format **Xbox** secara default (`Y`, `B`, `RT`, `LB`), dengan tombol ganti cepat ke **PlayStation** dan **PC (Keyboard + Mouse)** di header.
-- **Aturan Tema**: Karena pengguna menetapkan tema terang rendah silau secara eksplisit, tema ini menjadi tampilan tunggal aplikasi agar seluruh kontras warna, permukaan kertas, dan badge elemen terkalibrasi penuh tanpa kompromi.
+- **Sifat Tema**: Gelap hangat (bukan hitam pekat). Kanvas `#15100C` bertekstur serat kulit halus dan cahaya hangat tipis di sudut, sehingga layar tetap nyaman di monitor kedua saat ruangan redup.
+- **Kepadatan Informasi**: Seimbang. Jarak antar bagian cukup lega untuk HP (360px ke atas) maupun desktop.
+- **Kontrol Default**: Notasi tombol combo tampil dalam format **Xbox** (`Y`, `B`, `RT`, `LB`), dengan ganti cepat ke **PlayStation** dan **PC** di header.
+- **Aturan Tema**: Satu tema tunggal (gelap). Pengguna memilih "Gelap ala menu game" pada Fase 5, menggantikan tema perkamen terang v1.0. Semua kontras di bawah sudah dihitung ulang untuk tema ini.
 
 ## 2. Dials dan Five Levers
 
-- **ENERGY 2 (Balanced)**: Punya karakter khas buku catatan lapangan yang hangat dan terstruktur, tanpa dekorasi mencolok yang mengalihkan perhatian dari angka drop rate atau hitzone.
-- **RHYTHM 2 (Balanced)**: Kerangka navigasi dan komponen konsisten, tetapi komposisi tiap halaman berbeda mengikuti keputusan utama layar tersebut (Beranda: fokus pencarian + wishlist; Crafting: pohon level + drawer kanan; Monster: switch fase + tabel hitzone; Playbook: matriks arketipe + blok combo).
-- **MOTION 1 (Calm)**: Hanya menggunakan umpan balik interaksi langsung (`hover`, `:active` untuk layar sentuh, pembukaan Drawer/Bottom Sheet 160ms dengan `ease-out`, dan sorotan fokus). Tidak ada animasi berulang, parallax, atau efek memantul.
+- **ENERGY 3**: Panel berbingkai kuningan, judul `Grenze`, potret monster bercahaya. Tetap menahan diri di area data: tabel, angka, dan drop rate tidak diberi ornamen.
+- **RHYTHM 2**: Kerangka navigasi konsisten; komposisi tiap halaman mengikuti keputusan utamanya (Beranda: target buruan + wishlist; Monster: potret + kelemahan; Build: pilih senjata; Playbook: papan senjata).
+- **MOTION 3 (Ekspresif)**: Dipilih pengguna. Transisi halaman, kartu yang "dibagikan" satu per satu, potret monster melayang dengan parallax mengikuti kursor, bara api di latar potret, stempel saat checkbox dicentang, dan angka hasil kalkulator yang bergulir. Semua dimatikan saat `prefers-reduced-motion: reduce` (lihat bagian 6).
 
 Penerapan Five Levers:
-1. **Satu titik fokus per layar**: Beranda fokus ke kotak pencarian global (`Ctrl+K`); Material fokus ke kartu "Cara Tercepat"; Crafting fokus ke daftar belanja gabungan; Monster fokus ke kelemahan fase aktif; Unlock fokus ke langkah aktif berikutnya.
-2. **Kontras hierarki**: Judul entitas memakai serif hangat (`Newsreader`), isi dan label memakai humanist sans (`Source Sans 3`), dan seluruh angka statistik/tombol memakai monospace tabular (`IBM Plex Mono`).
-3. **Ruang kosong sebagai struktur**: Bagian dipisahkan oleh garis tinta tipis dan spasi berjenjang, bukan menumpuk shadow pada setiap kotak.
-4. **Satu aksen terarah**: Warna segel terracotta (`#9B3420`) hanya dipakai pada tombol aksi utama, indikator navigasi aktif, penanda "Cara Tercepat", dan fokus keyboard.
-5. **Motif identitas**: Garis ganda tipis ala header buku catatan lapangan (`double rule` 3px) pada judul halaman, penomoran langkah pada pohon prasyarat, serta kotak tinta berbingkai tegas untuk notasi tombol controller Xbox/PS/PC.
+1. **Satu titik fokus per layar**: Beranda fokus ke potret target buruan berikutnya; Monster fokus ke potret dan kelemahan; Build fokus ke papan pilih senjata; Unlock fokus ke langkah aktif berikutnya.
+2. **Kontras hierarki**: Judul memakai `Grenze` (serif bergaya blackletter ringan, terasa seperti papan quest), isi dan angka memakai `Source Sans 3` dengan angka tabular.
+3. **Ruang kosong sebagai struktur**: Panel utama diberi siku kuningan di sudut, panel data di dalamnya berupa ceruk gelap tanpa bingkai ganda.
+4. **Satu aksen terarah**: Kuningan `#D3AC62` untuk tombol utama, navigasi aktif, judul kecil, dan ring fokus (versi terang `#E8C780`).
+5. **Motif identitas**: Garis kuningan dengan berlian di bawah judul halaman, soket bundar berbingkai untuk ikon senjata dan monster, dan medali untuk potret monster.
 
 ## 3. Palet Warna (Terverifikasi WCAG AA)
 
-Mengacu pada batas maksimal 2 warna inti + 1 aksen di luar warna netral kertas dan tinta. Seluruh rasio kontras di bawah ini telah diverifikasi secara matematis menggunakan `contrast-check.py` (standar WCAG AA: teks normal >= 4.5:1, teks besar dan batas komponen UI >= 3.0:1).
+Rasio dihitung dengan rumus luminans relatif WCAG 2.x. Standar: teks normal >= 4.5:1, teks besar dan batas komponen UI >= 3.0:1.
 
-### Permukaan Kertas & Tinta (Netral Hangat)
+### Permukaan & Tinta
 
-| Token CSS | Hex | Peran | Rasio Kontras Terverifikasi |
-| :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#EFE9DC` | Latar halaman utama (kertas perkamen rendah silau) | Dasar perbandingan |
-| `--bg-surface` | `#F7F3E9` | Permukaan kartu utama, tabel, dan Slide-over Drawer | Lebih terang sedikit dari kanvas untuk elevasi halus |
-| `--bg-inset` | `#E4DCCB` | Header tabel, area input pencarian, blok combo, dan latar reses | Membedakan area data sekunder tanpa garis berat |
-| `--border-subtle` | `#C8BDA6` | Garis pemisah baris tabel dan sekat antar bagian | Dekoratif/struktural non-interaktif |
-| `--border-strong` | `#7A6D57` | Batas input, tombol sekunder, checkbox, dan batas kartu aktif | 4.18:1 di kanvas, 4.56:1 di surface, 3.71:1 di inset (PASS >= 3.0:1 UI) |
-| `--ink-primary` | `#231E18` | Teks utama, judul, angka hitzone & drop rate | 13.66:1 di kanvas, 14.92:1 di surface, 12.12:1 di inset (PASS) |
-| `--ink-secondary` | `#52493C` | Metadata, subjudul, keterangan rank dan syarat tambahan | 7.30:1 di kanvas, 7.97:1 di surface, 6.48:1 di inset (PASS) |
+| Token CSS | Hex | Peran |
+| :--- | :--- | :--- |
+| `--bg-canvas` | `#15100C` | Latar halaman (kulit gelap) |
+| `--bg-surface` | `#211913` | Panel utama, drawer |
+| `--bg-raised` | `#2B2119` | Tombol sekunder, chip, papan pilih senjata |
+| `--bg-inset` | `#181210` | Ceruk data: tabel, input, blok combo |
+| `--border-subtle` | `#3F3125` | Garis pemisah dekoratif |
+| `--border-strong` | `#8A6E48` | Batas input, tombol, checkbox |
 
-### Warna Aksen & Warna Inti Fungsional (1 Aksen + 2 Core)
-
-| Token CSS | Hex | Latar Tint | Peran Fungsional | Rasio Kontras Terverifikasi |
+| Warna teks / batas | canvas | surface | raised | inset |
 | :--- | :--- | :--- | :--- | :--- |
-| `--accent-guild` | `#9B3420` | `#F3E1DA` | Aksen tunggal: CTA primer, navigasi aktif, sorotan "Cara Tercepat", error, dan ring fokus keyboard | 5.97:1 di kanvas, 6.52:1 di surface, 5.71:1 di tint, 6.52:1 untuk teks `#F7F3E9` di atas tombol aksen (PASS) |
-| `--tone-moss` | `#2C5E3B` | `#DFEBE2` | Core 1 (Status Selesai / Aman): Checklist selesai, rekomendasi Capture, syarat terpenuhi | 6.26:1 di kanvas, 6.84:1 di surface, 6.18:1 di tint, 6.84:1 untuk teks `#F7F3E9` di atas moss (PASS) |
-| `--tone-ochre` | `#7B4B0A` | `#F2E6CD` | Core 2 (Sorotan Taktis): Investigation Gold Box, Weakspot HZV >= 45, Master Rank / Guiding Lands | 6.08:1 di kanvas, 6.64:1 di surface, 5.95:1 di tint, 6.64:1 untuk teks `#F7F3E9` di atas ochre (PASS) |
+| `--ink-primary` `#EBDFC6` | 14.31 | 13.11 | 11.92 | 14.04 |
+| `--ink-secondary` `#B8A88B` | 8.11 | 7.43 | 6.75 | 7.96 |
+| `--accent-guild` `#D3AC62` | 8.86 | 8.12 | 7.38 | 8.69 |
+| `--accent-bright` `#E8C780` (ring fokus) | 11.62 | 10.64 | 9.68 | 11.40 |
+| `--border-strong` `#8A6E48` (batas UI) | 3.96 | 3.63 | 3.30 | 3.89 |
 
-Aturan ketegasan status (non color-only): Setiap warna status wajib dipasangkan dengan teks atau label eksplisit (misalnya teks "Selesai", "Gold 18%", "Weakspot", "Imun Trap"), tidak pernah mengandalkan perbedaan warna semata.
+### Aksen & Warna Status
+
+| Token CSS | Hex | Latar Tint | Peran | Kontras di surface / di tint |
+| :--- | :--- | :--- | :--- | :--- |
+| `--accent-guild` | `#D3AC62` | `#3A2D1A` | Aksen tunggal: CTA, navigasi aktif, judul kecil | 8.12 / 6.27 |
+| `--tone-moss` | `#8CC48C` | `#1E2F22` | Selesai / aman / bisa di-capture | 8.56 / 7.00 |
+| `--tone-ochre` | `#E6B25A` | `#3B2D16` | Sorotan taktis: Gold box, weakspot, Tempered | 8.97 / 6.92 |
+| `--tone-ember` | `#E8775B` | `#3D1E16` | Error dan peringatan | 5.95 / 5.17 |
+
+Teks gelap `#1B140F` di atas tombol kuningan: 8.54:1 (`#D3AC62`) dan 11.19:1 (`#E8C780`).
+
+Aturan status (non color-only): setiap warna status selalu berpasangan dengan teks ("Selesai", "Tempered", "Lemah Ice ★★★"), tidak pernah warna saja.
 
 ## 4. Tipografi (Offline Self-Hosted)
 
-Seluruh file font disimpan lokal di `web/public/fonts/` (`.woff2`) agar aplikasi tampil konsisten 100% offline tanpa meminta Google Fonts.
+Font dipasang lewat paket `@fontsource` sehingga ikut ter-bundle dan bekerja 100% offline.
 
-| Peran | Font Utama (Fallback) | Skala Fluid (`clamp`) | Alasan Pemilihan |
+| Peran | Font (Fallback) | Skala | Alasan |
 | :--- | :--- | :--- | :--- |
-| Judul Halaman & Entitas (H1, H2) | `Newsreader` (`Georgia, serif`) | H1: `clamp(1.5rem, 2.4vw, 2.125rem)`, H2: `clamp(1.2rem, 1.6vw, 1.5rem)` | Memberi karakter catatan ekspedisi lapangan yang tajam dan mudah memisahkan judul monster/item dari tabel data. |
-| Teks UI, Paragraf & Label | `Source Sans 3` (`system-ui, sans-serif`) | Body: `clamp(0.9375rem, 1vw, 1rem)`, Small: `0.875rem` | Humanist sans dengan bentuk huruf terbuka; nyaman dibaca untuk penjelasan Bahasa Indonesia maupun nama item Inggris pada kepadatan seimbang. |
-| Angka Statistik & Tombol Kontrol | `IBM Plex Mono` (`ui-monospace, monospace`) | `0.875rem` dengan `font-variant-numeric: tabular-nums` | Menjaga kolom persentase drop, angka hitzone, level MR, dan input Xbox (`Y+B`, `RT+B`) sejajar vertikal; dilarang dipakai untuk judul halaman. |
+| Judul hero (nama monster, Beranda) | `Grenze` 700 | `clamp(2.1rem, 4.6vw, 3.6rem)` | Bentuk huruf bersudut seperti papan quest dan judul menu game, tapi tetap terbaca untuk nama panjang. |
+| Judul halaman & panel (H1 sampai H3) | `Grenze` 600 | H1 `clamp(1.75rem, 3vw, 2.5rem)` | Satu keluarga judul agar konsisten. |
+| Teks UI, paragraf, label, angka | `Source Sans 3` | Body `clamp(0.9375rem, 1vw, 1rem)` | Humanist sans yang nyaman untuk Bahasa Indonesia; angka memakai `tabular-nums` agar kolom drop rate dan hitzone rata. |
+| Notasi tombol controller | `IBM Plex Mono` | `0.875rem` | Hanya untuk keycap `Y+B`, `RT`, `Ctrl+K`. |
 
-Aturan zoom: Seluruh ukuran teks memakai satuan `rem` tanpa wadah `overflow: hidden` pada blok teks agar tetap terbaca bersih saat diperbesar hingga 200%.
+Aturan zoom: ukuran teks memakai `rem`, blok teks tidak memakai `overflow: hidden`, sehingga tetap terbaca saat diperbesar 200%.
 
-## 5. Bentuk, Elevasi, Ikon, dan Komponen
+## 5. Bentuk, Elevasi, Gambar, dan Komponen
 
-- **Border Radius (Hirarkis, bukan semua kapsul)**:
-  - Kartu utama, panel Drawer, dan blok combo: `6px` (tegas seperti kartu indeks kertas).
-  - Input pencarian, tombol aksi, dan dropdown: `4px`.
-  - Badge status dan notasi tombol kontrol (`Y`, `B`, `RT`): `4px` persegi berbingkai, bukan pil bulat seragam.
-- **Shadow (Sangat Terbatas)**:
-  - Kartu biasa di permukaan halaman **duduk rata tanpa shadow**, dibedakan melalui permukaan `#F7F3E9` dan garis `1px solid #C8BDA6`.
-  - Shadow tipis (`0 12px 28px rgba(35, 30, 24, 0.14)`) hanya diizinkan pada elemen yang benar-benar mengambang di atas halaman: **Command Palette (`Ctrl+K`)** dan **Slide-over Material Drawer / Mobile Bottom Sheet**.
-- **Glassmorphism & Glow**: Tidak digunakan (`0` blur, `0` glow). Tekstur kertas yang bersih dan kontras tinta lebih efektif untuk keterbacaan saat bermain.
-- **Ikon**: Gunakan ikon hanya jika membantu pemindaian cepat (simbol elemen Api/Air/Petir/Es/Naga, ikon tipe senjata, ikon kunci/centang, dan indikator arah untuk Drawer). Jangan gunakan ikon dekoratif generik atau emoji di judul/tombol.
+- **Radius**: panel `3px`, kontrol `4px`. Soket ikon dan potret monster bundar karena meniru soket item dan medali di game.
+- **Panel**: panel utama punya siku kuningan di dua sudut dan bayangan dalam tipis; panel data di dalamnya berupa ceruk gelap tanpa siku.
+- **Shadow & glow**: glow kuningan hanya pada elemen yang sedang aktif (senjata terpilih, halo potret, tombol utama saat hover). Bayangan mengambang hanya untuk Command Palette dan Material Drawer.
+- **Checkbox**: kotak kustom berbingkai kuningan dengan centang hijau lumut; saat dicentang muncul stempel.
+- **Gambar dan ikon** (semua lokal di `web/public/img/`, dibangun oleh `npm run assets`):
+  - Potret monster 256px dari set gambar **MHWorldData** (lisensi MIT), dipetakan lewat ID monster yang sama dengan `game.db` (87 monster). Lima monster belum punya gambar di set itu (Frostfang Barioth, Furious Rajang, Raging Brachydios, Alatreon, Fatalis) dan memakai lambang pengganti.
+  - Ikon item berupa SVG garis dari MHWorldData yang diwarnai sesuai `icon_color` item di game (1336 item, 372 file).
+  - Ikon jenis senjata, bagian armor, elemen, status, slot dekorasi, dan region Guiding Lands juga dari MHWorldData. Region Tundra belum punya ikon dan memakai lambang pengganti.
+  - Tidak ada gambar hasil karang. Jika gambar tidak ada, tampil lambang pengganti, bukan gambar lain.
 
-## 6. Responsif Tiga Negara Layar (PC + Tablet/Split-Screen + HP Wi-Fi LAN)
+## 6. Gerak (MOTION 3)
 
-Tata letak dirancang dalam tiga rentang lebar (bukan sekadar desktop yang diperkecil ke HP):
+| Gerak | Kapan | Durasi |
+| :--- | :--- | :--- |
+| Halaman masuk | Saat pindah halaman, bagian-bagian naik berurutan | 560ms, jeda sekitar 70ms per bagian (maks 400ms) |
+| Kartu dibagikan | Grid monster, crafting, playbook | 520ms, jeda 40ms per kartu, dibatasi setelah kartu ke-14 |
+| Potret monster | Melayang pelan, cincin berputar, halo bernapas, parallax mengikuti kursor | Berulang; berhenti saat tidak terlihat |
+| Bara api | Kanvas partikel di belakang potret (maks 80 partikel) | Berhenti saat tab tersembunyi atau di luar layar |
+| Stempel checkbox | Saat kotak yang disentuh pengguna berubah tercentang (tidak saat halaman dimuat) | 320ms + cincin 520ms |
+| Angka bergulir | Hasil kalkulator Affinity dan Effective Raw | 650ms ease-out |
+| Hover | Kartu terangkat 2 sampai 3px, kilau pada tombol utama | 160ms (kilau 700ms) |
 
-| Rentang Lebar | Konteks Pakai | Tata Letak & Navigasi | Penanganan Drawer & Tabel |
-| :--- | :--- | :--- | :--- |
-| `< 640px` (Sempit / HP) | Layar kedua di HP via Wi-Fi lokal | Header ringkas (Judul + tombol Cari + Toggle Xbox/PS/PC). **Bottom Navigation Bar** tetap di bawah (tinggi 60px + `env(safe-area-inset-bottom)`) berisi 4 tujuan terpenting (Beranda, Crafting, Build, Monster) + tombol berlabel **"Menu"** untuk Playbook & Unlocks. Halaman wajib punya `padding-bottom: 84px` agar baris terbawah tidak pernah tertutup. | Material Drawer tampil sebagai **Bottom Sheet** (85% tinggi layar, bisa ditutup dengan tombol Tutup atau `Escape`). Tabel drop rate dan Hitzone berubah menjadi daftar baris bertumpuk rapi tanpa scroll horizontal. |
-| `640px - 1023px` (Sedang / Split-Screen & Tablet) | Monitor kedua mode split-screen atau tablet | Top Navigation Bar kompak + grid 2 kolom adaptif (`minmax(280px, 1fr)`). | Material Drawer meluncur dari kanan dengan lebar `min(420px, 85vw)` menutupi konten dengan backdrop tipis. |
-| `>= 1024px` (Lebar / Desktop) | Monitor kedua penuh atau jendela browser PC | Top Navigation Bar lengkap (6 menu nyata + kotak pencarian `Ctrl+K` + selector MR & Kontrol Xbox/PS/PC). Konten maksimal `1200px` terpusat. | Material Drawer meluncur dari kanan selebar `440px` dengan breadcrumb tumpuk internal; halaman utama tetap terlihat di sebelah kiri. |
+Reduced motion: `prefers-reduced-motion: reduce` mematikan semua animasi (durasi 1ms), kanvas bara tidak dibuat, parallax nonaktif, dan angka langsung ke nilai akhir. Terverifikasi: 0 animasi berjalan dan 0 kanvas dalam mode itu.
 
-Standar sentuh & interaksi:
-- Seluruh tombol, tab, link navigasi, dan baris klikabel memiliki tinggi/area sentuh minimal `44px x 44px` dengan jarak antar tombol minimal `8px`.
-- Tidak ada interaksi hover-only: seluruh tooltip atau preview material dapat dibuka lewat klik/tap dengan umpan balik `:active`.
+## 7. Responsif
 
-## 7. Standar Aksesibilitas & State Data
+| Rentang Lebar | Tata Letak |
+| :--- | :--- |
+| `< 640px` (HP) | Header ringkas + Bottom Navigation berlabel (Beranda, Crafting, Build, Monster, Menu). Potret monster pindah ke atas judul dengan ukuran 160px. Tabel menjadi daftar bertumpuk tanpa scroll horizontal. Material Drawer menjadi Bottom Sheet. |
+| `640px - 1023px` | Navigasi atas ringkas, grid 2 kolom adaptif, Drawer dari kanan `min(420px, 85vw)`. |
+| `>= 1024px` | Navigasi atas lengkap, konten maksimal `1200px`, hero dua kolom (teks kiri, potret kanan). |
 
-- **Keyboard & Fokus**: Seluruh elemen interaktif dapat diakses lewat `Tab` / `Shift+Tab`, diaktifkan dengan `Enter` / `Space`, dan modal/drawer ditutup dengan `Escape`. Fokus memakai `outline: 2px solid #9B3420; outline-offset: 2px;` (rasio 5.97:1 terhadap kanvas).
-- **Tiga State Data Wajib**:
-  - **Loading**: Menampilkan pesan teks jelas apa yang sedang dimuat (misalnya "Memuat tabel drop rate dari database lokal...").
-  - **Empty**: Menjelaskan mengapa kosong dan menyediakan satu tombol aksi langsung (misalnya "Wishlist masih kosong. Pilih Charm atau Build untuk mulai melacak material.").
-  - **Error**: Menjelaskan penyebab kegagalan (misalnya koneksi ke server lokal terputus) dan menyediakan tombol "Muat Ulang".
+Area sentuh minimal `44px x 44px`, tidak ada interaksi yang hanya bisa lewat hover.
 
-## 8. Catatan Alasan Setiap Keputusan Utama (R-31)
+## 8. Aksesibilitas & State Data
 
-- **Kenapa warna kertas `#EFE9DC`?** Memenuhi permintaan pengguna "terang tapi tidak terlalu terang" sehingga nyaman diletakkan di samping layar game tanpa silau putih murni.
-- **Kenapa aksen `#9B3420` (Terracotta Segel)?** Menyatu dengan identitas *Hunter's Field Journal* sekaligus lolos rasio kontras 5.97:1 hingga 6.52:1 di seluruh permukaan.
-- **Kenapa `Newsreader` + `Source Sans 3` + `IBM Plex Mono`?** Memberi identitas jurnal penelitian lapangan yang tidak generik, menjaga teks Bahasa Indonesia mudah dipindai, dan meratakan angka statistik game.
-- **Kenapa kartu duduk rata tanpa bayangan?** Mempertahankan kesan halaman buku catatan yang tenang dan memastikan bayangan hanya menandai lapisan Drawer/Command Palette yang benar-benar mengambang.
-- **Kenapa Bottom Nav berlabel di HP?** Pengguna di HP memakai ibu jari saat tangan lain memegang controller Xbox; label teks memastikan navigasi langsung terbaca tanpa menebak ikon.
+- **Keyboard & Fokus**: semua elemen interaktif bisa dicapai dengan `Tab`, diaktifkan dengan `Enter` / `Space`, drawer dan palette ditutup dengan `Escape`. Ring fokus `2px solid #E8C780` (minimal 9.68:1 di semua permukaan).
+- **Tiga State Data**: Loading (teks jelas apa yang dimuat), Empty (alasan + satu aksi), Error (penyebab + "Muat Ulang"), dengan warna ember untuk error.
+- **Gambar**: ikon dekoratif memakai `alt=""` / `aria-hidden` karena nama selalu tertulis di sebelahnya; potret besar monster memakai nama monster sebagai `alt`.
 
-## 9. Identitas Nama Resmi
+## 9. Catatan Alasan Keputusan Utama (R-31)
 
-Nama aplikasi ditetapkan menjadi **Hunter's Ledger**, ditampilkan sebagai wordmark teks dengan huruf serif `Newsreader` tanpa logo grafis tambahan agar tetap bersih sesuai gaya catatan penelitian lapangan.
+- **Kenapa beralih ke tema gelap?** Pengguna meminta tampilan yang lebih "Monster Hunter" dan memilih langsung "Gelap ala menu game". Menu di dalam game memakai kulit gelap dan kuningan, jadi tema ini terasa satu dunia dengan game di layar sebelah.
+- **Kenapa kuningan `#D3AC62`?** Warna logam yang dipakai bingkai UI game; kontrasnya 7.38 sampai 8.86:1 di semua permukaan.
+- **Kenapa `Grenze`?** Menggantikan `Newsreader`. Bentuknya bersudut dan sedikit gotik seperti papan quest, berbeda dari serif buku biasa, dan masih jelas untuk nama monster panjang.
+- **Kenapa gambar dari MHWorldData, bukan scraping wiki?** Set gambar itu berlisensi MIT, ID-nya sama persis dengan `game.db` (tidak perlu menebak nama), dan semua file bisa disimpan lokal agar aplikasi tetap offline.
+- **Kenapa gerak ekspresif tapi bisa dimatikan?** Pengguna memilih "Ekspresif". Gerak yang berulang (potret, bara) berhenti saat tidak terlihat agar tidak membebani PC saat game berjalan, dan semuanya mati di mode reduced motion.
+
+## 10. Identitas Nama Resmi
+
+**Hunter's Ledger**, ditampilkan sebagai wordmark `Grenze` dengan lambang buku catatan bergores tiga cakar (gambar SVG buatan sendiri, bukan aset Capcom).

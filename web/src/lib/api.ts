@@ -318,6 +318,7 @@ export interface WishlistSummaryResponse {
     group_type: "guiding_lands" | "monster_hunt" | "melder_or_other";
     group_title: string;
     detail: string;
+    monster_slug?: string;
     materials: Array<{
       item_id: number;
       item_slug: string;

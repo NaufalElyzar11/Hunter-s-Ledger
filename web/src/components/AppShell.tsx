@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { BrandMark } from "./GameIcon";
 import { useLedger } from "../context/LedgerContext";
 import type { ControlScheme } from "../lib/api";
 import { CommandSearch } from "./CommandSearch";
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="top-header">
         <div className="top-header-inner">
           <Link to="/" className="brand-link">
+            <BrandMark />
             Hunter&apos;s Ledger
           </Link>
 
@@ -109,7 +111,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="main-content">{children}</main>
+      <main className="main-content">
+        <div key={pathname} className="page-enter">
+          {children}
+        </div>
+      </main>
 
       <nav className="mobile-bottom-nav" aria-label="Navigasi Mobile">
         {NAV_ITEMS.filter((item) => item.mobile).map((item) => {

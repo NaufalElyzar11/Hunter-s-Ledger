@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, type DecoFarmingResponse, type DecoQuest } from "../lib/api";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
+import { DecorationIcon, ItemIcon, MonsterIcon } from "../components/GameIcon";
 
 const RARITY_COLS = ["5", "6", "7", "8", "9", "10", "11", "12"];
 
@@ -134,7 +135,6 @@ export function DecorationsPage() {
       <SectionTabs label="Bagian Build" tabs={BUILD_TABS} />
       <section className="journal-header">
         <div>
-          <p className="journal-kicker">BUILD / FARMING DEKORASI</p>
           <h1>Farming Dekorasi</h1>
           <p className="journal-subtitle">
             Dekorasi didapat dari feystone dan Melding Ticket. Halaman ini memakai peluang tiap jewel per feystone, lalu
@@ -181,7 +181,10 @@ export function DecorationsPage() {
           {target ? (
             <section className="paper-card stack-md" aria-labelledby="deco-target-title">
               <div className="stack-sm" style={{ gap: "0.3rem" }}>
-                <h2 id="deco-target-title" style={{ margin: 0 }}>
+                <h2 id="deco-target-title" className="with-icon" style={{ margin: 0, gap: "0.6rem" }}>
+                  <span className="gi-socket" style={{ "--gi-size": "44px" } as React.CSSProperties} aria-hidden="true">
+                    <DecorationIcon slot={target.slot} size={28} />
+                  </span>
                   {target.name}
                 </h2>
                 <p className="step-detail" style={{ margin: 0 }}>
@@ -199,11 +202,15 @@ export function DecorationsPage() {
                   <div className="stack-sm">
                     <h3 className="deco-subtitle">Peluang per item</h3>
                     <div className="row-wrap" style={{ gap: "0.4rem" }}>
-                      {target.odds.map((o) => (
-                        <span key={o.source} className="deco-odds-chip">
-                          {o.source} <strong className="mono">{pct(o.pct, 3)}</strong>
-                        </span>
-                      ))}
+                      {target.odds.map((o) => {
+                        const slug = data.feystones.find((f) => f.name === o.source)?.item_slug;
+                        return (
+                          <span key={o.source} className="deco-odds-chip">
+                            {slug ? <ItemIcon slug={slug} size={24} /> : null}
+                            {o.source} <strong className="mono">{pct(o.pct, 3)}</strong>
+                          </span>
+                        );
+                      })}
                     </div>
                     <p className="step-detail" style={{ margin: 0 }}>
                       Angka adalah peluang satu feystone atau satu tiket berubah menjadi jewel ini.
@@ -369,7 +376,8 @@ export function DecorationsPage() {
                     </div>
                     <div className="row-wrap" style={{ gap: "0.35rem" }}>
                       {g.monsters.map((m) => (
-                        <Link key={m.slug} to={`/monsters/${m.slug}`} className="chip-button">
+                        <Link key={m.slug} to={`/monsters/${m.slug}`} className="chip-button monster-chip">
+                          <MonsterIcon slug={m.slug} size={28} />
                           {m.name}
                         </Link>
                       ))}
@@ -426,7 +434,8 @@ export function DecorationsPage() {
                   {data.feystones.map((f) => (
                     <tr key={f.name}>
                       <td>
-                        <Link to={`/items/${f.item_slug}`} className="link-button">
+                        <Link to={`/items/${f.item_slug}`} className="link-button with-icon">
+                          <ItemIcon slug={f.item_slug} size={26} />
                           {f.name}
                         </Link>
                       </td>

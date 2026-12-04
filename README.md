@@ -16,6 +16,7 @@ Antarmuka berbahasa Indonesia; nama item, skill, dan monster tetap memakai istil
 - **Farming Dekorasi**: peluang tiap jewel per feystone, per kotak ungu investigasi, per quest (termasuk quest event), dan dari Melding Ticket.
 - **Kalkulator Affinity**: Affinity total dan Effective Raw dari senjata dan skill, bisa diisi langsung dari build.
 - **Backup data pribadi** ke file JSON dan **mode install aplikasi (PWA)** di PC.
+- **Tampilan ala menu game**: tema gelap kulit dan kuningan, potret monster, ikon item, senjata, armor, elemen, dan region, plus animasi yang otomatis mati bila sistem meminta gerak dikurangi.
 
 ## Kebutuhan
 
@@ -93,6 +94,12 @@ npm run etl
 
 ETL hanya membuat tabel `user.db` yang belum ada; progres yang sudah tersimpan tidak dihapus.
 
+Gambar di `web/public/img/` (potret monster, ikon item, senjata, armor, elemen, region) sudah ikut di repo. Untuk membangunnya ulang dari dataset mentah di `data/raw/MHWorldData` (butuh Python dengan Pillow):
+
+```bash
+npm run assets
+```
+
 ## Backup data pribadi
 
 Di Beranda, panel **Backup Data Pribadi** menyimpan semua isi `user.db` ke satu file JSON dan bisa memulihkannya kembali. Sebelum memulihkan, data yang sedang dipakai otomatis disalin ke `storage/backups/`.
@@ -104,6 +111,7 @@ data/curated/     konten kurasi (build, playbook, unlock, dekorasi, kalkulator, 
 data/raw/         dataset MHWorldData (tidak di git)
 docs/             PRD, arsitektur, alur UX, skema data, roadmap
 scripts/etl/      ETL Python: membangun game.db dan guides.db
+scripts/assets/   membangun gambar dan ikon di web/public/img/ dari MHWorldData
 server/           API Hono + node:sqlite (TypeScript)
 web/              frontend React + Vite (TypeScript)
 storage/          database SQLite
@@ -112,7 +120,8 @@ DESIGN.md         arah visual dan aturan antarmuka
 
 ## Sumber data dan kredit
 
-- [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (lisensi MIT): data dasar game.
+- [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) (lisensi MIT): data dasar game, potret monster, dan ikon item, senjata, armor, elemen, serta region.
+- Font [Grenze](https://fonts.google.com/specimen/Grenze), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3), dan [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (SIL Open Font License) lewat paket Fontsource.
 - Wiki yang dipakai untuk konten kurasi dan pengecekan silang: [Fextralife MHW Wiki](https://monsterhunterworld.wiki.fextralife.com/), [monsterhunterwiki.org](https://monsterhunterwiki.org/), [Kiranico](https://mhworld.kiranico.com/), [Game8](https://game8.co/games/Monster-Hunter-World), [poedb](https://mhw.poedb.tw/), dan [Monster Hunter Wiki (Fandom)](https://monsterhunter.fandom.com/). Sumber per data dicatat di file `data/curated/` masing-masing dan di halaman aplikasi.
 
-Hunter's Ledger adalah proyek penggemar dan tidak berafiliasi dengan Capcom. Monster Hunter adalah merek dagang Capcom Co., Ltd.
+Hunter's Ledger adalah proyek penggemar dan tidak berafiliasi dengan Capcom. Monster Hunter adalah merek dagang Capcom Co., Ltd.; gambar monster dan ikon game adalah milik Capcom.

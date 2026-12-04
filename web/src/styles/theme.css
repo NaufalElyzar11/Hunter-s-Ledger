@@ -1,0 +1,584 @@
+/*
+ * Hunter's Ledger dark theme layer (Fase 5).
+ * Concept: a hunter's notebook read by campfire light. Charred oak and oiled leather panels,
+ * brass trim and carved Grenze headings. Loaded after global.css so it can restyle shared components.
+ */
+
+/* Leather grain: a tiny fractal-noise tile, laid over every surface at low opacity. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(211, 172, 98, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 110%, rgba(232, 119, 91, 0.05), transparent 70%),
+    var(--grain);
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: rgba(211, 172, 98, 0.35);
+  color: var(--ink-primary);
+}
+
+* {
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+}
+
+/* Type: carved Grenze for titles, Source Sans for everything read at length. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+h1 {
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: 0 1px 0 #000, 0 0 22px rgba(211, 172, 98, 0.12);
+}
+
+h2 {
+  color: var(--ink-primary);
+}
+
+h3 {
+  color: var(--accent-bright);
+}
+
+a {
+  color: var(--accent-guild);
+}
+
+a:hover {
+  color: var(--accent-bright);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Numbers stay aligned without a typewriter face. */
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+}
+
+/* Header: lacquered bar with a brass seam */
+.top-header {
+  background-color: #1C1510;
+  background-image: linear-gradient(180deg, #2A1F17 0%, #1A130E 100%), var(--grain);
+  border-bottom: 1px solid var(--accent-deep);
+  box-shadow: 0 1px 0 rgba(232, 199, 128, 0.18) inset, 0 10px 24px -12px rgba(0, 0, 0, 0.85);
+}
+
+.brand-link {
+  gap: 0.55rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+.brand-link:hover {
+  color: var(--accent-bright);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--ink-secondary);
+  border-radius: 0;
+  border-bottom: 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-guild), transparent);
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease-out);
+}
+
+.nav-link:hover {
+  background-color: transparent;
+  color: var(--ink-primary);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.6);
+}
+
+.nav-link.active {
+  color: var(--accent-bright);
+  text-shadow: 0 0 14px rgba(232, 199, 128, 0.35);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Page header: brass rule with a centre diamond instead of the old double line */
+.journal-header {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 1.25rem;
+}
+
+.journal-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--accent-guild) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
+    linear-gradient(-45deg, transparent 42%, var(--accent-guild) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
+    linear-gradient(90deg, transparent, var(--accent-deep) 12%, var(--accent-guild) 50%, var(--accent-deep) 88%, transparent) center / 100% 1px no-repeat;
+}
+
+.journal-kicker {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.journal-kicker a {
+  color: var(--accent-guild);
+}
+
+/* Panels: oiled leather with brass corner brackets */
+.paper-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(180deg, rgba(255, 236, 200, 0.035), transparent 120px), var(--grain);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+}
+
+.paper-card::before,
+.paper-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.paper-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-guild);
+  border-left: 2px solid var(--accent-guild);
+}
+
+.paper-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--accent-guild);
+  border-bottom: 2px solid var(--accent-guild);
+}
+
+.inset-panel {
+  background-color: var(--bg-inset);
+  border-color: #2E241B;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.focal-card {
+  border-left: 3px solid var(--accent-guild);
+}
+
+/* Buttons: brass plates */
+.btn {
+  background-color: var(--bg-raised);
+  background-image: linear-gradient(180deg, rgba(255, 236, 200, 0.06), transparent);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.btn:hover {
+  background-color: #33271D;
+  border-color: var(--accent-guild);
+  color: var(--accent-bright);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--accent-guild);
+  background-image: linear-gradient(180deg, #E6C27A 0%, #C99E52 55%, #AE863F 100%);
+  border-color: #6E5330;
+  color: #1B140F;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.45) inset, 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-bright);
+  background-image: linear-gradient(180deg, #F0D08E 0%, #D9B064 55%, #BB9149 100%);
+  border-color: #6E5330;
+  color: #1B140F;
+}
+
+.btn-moss {
+  background-color: var(--tone-moss);
+  background-image: linear-gradient(180deg, #A2D3A2, #78B078);
+  border-color: #3F6B45;
+  color: #13200F;
+}
+
+.btn-moss:hover {
+  background-color: #A2D3A2;
+  background-image: none;
+  border-color: #3F6B45;
+  color: #13200F;
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-raised);
+  border-color: var(--border-subtle);
+}
+
+/* Forms */
+.field-input,
+.field-select,
+select {
+  background-color: var(--bg-inset);
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.field-input:focus,
+.field-select:focus {
+  border-color: var(--accent-guild);
+}
+
+option {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+/* Checkbox: brass-rimmed box that stamps a check when ticked */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-content: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 3px;
+  background-color: var(--bg-inset);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  transform: scale(0);
+  background-color: #13200F;
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 37% 70%);
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--accent-guild);
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--tone-moss);
+  background-color: var(--tone-moss);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Badges and keycaps */
+.badge {
+  background-color: var(--bg-raised);
+  border-color: var(--border-subtle);
+}
+
+.keycap {
+  background-image: linear-gradient(180deg, #3A2D22, #231A13);
+  border-color: var(--border-strong);
+  border-bottom-width: 2px;
+  color: var(--ink-primary);
+  box-shadow: 0 1px 0 rgba(255, 236, 200, 0.08) inset;
+}
+
+/* Tables */
+.table-wrap {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.data-table th {
+  background-color: var(--bg-inset);
+  color: var(--accent-bright);
+  font-weight: 600;
+  border-bottom-color: var(--accent-deep);
+}
+
+.data-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(211, 172, 98, 0.05);
+}
+
+/* Tabs */
+.tab-btn.active,
+.level-tab.active {
+  background-image: linear-gradient(180deg, #E6C27A, #B98F45);
+  border-color: #6E5330;
+  color: #1B140F;
+}
+
+.section-tabs {
+  border-bottom-color: var(--border-subtle);
+}
+
+.section-tab:hover {
+  background-color: transparent;
+}
+
+.section-tab.active {
+  color: var(--accent-bright);
+  border-bottom-color: var(--accent-guild);
+  text-shadow: 0 0 12px rgba(232, 199, 128, 0.3);
+}
+
+/* Lists, chips and rows */
+.material-row {
+  background-color: var(--bg-surface);
+}
+
+.material-row:hover {
+  background-color: var(--bg-raised);
+  border-color: var(--accent-deep);
+}
+
+.chip-button {
+  background-color: var(--bg-raised);
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.chip-button:hover {
+  border-color: var(--accent-guild);
+  color: var(--accent-bright);
+  background-color: #33271D;
+}
+
+.link-button:hover {
+  color: var(--accent-bright);
+}
+
+.progress-fill {
+  background-image: linear-gradient(90deg, #5E9A5E, var(--tone-moss));
+}
+
+/* Errors and warnings use ember, never the brass accent. */
+.state-box-error,
+.backup-error {
+  background-color: var(--tone-ember-tint);
+  border-color: var(--tone-ember);
+  color: var(--ink-primary);
+}
+
+.inline-warning {
+  border-color: var(--tone-ochre);
+  background-color: var(--tone-ochre-tint);
+}
+
+/* Floating layers */
+.backdrop,
+.drawer-backdrop,
+.mobile-menu-backdrop {
+  background-color: rgba(8, 5, 3, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.command-dialog,
+.drawer-panel,
+.mobile-menu-sheet {
+  background-color: var(--bg-surface);
+  background-image: var(--grain);
+  border-color: var(--accent-deep);
+  box-shadow: var(--shadow-floating);
+}
+
+.drawer-header {
+  background-color: var(--bg-raised);
+  border-bottom-color: var(--accent-deep);
+}
+
+/* Mobile bottom navigation */
+@media (max-width: 639px) {
+  .mobile-bottom-nav {
+    background-image: linear-gradient(180deg, #241A13, #17110D);
+    border-top: 1px solid var(--accent-deep);
+    box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .mobile-nav-item.active {
+    color: var(--accent-bright);
+    background-color: var(--accent-tint);
+    border-color: var(--accent-deep);
+  }
+
+  .brand-link {
+    font-size: 1.3rem;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* The QR code must stay dark-on-light to scan. */
+.lan-card svg {
+  border-radius: 4px;
+  background-color: #F7F3E9;
+  padding: 6px;
+}
+
+/* Beranda search plate: the hero's call to action */
+.hero-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 560px;
+  min-height: 54px;
+  padding: 0.6rem 0.9rem 0.6rem 2.6rem;
+  border: 1px solid var(--accent-deep);
+  border-radius: var(--radius-control);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D3AC62' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") 0.85rem 50% / 18px 18px no-repeat,
+    var(--bg-inset);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+  color: var(--ink-secondary);
+  text-align: left;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hero-search:hover {
+  border-color: var(--accent-guild);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(211, 172, 98, 0.12);
+  color: var(--ink-primary);
+}
+
+/* Build page weapon picker: icon plates */
+.weapon-pick {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--bg-raised);
+  border-color: var(--border-subtle);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
+}
+
+.weapon-pick:hover:not(:disabled) {
+  background-color: #33271D;
+  border-color: var(--accent-deep);
+  transform: translateY(-2px);
+}
+
+.weapon-pick.active {
+  background-image: linear-gradient(180deg, #3E2F1D, #2A1F15);
+  background-color: #33271D;
+  border-color: var(--accent-guild);
+  color: var(--accent-bright);
+  box-shadow: 0 0 0 1px var(--accent-guild), 0 0 18px -4px rgba(232, 160, 90, 0.4);
+}
+
+.weapon-pick.active .gi-socket {
+  box-shadow: inset 0 0 0 1px var(--accent-bright), 0 0 12px rgba(232, 199, 128, 0.35);
+}
+
+.weapon-pick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.weapon-pick.active .weapon-pick-meta {
+  color: var(--ink-secondary);
+}
+
+.deco-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 2.6rem;
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+}
+
+.playbook-tile-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--accent-bright);
+}
+
+.monster-chip {
+  padding-left: 0.3rem;
+  gap: 0.45rem;
+}
+
+.deco-odds-chip {
+  align-items: center;
+  background-color: var(--bg-raised);
+  border-color: var(--border-subtle);
+}
+
+/* Pressed states: brass plate instead of an inverted cream block */
+.segmented button.active,
+.level-tab.active {
+  background-image: linear-gradient(180deg, var(--accent-bright), var(--accent-guild));
+  background-color: var(--accent-guild);
+  border-color: var(--accent-deep);
+  color: #1B140F;
+}

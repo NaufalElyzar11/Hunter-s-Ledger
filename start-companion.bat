@@ -7,7 +7,8 @@ if not exist "server\node_modules" (
   call npm --prefix server install
 )
 
-if not exist "web\node_modules" (
+rem Paket font Grenze ditambahkan di Fase 5; folder node_modules lama perlu dilengkapi.
+if not exist "web\node_modules\@fontsource\grenze" (
   echo Memasang dependensi web...
   call npm --prefix web install
 )

@@ -1,9 +1,9 @@
 // Hunter's Ledger service worker: caches the app shell and hashed build files so the installed app
 // opens instantly. API data (/api/*) is never cached: it always comes live from the server on the PC.
-const SHELL = "hl-shell-v1";
-const ASSETS = "hl-assets-v1";
+const SHELL = "hl-shell-v2";
+const ASSETS = "hl-assets-v2";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
-const MAX_ASSETS = 80;
+const MAX_ASSETS = 600;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -33,6 +33,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  // The image manifest changes when images are rebuilt: always ask the server.
+  if (url.pathname === "/img/manifest.json") return;
 
   // Pages: always try the server first so a new build shows up; fall back to the cached shell.
   if (req.mode === "navigate") {
@@ -50,8 +52,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Hashed build files never change, so the cached copy is always correct.
-  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/")) {
+  // Hashed build files and game images never change between builds, so the cached copy is always correct.
+  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/img/")) {
     event.respondWith(
       caches.open(ASSETS).then(async (cache) => {
         const hit = await cache.match(req);
