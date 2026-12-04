@@ -1,0 +1,143 @@
+{
+  "weapon_type": "lance",
+  "label": "Lance",
+  "summary": "Senjata guard dengan tusukan beruntun. Menempel di depan monster, menahan serangan, lalu membalas dengan counter.",
+  "clutch": {
+    "weight": "heavy",
+    "tenderize_hits": 1,
+    "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh."
+  },
+  "archetypes": [
+    {
+      "id": "lance-counter",
+      "name": "Counter & Offensive Guard",
+      "summary": "Menahan serangan dengan Counter Thrust atau Power Guard, lalu membalas. Offensive Guard menaikkan damage setelah guard tepat waktu.",
+      "position": "stick",
+      "commitment": "low",
+      "defense": [
+        "guard",
+        "counter"
+      ],
+      "core_mechanic": "Guard yang tepat waktu mengaktifkan Offensive Guard; Counter Thrust mengubah serangan yang ditahan menjadi tusukan balasan.",
+      "skills_required": [
+        {
+          "skill": "Offensive Guard",
+          "level": 3,
+          "reason": "Bonus attack 15% setelah guard tepat waktu."
+        },
+        {
+          "skill": "Guard",
+          "level": 3,
+          "reason": "Knockback lebih kecil sehingga balasan lebih cepat."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Tusukan beruntun ke titik lemah."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Guard Up",
+          "level": 1,
+          "reason": "Bisa menahan serangan yang biasanya tidak bisa diguard."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Counter Thrust",
+          "steps": [
+            {
+              "input": "R2+C",
+              "move": "Counter Thrust (sikap counter)"
+            }
+          ],
+          "note": "Masuk sikap counter sebelum serangan monster tiba; serangan yang tertahan berubah menjadi tusukan balasan. Tahan tombol guard untuk mengisi counter."
+        },
+        {
+          "situation": "maintain",
+          "name": "Power Guard saat serangan beruntun",
+          "steps": [
+            {
+              "input": "R2+C",
+              "move": "Counter Thrust"
+            },
+            {
+              "input": "R2+X",
+              "move": "Power Guard"
+            }
+          ],
+          "note": "Power Guard dipakai saat counter untuk menahan serangan beruntun yang kuat."
+        }
+      ]
+    },
+    {
+      "id": "lance-poke",
+      "name": "Poke & Guard Dash",
+      "summary": "Tusukan tengah dan tinggi beruntun, lalu Guard Dash untuk tetap menempel saat monster bergerak.",
+      "position": "stick",
+      "commitment": "low",
+      "defense": [
+        "guard",
+        "mobility"
+      ],
+      "core_mechanic": "Tiga tusukan bisa disambung lagi tanpa jeda panjang, dan Guard Dash menjaga jarak tetap dekat sambil bertahan.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Tusukan selalu diarahkan ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Banyak hit kritikal."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Guard",
+          "level": 3,
+          "reason": "Guard Dash menahan serangan dengan lebih stabil."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Tusukan tengah beruntun",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Mid Thrust I"
+            },
+            {
+              "input": "T",
+              "move": "Mid Thrust II"
+            },
+            {
+              "input": "T",
+              "move": "Mid Thrust III"
+            }
+          ],
+          "note": "Ganti ke High Thrust untuk bagian tubuh yang tinggi."
+        },
+        {
+          "situation": "neutral",
+          "name": "Guard Dash ke Leaping Thrust",
+          "steps": [
+            {
+              "input": "FWD+R2+T",
+              "move": "Guard Dash"
+            },
+            {
+              "input": "C",
+              "move": "Leaping Thrust"
+            }
+          ],
+          "note": "Dipakai untuk menutup jarak ke monster yang menjauh."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "weapon_type": "dual-blades",
+  "label": "Dual Blades",
+  "summary": "Senjata tercepat. Demon Mode menaikkan damage dan mengisi Demon Gauge; setelah gauge penuh, Archdemon Mode membuka serangan kuat tanpa menguras stamina.",
+  "clutch": { "weight": "light", "tenderize_hits": 2, "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)." },
+  "archetypes": [
+    {
+      "id": "db-demon",
+      "name": "Demon Mode Sustain",
+      "summary": "Tetap di Demon Mode selama mungkin dengan Demon Fangs, Twofold, Sixfold, lalu Blade Dance saat celah besar.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": ["evade", "mobility"],
+      "core_mechanic": "Demon Mode menguras stamina secara terus menerus; Stamina Surge dan Constitution menjaga mode tetap aktif.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Banyak hit kecil, semuanya mendapat affinity dari titik lemah." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Menguatkan setiap hit kritikal." },
+        { "skill": "Stamina Surge", "level": 3, "reason": "Stamina pulih lebih cepat sehingga Demon Mode bertahan lama." }
+      ],
+      "skills_comfort": [
+        { "skill": "Constitution", "level": 2, "reason": "Konsumsi stamina Demon Mode dan dodge lebih rendah." },
+        { "skill": "Handicraft", "level": 3, "reason": "Blade Dance menguras ketajaman dengan cepat." }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Rantai Demon Mode",
+          "steps": [
+            { "input": "R2", "move": "Demon Mode" },
+            { "input": "T", "move": "Demon Fangs" },
+            { "input": "T", "move": "Twofold Demon Slash" },
+            { "input": "T", "move": "Sixfold Demon Slash" }
+          ],
+          "note": "Ulangi rantai ini sambil Demon Dash (tombol evade di Demon Mode) untuk berpindah sisi."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Blade Dance saat monster jatuh",
+          "steps": [
+            { "input": "T", "move": "Demon Fangs" },
+            { "input": "T", "move": "Twofold Demon Slash" },
+            { "input": "T+C", "move": "Blade Dance" }
+          ],
+          "note": "Blade Dance mengunci animasi cukup lama; pakai hanya saat monster tidak bisa membalas."
+        }
+      ]
+    },
+    {
+      "id": "db-archdemon",
+      "name": "Archdemon Burst",
+      "summary": "Isi Demon Gauge di Demon Mode, keluar ke Archdemon Mode, lalu pakai Demon Flurry Rush ke rantai Demon Fangs untuk burst cepat.",
+      "position": "stick",
+      "commitment": "low",
+      "defense": ["evade", "mobility"],
+      "core_mechanic": "Archdemon Mode tidak menguras stamina, sehingga cocok saat stamina menipis atau untuk reposisi.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Affinity dari titik lemah." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Damage kritikal untuk banyak hit." }
+      ],
+      "skills_comfort": [
+        { "skill": "Evade Window", "level": 3, "reason": "Dodge berulang di Archdemon lebih aman." }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Burst dari Archdemon",
+          "steps": [
+            { "input": "R2", "move": "Demon Mode" },
+            { "input": "C", "move": "Demon Flurry Rush" },
+            { "input": "T", "move": "Demon Fangs" },
+            { "input": "T", "move": "Twofold Demon Slash" },
+            { "input": "T", "move": "Sixfold Demon Slash" }
+          ],
+          "note": "Masuk Demon Mode dari Archdemon langsung ke Demon Flurry Rush untuk mendekat sambil menyerang."
+        }
+      ]
+    }
+  ]
+}

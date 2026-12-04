@@ -1,0 +1,86 @@
+{
+  "weapon_type": "great-sword",
+  "label": "Great Sword",
+  "summary": "Senjata berat dengan satu pukulan besar. Kuncinya membaca celah dan mengisi charge sampai True Charged Slash.",
+  "clutch": { "weight": "heavy", "tenderize_hits": 1, "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh." },
+  "archetypes": [
+    {
+      "id": "gs-tcs",
+      "name": "True Charged Slash (TCS)",
+      "summary": "Rantai Charged Slash, Strong Charged Slash, lalu True Charged Slash. Tackle menahan serangan sambil menyimpan level charge.",
+      "position": "stick",
+      "commitment": "high",
+      "defense": ["iframe", "evade"],
+      "core_mechanic": "Tackle punya super armor dan mengurangi damage, jadi charge bisa dipertahankan saat monster menyerang.",
+      "skills_required": [
+        { "skill": "Focus", "level": 3, "reason": "Mempercepat charge sehingga TCS lebih mudah masuk ke celah sempit." },
+        { "skill": "Weakness Exploit", "level": 3, "reason": "TCS diarahkan ke titik lemah; affinity tambahan paling besar dari skill ini." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Satu TCS kritikal adalah sumber damage terbesar Great Sword." }
+      ],
+      "skills_comfort": [
+        { "skill": "Flinch Free", "level": 3, "reason": "Charge tidak terputus oleh serangan teman saat bermain bersama." },
+        { "skill": "Health Boost", "level": 3, "reason": "Tackle tetap menerima damage; HP lebih besar memberi ruang salah." }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Rantai TCS penuh saat monster jatuh",
+          "steps": [
+            { "input": "hold T", "move": "Charged Slash" },
+            { "input": "hold T", "move": "Strong Charged Slash" },
+            { "input": "hold T", "move": "True Charged Slash" }
+          ],
+          "note": "Lepas tombol saat kilatan level 3 muncul. Pakai saat monster terjatuh, tersandung, atau terjebak trap."
+        },
+        {
+          "situation": "neutral",
+          "name": "Tackle untuk menahan serangan",
+          "steps": [
+            { "input": "hold T", "move": "Charged Slash (tahan)" },
+            { "input": "C", "move": "Tackle" },
+            { "input": "hold T", "move": "Strong Charged Slash" }
+          ],
+          "note": "Tackle saat monster akan menyerang agar charge tidak hilang, lalu lanjutkan ke level berikutnya."
+        },
+        {
+          "situation": "wake-up",
+          "name": "Serangan pembuka saat monster tidur",
+          "steps": [
+            { "input": "hold T", "move": "Charged Slash ke kepala" },
+            { "input": "hold T", "move": "Strong Charged Slash" },
+            { "input": "hold T", "move": "True Charged Slash" }
+          ],
+          "note": "Serangan pertama ke monster tidur mendapat bonus damage besar; jadikan Charged Slash level 3 sebagai pembuka."
+        }
+      ]
+    },
+    {
+      "id": "gs-frostcraft",
+      "name": "Frostcraft Crit Draw (Hit and Run)",
+      "summary": "Tebasan dari posisi senjata tersarung lalu menyarungkan lagi. Set Velkhana 4 bagian (Frostcraft) menaikkan damage seiring waktu senjata tersarung.",
+      "position": "hit-run",
+      "commitment": "low",
+      "defense": ["mobility", "evade"],
+      "core_mechanic": "Frostcraft mengisi pengali damage saat senjata tersarung, dan Critical Draw membuat serangan cabut senjata selalu kritikal.",
+      "skills_required": [
+        { "skill": "Critical Draw", "level": 3, "reason": "Serangan cabut senjata menjadi kritikal." },
+        { "skill": "Quick Sheath", "level": 3, "reason": "Menyarungkan lebih cepat agar siklus serang dan lari lebih rapat." }
+      ],
+      "skills_comfort": [
+        { "skill": "Focus", "level": 3, "reason": "Charge dari posisi cabut senjata lebih cepat." },
+        { "skill": "Evade Extender", "level": 2, "reason": "Jarak lari dan reposisi lebih jauh." }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Cabut, tebas, sarungkan",
+          "steps": [
+            { "input": "hold T", "move": "Charged draw slash" },
+            { "input": "S", "move": "Sarungkan senjata" }
+          ],
+          "note": "Posisikan diri lebih dulu, tebas sekali, lalu sarungkan untuk mengisi Frostcraft lagi."
+        }
+      ]
+    }
+  ]
+}

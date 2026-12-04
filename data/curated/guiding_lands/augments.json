@@ -1,0 +1,1879 @@
+{
+  "_source": [
+    "Slot augment per rarity: Game8, GameWith, Fextralife (Rarity 10 = 5, Rarity 11 = 4, Rarity 12 = 3).",
+    "Biaya slot level pertama: GameWith 'Master Rank Weapon Augment Slot Costs', cocok dengan kolom Lv 1 tabel Fextralife.",
+    "Extra Slots dan rollback: Fextralife Augmentations and Upgrades; level pertama Extra Slots +2 slot juga dicatat Game8.",
+    "Resep augment armor MR: Fextralife Augmentations and Upgrades; jenis gem (Spiritvein Gem untuk Rarity 10-11, Great Spiritvein Gem untuk Rarity 12) dicocokkan dengan Giga.de dan Mein-MMO.",
+    "Resep augment senjata MR per rarity: Fextralife 'Augmentations and Upgrades' (wiki, acuan utama). Dicek silang dengan GameLeap 'MHW Iceborne: Augment Materials Complete List'; selisih dicatat di recipe_conflicts. Research Points yang kosong di wiki diisi dari GameLeap."
+  ],
+  "weapon": {
+    "slots_by_rarity": [
+      {
+        "rarity": 10,
+        "default_slots": 5
+      },
+      {
+        "rarity": 11,
+        "default_slots": 4
+      },
+      {
+        "rarity": 12,
+        "default_slots": 3
+      }
+    ],
+    "level1_slot_cost": [
+      {
+        "augment": "Attack Increase",
+        "cost": 3,
+        "effect": "Menaikkan attack senjata."
+      },
+      {
+        "augment": "Health Regen",
+        "cost": 3,
+        "effect": "Memulihkan sedikit HP setiap serangan mengenai monster."
+      },
+      {
+        "augment": "Slot Upgrade",
+        "cost": 3,
+        "effect": "Level pertama menambah satu slot dekorasi Lv 1 pada senjata."
+      },
+      {
+        "augment": "Affinity Increase",
+        "cost": 2,
+        "effect": "Menaikkan affinity senjata."
+      },
+      {
+        "augment": "Defense Increase",
+        "cost": 1,
+        "effect": "Menaikkan defense dan memberi peluang mengurangi damage."
+      },
+      {
+        "augment": "Element/Status Effect Up",
+        "cost": 1,
+        "effect": "Menaikkan nilai elemen atau status senjata."
+      }
+    ],
+    "notes": [
+      "Augment hanya bisa dipasang pada senjata di ujung pohon upgrade Master Rank.",
+      "Extra Slots menambah kapasitas slot augment dan tidak bisa dibatalkan.",
+      "Augment lain bisa dibatalkan tanpa biaya material, tetapi Research Points tidak dikembalikan.",
+      "Tabel material per rarity mengikuti wiki Fextralife dan dicocokkan dengan GameLeap. Sebagian sumber menyebut jumlah material bisa sedikit berbeda antar senjata, jadi layar Smithy tetap acuan akhir sebelum farming."
+    ],
+    "recipes": [
+      {
+        "rarity": 10,
+        "augment": "Extra Slots",
+        "level": 1,
+        "slot_cost": null,
+        "slots_added": 2,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Great Horn",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Extra Slots",
+        "level": 2,
+        "slot_cost": null,
+        "slots_added": 2,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Glimmerpelt",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Extra Slots",
+        "level": 3,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 1000,
+        "materials": [
+          {
+            "item": "Great Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Icefang",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Attack Increase",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Flickering Flamepelt",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Wasteland Cragbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Attack Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Twisted Temperhorn",
+            "qty": 7
+          },
+          {
+            "item": "Crackling Thunderpelt",
+            "qty": 5
+          },
+          {
+            "item": "Dragonvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Cragbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Attack Increase",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Jaw",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Red Scale",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Wasteland Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Attack Increase",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Glimmerpelt",
+            "qty": 7
+          },
+          {
+            "item": "Heavy Jaw",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Simmering Wildbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Affinity Increase",
+        "level": 1,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Colorful Plume",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Decayed Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Affinity Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Stormcall Steelwing",
+            "qty": 9
+          },
+          {
+            "item": "Assassin Cutwing",
+            "qty": 5
+          },
+          {
+            "item": "Dragonvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Forest Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Affinity Increase",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Cutwing",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Cathode",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Prosperous Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Affinity Increase",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Blastscale",
+            "qty": 7
+          },
+          {
+            "item": "Incandescent Magmafin",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Magma Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Defense Increase",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 300,
+        "materials": [
+          {
+            "item": "Rugged Mane",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Mossy Greatbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Defense Increase",
+        "level": 2,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Fragrant Poison Sac",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Woodland Greatbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Defense Increase",
+        "level": 3,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Obsidian Fur",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Slumbering Greatbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Defense Increase",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "King's Scale",
+            "qty": 9
+          },
+          {
+            "item": "Ancient Great Horn",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Forest Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Slot Upgrade",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Blackcurl Tyranthorn",
+            "qty": 9
+          },
+          {
+            "item": "Crackling Thunderpelt",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Wasteland Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Slot Upgrade",
+        "level": 2,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Moonlight Scale",
+            "qty": 9
+          },
+          {
+            "item": "Charged Deathly Shocker",
+            "qty": 5
+          },
+          {
+            "item": "Dragonvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Serene Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Slot Upgrade",
+        "level": 3,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Azure Mane",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Hide",
+            "qty": 3
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Wasteland Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Slot Upgrade",
+        "level": 4,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Gold Scale",
+            "qty": 7
+          },
+          {
+            "item": "Metallic Scute",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Melted Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Health Regen",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Tempered Rendclaw",
+            "qty": 7
+          },
+          {
+            "item": "Inkstained Oilshell+",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Effluvial Frenzybone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Health Regen",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Tempered Tailblade",
+            "qty": 7
+          },
+          {
+            "item": "Strongman's Jaw",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Afflicted Frenzybone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Health Regen",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Twilight Fang",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Talon",
+            "qty": 3
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Rotted Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Health Regen",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Silver Scale",
+            "qty": 7
+          },
+          {
+            "item": "Crimson Blastscale",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Volcanic Wildbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Element/Status Effect Up",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Dazzling Photophore+",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Pale Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Element/Status Effect Up",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Smooth Icehide",
+            "qty": 9
+          },
+          {
+            "item": "Rubbery Shell",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Reef Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Element/Status Effect Up",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Enchanting Finehide",
+            "qty": 9
+          },
+          {
+            "item": "Honed Tailblade",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Deepsea Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 10,
+        "augment": "Element/Status Effect Up",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Azure Horn",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Pink Scale",
+            "qty": 3
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Reef Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Extra Slots",
+        "level": 1,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Crownhorn",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Extra Slots",
+        "level": 2,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 1000,
+        "materials": [
+          {
+            "item": "Great Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 5
+          },
+          {
+            "item": "Tempered Glimmerpelt",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Extra Slots",
+        "level": 3,
+        "slot_cost": null,
+        "slots_added": 2,
+        "research_points": 1200,
+        "materials": [
+          {
+            "item": "Great Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 4
+          },
+          {
+            "item": "Tempered Frosthide",
+            "qty": 4
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Attack Increase",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Fatal Rendclaw",
+            "qty": 9
+          },
+          {
+            "item": "Ancient Great Horn",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Vibrant Crimsonbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Attack Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Scorching Scale",
+            "qty": 9
+          },
+          {
+            "item": "Solemn Azure Horn",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Reef Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Attack Increase",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Dragonhold",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Frosthide",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Tundra Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Affinity Increase",
+        "level": 1,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Sinister Silverpelt",
+            "qty": 9
+          },
+          {
+            "item": "Crackling Thunderpelt",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Prosperous Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Affinity Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Azure Scale",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Thunderpelt",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Forest Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Affinity Increase",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Blastscale",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Magmafin",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Hellfire Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Affinity Increase",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Tempered Dragonhold",
+            "qty": 7
+          },
+          {
+            "item": "Coldblooded Icefang",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Frozen Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Defense Increase",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 400,
+        "materials": [
+          {
+            "item": "Muddy Crown",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Cracked Crystal",
+            "qty": 3
+          },
+          {
+            "item": "Weathered Cragbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Defense Increase",
+        "level": 2,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Queen's Scale",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Wasteland Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Defense Increase",
+        "level": 3,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Twisted Bravehorn",
+            "qty": 9
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Serene Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Defense Increase",
+        "level": 4,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Crown",
+            "qty": 7
+          },
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Wasteland Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Slot Upgrade",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Hellfire Mane",
+            "qty": 9
+          },
+          {
+            "item": "Tempered Flamepelt",
+            "qty": 3
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Tempered Cragbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Slot Upgrade",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Ebonshell",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Scute",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Volcanic Wildbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Slot Upgrade",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Azure Mane",
+            "qty": 7
+          },
+          {
+            "item": "Enticing Viperthorn",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Hoary Icebone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Slot Upgrade",
+        "level": 4,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Tempered Gold Scale",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Viperthorn",
+            "qty": 3
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Tundra Icebone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Health Regen",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Tempered Silverpelt",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Poison Sac",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Slumbering Greatbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Health Regen",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Spattered Hide",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Green Scale",
+            "qty": 3
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Forest Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Health Regen",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 7
+          },
+          {
+            "item": "Crystal Frozenhide",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Rime Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Element/Status Effect Up",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Night Hood",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Distorted Crystal",
+            "qty": 3
+          },
+          {
+            "item": "Malformed Frenzybone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Element/Status Effect Up",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Strongman's Jaw",
+            "qty": 9
+          },
+          {
+            "item": "Inkstained Oilshell+",
+            "qty": 5
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Effluvial Crystal",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Element/Status Effect Up",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Twilight Fang",
+            "qty": 9
+          },
+          {
+            "item": "Soulrender Talon",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Twilight Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 11,
+        "augment": "Element/Status Effect Up",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 7
+          },
+          {
+            "item": "Gushing Dragonhold",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Daybreak Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Extra Slots",
+        "level": 1,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 1000,
+        "materials": [
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Extinction Greathorn",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Extra Slots",
+        "level": 2,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 1200,
+        "materials": [
+          {
+            "item": "Great Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 5
+          },
+          {
+            "item": "Tempered Glimmerpelt",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Extra Slots",
+        "level": 3,
+        "slot_cost": null,
+        "slots_added": 1,
+        "research_points": 1400,
+        "materials": [
+          {
+            "item": "Great Spiritvein Gem",
+            "qty": 1
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 5
+          },
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 5
+          },
+          {
+            "item": "Tempered Dragonhold",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Attack Increase",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Steelwing",
+            "qty": 7
+          },
+          {
+            "item": "Bloodstained Ebonhide",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Slumbering Greatbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Attack Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Silver Scale",
+            "qty": 7
+          },
+          {
+            "item": "Bloodthirsty Glimmerpelt",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Dragonscorched Wildbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Affinity Increase",
+        "level": 1,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Smoldering Tailedge",
+            "qty": 9
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Serene Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Affinity Increase",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Crimson Mane",
+            "qty": 7
+          },
+          {
+            "item": "Azure Mane",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Wasteland Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Affinity Increase",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Annihilating Temperhorn",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Icefang",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Rime Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Defense Increase",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 500,
+        "materials": [
+          {
+            "item": "Rubbery Shell",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Vivid Crimsonbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Defense Increase",
+        "level": 2,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Hydrated Sac",
+            "qty": 9
+          },
+          {
+            "item": "Fierce Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Coral Crimsonbone",
+            "qty": 5
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Defense Increase",
+        "level": 3,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Icehide",
+            "qty": 7
+          },
+          {
+            "item": "Heavy Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Vibrant Crimsonbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Defense Increase",
+        "level": 4,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Tempered Ebonshell",
+            "qty": 7
+          },
+          {
+            "item": "Heavy Jaw",
+            "qty": 5
+          },
+          {
+            "item": "Dragonscorched Wildbone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Slot Upgrade",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Blackcurl Temperhorn",
+            "qty": 7
+          },
+          {
+            "item": "Aurora Crownhorn",
+            "qty": 5
+          },
+          {
+            "item": "Dragonvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Wasteland Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Slot Upgrade",
+        "level": 2,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Gold Scale",
+            "qty": 7
+          },
+          {
+            "item": "Gushing Dragonhold",
+            "qty": 5
+          },
+          {
+            "item": "Dragonvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Everfrost Icebone",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Health Regen",
+        "level": 1,
+        "slot_cost": 3,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Trancehide",
+            "qty": 7
+          },
+          {
+            "item": "Charged Deathly Shocker",
+            "qty": 5
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Reef Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Health Regen",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Tempered Silver Scale",
+            "qty": 7
+          },
+          {
+            "item": "Tempered Blastscale",
+            "qty": 3
+          },
+          {
+            "item": "Elder Spiritvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Volcanic Dragonbone",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Element/Status Effect Up",
+        "level": 1,
+        "slot_cost": 1,
+        "slots_added": null,
+        "research_points": 600,
+        "materials": [
+          {
+            "item": "Tempered Oilshell+",
+            "qty": 7
+          },
+          {
+            "item": "Fatal Rendclaw",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Slogbone",
+            "qty": 3
+          },
+          {
+            "item": "Twilight Crystal",
+            "qty": 3
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Element/Status Effect Up",
+        "level": 2,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 700,
+        "materials": [
+          {
+            "item": "Shuddering Darkjaw",
+            "qty": 9
+          },
+          {
+            "item": "Twilight Fang",
+            "qty": 5
+          },
+          {
+            "item": "Elder Dragonvein Bone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Effluvial Crystal",
+            "qty": 1
+          }
+        ]
+      },
+      {
+        "rarity": 12,
+        "augment": "Element/Status Effect Up",
+        "level": 3,
+        "slot_cost": 2,
+        "slots_added": null,
+        "research_points": 800,
+        "materials": [
+          {
+            "item": "Tempered Gold Scale",
+            "qty": 7
+          },
+          {
+            "item": "Glossy Ebonshell",
+            "qty": 5
+          },
+          {
+            "item": "Spiritvein Solidbone",
+            "qty": 3
+          },
+          {
+            "item": "Guiding Magma Crystal",
+            "qty": 1
+          }
+        ]
+      }
+    ],
+    "recipe_conflicts": [
+      "R10 Attack Increase Lv 4: wiki menulis Simmering Wildbone x3, GameLeap x5.",
+      "R10 Defense Increase Lv 4: wiki menulis King's Scale x9, GameLeap x7.",
+      "R11 Extra Slots Lv 2: wiki menulis Elder Spiritvein Bone x5, GameLeap x3.",
+      "R11 Affinity Increase Lv 3: wiki menulis Spiritvein Slogbone x3 dan Hellfire Crystal x3, GameLeap Spiritvein Solidbone x3 dan Hellfire Crystal x1.",
+      "R12 Extra Slots Lv 1: wiki tidak mencantumkan gem, GameLeap menambah Great Spiritvein Gem x1.",
+      "Biaya slot R11 Defense Lv 4, R11 Slot Upgrade Lv 2-3, R12 Attack Lv 2 dan R12 Slot Upgrade Lv 2 berbeda tipis antara kedua sumber; aplikasi memakai angka wiki."
+    ]
+  },
+  "armor": [
+    {
+      "rarity": 10,
+      "zenny": 40000,
+      "materials": [
+        {
+          "item": "Spiritvein Gem",
+          "qty": 1
+        },
+        {
+          "item": "Purecrystal",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "rarity": 11,
+      "zenny": 50000,
+      "materials": [
+        {
+          "item": "Spiritvein Gem",
+          "qty": 1
+        },
+        {
+          "item": "Large Wyvern Gem",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "rarity": 12,
+      "zenny": 60000,
+      "materials": [
+        {
+          "item": "Great Spiritvein Gem",
+          "qty": 1
+        },
+        {
+          "item": "Pure Dragon Blood",
+          "qty": 2
+        }
+      ]
+    }
+  ]
+}

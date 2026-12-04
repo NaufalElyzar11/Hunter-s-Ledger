@@ -1,0 +1,2694 @@
+{
+ "_note": "Peluang tiap dekorasi per feystone dan per tabel Melding Ticket (dalam persen per item). Dekorasi slot 1 sampai 3 dan jewel kombinasi slot 4 dari monsterhunterwiki.org; jewel tunggal slot 4 (+ 4 dan Hard) dari Fextralife karena monsterhunterwiki.org tidak memuatnya. Kedua sumber identik pada dekorasi yang dimuat keduanya (dicek: Antiblast Jewel 1, Attack Jewel 1). ETL memvalidasi jumlah per feystone.",
+ "_sources": [
+  "https://monsterhunterwiki.org/wiki/MHWI/Decorations",
+  "https://monsterhunterworld.wiki.fextralife.com/Decorations"
+ ],
+ "ticket_tables": {
+  "Steel Melding Feystone": "Steel Melding Ticket",
+  "Silver Melding Feystone": "Silver Melding Ticket",
+  "Gold Melding Feystone": "Gold Melding Ticket",
+  "Astral Melding Feystone": "Astral Melding Ticket"
+ },
+ "incomplete_tickets": {
+  "Gold Melding Feystone": "Sumber hanya memuat peluang tiket untuk jewel kombinasi slot 4; jewel tunggal + 4 tidak dicantumkan, sehingga tabel ini belum genap 100%.",
+  "Astral Melding Feystone": "Sumber hanya memuat peluang tiket untuk jewel kombinasi slot 4; jewel tunggal + 4 tidak dicantumkan, sehingga tabel ini belum genap 100%."
+ },
+ "not_in_game_db": {
+  "Smoke Jewel 1": {
+   "rarity": 5,
+   "odds": {
+    "Mysterious Feystone": 2.742,
+    "Glowing Feystone": 2.097,
+    "Worn Feystone": 0.323
+   },
+   "note": "Tercantum di tabel feystone hasil datamine tetapi tidak ada di data dekorasi game.db; hanya dihitung untuk total peluang rarity."
+  }
+ },
+ "no_feystone_source_notes": {
+  "Antidote Jewel+ 4": "Hadiah sekali dari quest A Queen At Heart (Fextralife).",
+  "Antipara Jewel+ 4": "Hadiah sekali dari quest Bugger Off Bugs! (Fextralife).",
+  "Ice Res Jewel+ 4": "Hadiah sekali setelah menyelesaikan quest tertentu (Fextralife).",
+  "Mirewalker Jewel+ 4": "Hadiah sekali setelah menyelesaikan quest tertentu (Fextralife)."
+ },
+ "jewels": {
+  "Acrobat Jewel 3": {},
+  "Antiblast Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Antiblast Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Antidote Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Antidote Jewel+ 4": {},
+  "Antipara Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Antipara Jewel+ 4": {},
+  "Artillery Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.682,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.273
+  },
+  "Artillery Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Attack Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Attack Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Blast Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.9,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.05
+  },
+  "Blast Jewel+ 4": {
+   "Ancient Feystone": 0.189,
+   "Carved Feystone": 0.5,
+   "Sealed Feystone": 0.743
+  },
+  "Blastcoat Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Blaze Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Blaze Jewel+ 4": {
+   "Ancient Feystone": 0.284,
+   "Carved Feystone": 0.75,
+   "Sealed Feystone": 1.115
+  },
+  "Bolt Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Bolt Jewel+ 4": {
+   "Ancient Feystone": 0.284,
+   "Carved Feystone": 0.75,
+   "Sealed Feystone": 1.115
+  },
+  "Bomber Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Bomber/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Bomber/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Bomber/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Bomber/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Bomber/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Bomber/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Botany Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Botany Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Brace Jewel 3": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Brace/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Brace/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Brace/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Brace/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Brace/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Brace/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Challenger Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Challenger Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Challenger/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Challenger/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Challenger/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Challenger/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Challenger/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Challenger/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Charger Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Charger/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Charger/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Charger/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Charger/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Charger/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Charger/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Cooling Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Crisis Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Crisis/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Crisis/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Crisis/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Crisis/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Crisis/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Crisis/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Critical Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.136,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.455,
+   "Sealed Feystone": 0.298
+  },
+  "Critical/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Critical/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Critical/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Critical/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Critical/Protection Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Critical/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Def Lock Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Def Lock Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Defense Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Defense Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Destroyer Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Destroyer/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Destroyer/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Destroyer/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Destroyer/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Destroyer/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Destroyer/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Diversion Jewel 3": {},
+  "Dragon Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Dragon Jewel+ 4": {
+   "Ancient Feystone": 0.284,
+   "Carved Feystone": 0.75,
+   "Sealed Feystone": 1.115
+  },
+  "Dragon Res Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Dragon Res Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Dragonseal Jewel 3": {
+   "Warped Feystone": 0.9,
+   "Worn Feystone": 0.3,
+   "Glowing Feystone": 0.05
+  },
+  "Drain Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Drain/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Drain/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Drain/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Drain/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Drain/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Drain/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Draw Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Draw/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Draw/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Draw/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Draw/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Draw/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Draw/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Earplug Jewel 3": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Earplug Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Earplug/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Earplug/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Earplug/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Earplug/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Earplug/Protection Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Earplug/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Elementless Jewel 2": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Enduring Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714
+  },
+  "Enduring Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Enhancer Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.9,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.05
+  },
+  "Enhancer/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Enhancer/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Enhancer/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Enhancer/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Enhancer/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Enhancer/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Evasion Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Evasion Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Expert Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Expert Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Fire Res Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Fire Res Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Flawless Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Flawless/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Flawless/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flawless/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flawless/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Flawless/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flawless/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flight Jewel 2": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Flight/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flight/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flight/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flight/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Flight/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Flight/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Footing Jewel 2": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Footing/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Footing/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Footing/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Footing/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Footing/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Footing/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Forceshot Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Fortitude Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Fortitude/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Fortitude/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Fortitude/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Fortitude/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Fortitude/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Fortitude/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Friendship Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Friendship Jewel+ 4": {
+   "Ancient Feystone": 0.095,
+   "Carved Feystone": 0.25,
+   "Sealed Feystone": 0.372
+  },
+  "Friendship/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Friendship/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Friendship/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Friendship/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Friendship/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Friendship/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Frost Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Frost Jewel+ 4": {
+   "Ancient Feystone": 0.284,
+   "Carved Feystone": 0.75,
+   "Sealed Feystone": 1.115
+  },
+  "Fungiform Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Fungiform/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Fungiform/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Fungiform/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Fungiform/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Fungiform/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Fungiform/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Furor Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Furor Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Furor/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Furor/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Furor/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Furor/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Furor/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Furor/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Geology Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Geology Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Gobbler Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714
+  },
+  "Gobbler/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Gobbler/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Gobbler/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Gobbler/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Gobbler/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Gobbler/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Grinder Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Grinder/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Grinder/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Grinder/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Grinder/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Grinder/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Grinder/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Guardian Jewel 2": {
+   "Silver Melding Feystone": 3.509,
+   "Carved Feystone": 1.053,
+   "Sealed Feystone": 0.596
+  },
+  "Guardian/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Guardian/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Guardian/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Guardian/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Guardian/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Guardian/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Handicraft Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Handicraft Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Handicraft/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Handicraft/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Handicraft/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Handicraft/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Handicraft/Protection Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Handicraft/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Hard Botany Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Defense Jewel 4": {
+   "Ancient Feystone": 0.095,
+   "Carved Feystone": 0.25,
+   "Sealed Feystone": 0.372
+  },
+  "Hard Dragon Res Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Enduring Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Fire Res Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Geology Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Ice Res Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Intimidator Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Hard Meowster Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Hard Specimen Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Survival Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Thunder Res Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Hard Tip Toe Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Hard Water Res Jewel 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Heavy Artillery Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Heavy Artillery Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Hungerless Jewel 1": {
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Worn Feystone": 0.108
+  },
+  "Hungerless Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Ice Res Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Ice Res Jewel+ 4": {},
+  "Intimidator Jewel 1": {
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Worn Feystone": 0.108
+  },
+  "Intimidator Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Ironwall Jewel 1": {
+   "Silver Melding Feystone": 3.509,
+   "Carved Feystone": 1.053,
+   "Sealed Feystone": 0.596,
+   "Warped Feystone": 0.3,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Ironwall Jewel+ 4": {
+   "Ancient Feystone": 0.095,
+   "Carved Feystone": 0.25,
+   "Sealed Feystone": 0.372
+  },
+  "Ironwall/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Ironwall/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Ironwall/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Ironwall/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Ironwall/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Ironwall/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Jumping Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Jumping/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Jumping/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Jumping/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Jumping/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Jumping/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Jumping/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "KO Jewel 2": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "KO/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "KO/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "KO/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "KO/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "KO/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "KO/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Magazine Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Maintenance Jewel 1": {
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Worn Feystone": 0.108
+  },
+  "Medicine Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Meowster Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Meowster Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Miasma Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Miasma Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Mighty Bow Jewel 2": {
+   "Warped Feystone": 0.682,
+   "Worn Feystone": 0.273
+  },
+  "Mighty Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.9,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.05
+  },
+  "Mighty/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Mighty/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Mighty/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Mighty/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Mighty/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Mighty/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Mind's Eye Jewel 2": {
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Mirewalker Jewel 1": {
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Worn Feystone": 0.108
+  },
+  "Mirewalker Jewel+ 4": {},
+  "Paracoat Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.9,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.05
+  },
+  "Paralyzer Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.9,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.05
+  },
+  "Paralyzer Jewel+ 4": {
+   "Ancient Feystone": 0.189,
+   "Carved Feystone": 0.5,
+   "Sealed Feystone": 0.743
+  },
+  "Pep Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Pep Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Phoenix Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Phoenix/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Phoenix/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Phoenix/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Phoenix/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Phoenix/Protection Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Phoenix/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Physique Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Physique Jewel+ 4": {
+   "Ancient Feystone": 0.095,
+   "Carved Feystone": 0.25,
+   "Sealed Feystone": 0.372
+  },
+  "Pierce Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Poisoncoat Jewel 3": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Potential Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Potential Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Potential/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Potential/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Potential/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Potential/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Potential/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Potential/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Protection Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.108
+  },
+  "Recovery Jewel 1": {
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Mysterious Feystone": 0.143
+  },
+  "Recovery Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Refresh Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Refresh/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Refresh/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Refresh/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Refresh/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Refresh/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Refresh/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Release Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Release/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Release/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Release/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Release/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Release/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Release/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Resistor Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Resistor/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Resistor/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Resistor/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Resistor/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Resistor/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Resistor/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Satiated Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Mysterious Feystone": 0.914,
+   "Glowing Feystone": 0.699,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.108
+  },
+  "Satiated/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Satiated/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Satiated/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Satiated/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Satiated/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Satiated/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Scent Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Sharp Jewel 2": {
+   "Warped Feystone": 0.9,
+   "Worn Feystone": 0.3,
+   "Glowing Feystone": 0.05
+  },
+  "Shaver Jewel 3": {},
+  "Sheath Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Sheath/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sheath/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sheath/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sheath/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Sheath/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sheath/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Shield Jewel 2": {
+   "Warped Feystone": 0.3,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Sleep Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Sleep Jewel+ 4": {
+   "Ancient Feystone": 0.189,
+   "Carved Feystone": 0.5,
+   "Sealed Feystone": 0.743
+  },
+  "Sleepcoat Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Slider Jewel 2": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Slider/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Slider/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Slider/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Slider/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Slider/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Slider/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sonorous Jewel 1": {
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Mysterious Feystone": 0.143
+  },
+  "Sonorous Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Specimen Jewel 1": {
+   "Mysterious Feystone": 4.57,
+   "Glowing Feystone": 3.495,
+   "Worn Feystone": 0.538
+  },
+  "Specimen Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Spread Jewel 3": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 0.682,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.273
+  },
+  "Sprinter Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298,
+   "Warped Feystone": 0.227,
+   "Worn Feystone": 0.091
+  },
+  "Sprinter/Attack Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sprinter/Evasion Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sprinter/Expert Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sprinter/Handicraft Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Sprinter/Physique Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Sprinter/Release Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Steadfast Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Steadfast Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Stonethrower Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Stonethrower/Attack Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Stonethrower/Evasion Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Stonethrower/Expert Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Stonethrower/Handicraft Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Stonethrower/Physique Jewel 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Stonethrower/Release Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Stream Jewel 1": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Mysterious Feystone": 0.429
+  },
+  "Stream Jewel+ 4": {
+   "Ancient Feystone": 0.284,
+   "Carved Feystone": 0.75,
+   "Sealed Feystone": 1.115
+  },
+  "Survival Jewel 1": {},
+  "Survival Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Suture Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Suture Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Tenderizer Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Steel Melding Feystone": 0.952,
+   "Worn Feystone": 0.781,
+   "Warped Feystone": 0.733,
+   "Carved Feystone": 0.526,
+   "Ancient Feystone": 0.505,
+   "Glowing Feystone": 0.324,
+   "Sealed Feystone": 0.298,
+   "Mysterious Feystone": 0.143
+  },
+  "Tenderizer/Evasion Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Tenderizer/Maintenance Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Tenderizer/Medicine Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Tenderizer/Physique Jewel 4": {
+   "Sealed Feystone": 0.533
+  },
+  "Tenderizer/Protection Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Tenderizer/Vitality Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Throttle Jewel 2": {
+   "Silver Melding Feystone": 1.754,
+   "Warped Feystone": 1.5,
+   "Carved Feystone": 0.526,
+   "Worn Feystone": 0.5,
+   "Sealed Feystone": 0.298,
+   "Glowing Feystone": 0.083
+  },
+  "Throttle Jewel+ 4": {
+   "Carved Feystone": 0.13,
+   "Sealed Feystone": 0.217
+  },
+  "Throttle/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Throttle/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Throttle/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Throttle/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Throttle/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Throttle/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Thunder Res Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Thunder Res Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Tip Toe Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Tip Toe Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Trueshot Jewel 1": {
+   "Silver Melding Feystone": 1.754,
+   "Carved Feystone": 0.526,
+   "Warped Feystone": 0.3,
+   "Sealed Feystone": 0.298,
+   "Worn Feystone": 0.1,
+   "Glowing Feystone": 0.017
+  },
+  "Trueshot Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Venom Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Silver Melding Feystone": 1.754,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714,
+   "Carved Feystone": 0.526,
+   "Sealed Feystone": 0.298
+  },
+  "Venom Jewel+ 4": {
+   "Ancient Feystone": 0.189,
+   "Carved Feystone": 0.5,
+   "Sealed Feystone": 0.743
+  },
+  "Vitality Jewel 1": {
+   "Steel Melding Feystone": 4.762,
+   "Worn Feystone": 3.905,
+   "Warped Feystone": 3.667,
+   "Ancient Feystone": 2.524,
+   "Glowing Feystone": 1.619,
+   "Mysterious Feystone": 0.714
+  },
+  "Warming Jewel 2": {},
+  "Water Res Jewel 1": {
+   "Mysterious Feystone": 2.742,
+   "Glowing Feystone": 2.097,
+   "Worn Feystone": 0.323
+  },
+  "Water Res Jewel+ 4": {
+   "Ancient Feystone": 0.647,
+   "Carved Feystone": 0.412
+  },
+  "Wind Resist Jewel 2": {
+   "Steel Melding Feystone": 2.857,
+   "Worn Feystone": 2.343,
+   "Warped Feystone": 2.2,
+   "Silver Melding Feystone": 1.754,
+   "Ancient Feystone": 1.514,
+   "Glowing Feystone": 0.971,
+   "Carved Feystone": 0.526,
+   "Mysterious Feystone": 0.429,
+   "Sealed Feystone": 0.298
+  },
+  "Wind Resist Jewel+ 4": {
+   "Sealed Feystone": 0.267
+  },
+  "Wind Resist/Evasion Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Wind Resist/Maintenance Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Wind Resist/Medicine Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Wind Resist/Physique Jewel 4": {
+   "Astral Melding Feystone": 1.087,
+   "Sealed Feystone": 0.217,
+   "Carved Feystone": 0.13
+  },
+  "Wind Resist/Protection Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  },
+  "Wind Resist/Vitality Jewel 4": {
+   "Gold Melding Feystone": 0.676,
+   "Sealed Feystone": 0.372,
+   "Carved Feystone": 0.25,
+   "Ancient Feystone": 0.095
+  }
+ },
+ "jewel_source": {
+  "Acrobat Jewel 3": "mhwiki",
+  "Antiblast Jewel 1": "mhwiki",
+  "Antiblast Jewel+ 4": "fextralife",
+  "Antidote Jewel 1": "mhwiki",
+  "Antidote Jewel+ 4": "fextralife",
+  "Antipara Jewel 1": "mhwiki",
+  "Antipara Jewel+ 4": "fextralife",
+  "Artillery Jewel 1": "mhwiki",
+  "Artillery Jewel+ 4": "fextralife",
+  "Attack Jewel 1": "mhwiki",
+  "Attack Jewel+ 4": "fextralife",
+  "Blast Jewel 1": "mhwiki",
+  "Blast Jewel+ 4": "fextralife",
+  "Blastcoat Jewel 3": "mhwiki",
+  "Blaze Jewel 1": "mhwiki",
+  "Blaze Jewel+ 4": "fextralife",
+  "Bolt Jewel 1": "mhwiki",
+  "Bolt Jewel+ 4": "fextralife",
+  "Bomber Jewel 1": "mhwiki",
+  "Bomber/Attack Jewel 4": "mhwiki",
+  "Bomber/Evasion Jewel 4": "mhwiki",
+  "Bomber/Expert Jewel 4": "mhwiki",
+  "Bomber/Handicraft Jewel 4": "mhwiki",
+  "Bomber/Physique Jewel 4": "mhwiki",
+  "Bomber/Release Jewel 4": "mhwiki",
+  "Botany Jewel 1": "mhwiki",
+  "Botany Jewel+ 4": "fextralife",
+  "Brace Jewel 3": "mhwiki",
+  "Brace/Evasion Jewel 4": "mhwiki",
+  "Brace/Maintenance Jewel 4": "mhwiki",
+  "Brace/Medicine Jewel 4": "mhwiki",
+  "Brace/Physique Jewel 4": "mhwiki",
+  "Brace/Protection Jewel 4": "mhwiki",
+  "Brace/Vitality Jewel 4": "mhwiki",
+  "Challenger Jewel 2": "mhwiki",
+  "Challenger Jewel+ 4": "fextralife",
+  "Challenger/Evasion Jewel 4": "mhwiki",
+  "Challenger/Maintenance Jewel 4": "mhwiki",
+  "Challenger/Medicine Jewel 4": "mhwiki",
+  "Challenger/Physique Jewel 4": "mhwiki",
+  "Challenger/Protection Jewel 4": "mhwiki",
+  "Challenger/Vitality Jewel 4": "mhwiki",
+  "Charger Jewel 2": "mhwiki",
+  "Charger/Evasion Jewel 4": "mhwiki",
+  "Charger/Maintenance Jewel 4": "mhwiki",
+  "Charger/Medicine Jewel 4": "mhwiki",
+  "Charger/Physique Jewel 4": "mhwiki",
+  "Charger/Protection Jewel 4": "mhwiki",
+  "Charger/Vitality Jewel 4": "mhwiki",
+  "Cooling Jewel 2": "mhwiki",
+  "Crisis Jewel 1": "mhwiki",
+  "Crisis/Attack Jewel 4": "mhwiki",
+  "Crisis/Evasion Jewel 4": "mhwiki",
+  "Crisis/Expert Jewel 4": "mhwiki",
+  "Crisis/Handicraft Jewel 4": "mhwiki",
+  "Crisis/Physique Jewel 4": "mhwiki",
+  "Crisis/Release Jewel 4": "mhwiki",
+  "Critical Jewel 2": "mhwiki",
+  "Critical/Evasion Jewel 4": "mhwiki",
+  "Critical/Maintenance Jewel 4": "mhwiki",
+  "Critical/Medicine Jewel 4": "mhwiki",
+  "Critical/Physique Jewel 4": "mhwiki",
+  "Critical/Protection Jewel 4": "mhwiki",
+  "Critical/Vitality Jewel 4": "mhwiki",
+  "Def Lock Jewel 1": "mhwiki",
+  "Def Lock Jewel+ 4": "fextralife",
+  "Defense Jewel 1": "mhwiki",
+  "Defense Jewel+ 4": "fextralife",
+  "Destroyer Jewel 2": "mhwiki",
+  "Destroyer/Evasion Jewel 4": "mhwiki",
+  "Destroyer/Maintenance Jewel 4": "mhwiki",
+  "Destroyer/Medicine Jewel 4": "mhwiki",
+  "Destroyer/Physique Jewel 4": "mhwiki",
+  "Destroyer/Protection Jewel 4": "mhwiki",
+  "Destroyer/Vitality Jewel 4": "mhwiki",
+  "Diversion Jewel 3": "mhwiki",
+  "Dragon Jewel 1": "mhwiki",
+  "Dragon Jewel+ 4": "fextralife",
+  "Dragon Res Jewel 1": "mhwiki",
+  "Dragon Res Jewel+ 4": "fextralife",
+  "Dragonseal Jewel 3": "mhwiki",
+  "Drain Jewel 1": "mhwiki",
+  "Drain/Attack Jewel 4": "mhwiki",
+  "Drain/Evasion Jewel 4": "mhwiki",
+  "Drain/Expert Jewel 4": "mhwiki",
+  "Drain/Handicraft Jewel 4": "mhwiki",
+  "Drain/Physique Jewel 4": "mhwiki",
+  "Drain/Release Jewel 4": "mhwiki",
+  "Draw Jewel 2": "mhwiki",
+  "Draw/Evasion Jewel 4": "mhwiki",
+  "Draw/Maintenance Jewel 4": "mhwiki",
+  "Draw/Medicine Jewel 4": "mhwiki",
+  "Draw/Physique Jewel 4": "mhwiki",
+  "Draw/Protection Jewel 4": "mhwiki",
+  "Draw/Vitality Jewel 4": "mhwiki",
+  "Earplug Jewel 3": "mhwiki",
+  "Earplug Jewel+ 4": "fextralife",
+  "Earplug/Evasion Jewel 4": "mhwiki",
+  "Earplug/Maintenance Jewel 4": "mhwiki",
+  "Earplug/Medicine Jewel 4": "mhwiki",
+  "Earplug/Physique Jewel 4": "mhwiki",
+  "Earplug/Protection Jewel 4": "mhwiki",
+  "Earplug/Vitality Jewel 4": "mhwiki",
+  "Elementless Jewel 2": "mhwiki",
+  "Enduring Jewel 1": "mhwiki",
+  "Enduring Jewel+ 4": "fextralife",
+  "Enhancer Jewel 2": "mhwiki",
+  "Enhancer/Evasion Jewel 4": "mhwiki",
+  "Enhancer/Maintenance Jewel 4": "mhwiki",
+  "Enhancer/Medicine Jewel 4": "mhwiki",
+  "Enhancer/Physique Jewel 4": "mhwiki",
+  "Enhancer/Protection Jewel 4": "mhwiki",
+  "Enhancer/Vitality Jewel 4": "mhwiki",
+  "Evasion Jewel 2": "mhwiki",
+  "Evasion Jewel+ 4": "fextralife",
+  "Expert Jewel 1": "mhwiki",
+  "Expert Jewel+ 4": "fextralife",
+  "Fire Res Jewel 1": "mhwiki",
+  "Fire Res Jewel+ 4": "fextralife",
+  "Flawless Jewel 2": "mhwiki",
+  "Flawless/Evasion Jewel 4": "mhwiki",
+  "Flawless/Maintenance Jewel 4": "mhwiki",
+  "Flawless/Medicine Jewel 4": "mhwiki",
+  "Flawless/Physique Jewel 4": "mhwiki",
+  "Flawless/Protection Jewel 4": "mhwiki",
+  "Flawless/Vitality Jewel 4": "mhwiki",
+  "Flight Jewel 2": "mhwiki",
+  "Flight/Attack Jewel 4": "mhwiki",
+  "Flight/Evasion Jewel 4": "mhwiki",
+  "Flight/Expert Jewel 4": "mhwiki",
+  "Flight/Handicraft Jewel 4": "mhwiki",
+  "Flight/Physique Jewel 4": "mhwiki",
+  "Flight/Release Jewel 4": "mhwiki",
+  "Footing Jewel 2": "mhwiki",
+  "Footing/Evasion Jewel 4": "mhwiki",
+  "Footing/Maintenance Jewel 4": "mhwiki",
+  "Footing/Medicine Jewel 4": "mhwiki",
+  "Footing/Physique Jewel 4": "mhwiki",
+  "Footing/Protection Jewel 4": "mhwiki",
+  "Footing/Vitality Jewel 4": "mhwiki",
+  "Forceshot Jewel 3": "mhwiki",
+  "Fortitude Jewel 1": "mhwiki",
+  "Fortitude/Attack Jewel 4": "mhwiki",
+  "Fortitude/Evasion Jewel 4": "mhwiki",
+  "Fortitude/Expert Jewel 4": "mhwiki",
+  "Fortitude/Handicraft Jewel 4": "mhwiki",
+  "Fortitude/Physique Jewel 4": "mhwiki",
+  "Fortitude/Release Jewel 4": "mhwiki",
+  "Friendship Jewel 1": "mhwiki",
+  "Friendship Jewel+ 4": "fextralife",
+  "Friendship/Attack Jewel 4": "mhwiki",
+  "Friendship/Evasion Jewel 4": "mhwiki",
+  "Friendship/Expert Jewel 4": "mhwiki",
+  "Friendship/Handicraft Jewel 4": "mhwiki",
+  "Friendship/Physique Jewel 4": "mhwiki",
+  "Friendship/Release Jewel 4": "mhwiki",
+  "Frost Jewel 1": "mhwiki",
+  "Frost Jewel+ 4": "fextralife",
+  "Fungiform Jewel 1": "mhwiki",
+  "Fungiform/Attack Jewel 4": "mhwiki",
+  "Fungiform/Evasion Jewel 4": "mhwiki",
+  "Fungiform/Expert Jewel 4": "mhwiki",
+  "Fungiform/Handicraft Jewel 4": "mhwiki",
+  "Fungiform/Physique Jewel 4": "mhwiki",
+  "Fungiform/Release Jewel 4": "mhwiki",
+  "Furor Jewel 2": "mhwiki",
+  "Furor Jewel+ 4": "fextralife",
+  "Furor/Evasion Jewel 4": "mhwiki",
+  "Furor/Maintenance Jewel 4": "mhwiki",
+  "Furor/Medicine Jewel 4": "mhwiki",
+  "Furor/Physique Jewel 4": "mhwiki",
+  "Furor/Protection Jewel 4": "mhwiki",
+  "Furor/Vitality Jewel 4": "mhwiki",
+  "Geology Jewel 1": "mhwiki",
+  "Geology Jewel+ 4": "fextralife",
+  "Gobbler Jewel 1": "mhwiki",
+  "Gobbler/Attack Jewel 4": "mhwiki",
+  "Gobbler/Evasion Jewel 4": "mhwiki",
+  "Gobbler/Expert Jewel 4": "mhwiki",
+  "Gobbler/Handicraft Jewel 4": "mhwiki",
+  "Gobbler/Physique Jewel 4": "mhwiki",
+  "Gobbler/Release Jewel 4": "mhwiki",
+  "Grinder Jewel 1": "mhwiki",
+  "Grinder/Attack Jewel 4": "mhwiki",
+  "Grinder/Evasion Jewel 4": "mhwiki",
+  "Grinder/Expert Jewel 4": "mhwiki",
+  "Grinder/Handicraft Jewel 4": "mhwiki",
+  "Grinder/Physique Jewel 4": "mhwiki",
+  "Grinder/Release Jewel 4": "mhwiki",
+  "Guardian Jewel 2": "mhwiki",
+  "Guardian/Attack Jewel 4": "mhwiki",
+  "Guardian/Evasion Jewel 4": "mhwiki",
+  "Guardian/Expert Jewel 4": "mhwiki",
+  "Guardian/Handicraft Jewel 4": "mhwiki",
+  "Guardian/Physique Jewel 4": "mhwiki",
+  "Guardian/Release Jewel 4": "mhwiki",
+  "Handicraft Jewel 3": "mhwiki",
+  "Handicraft Jewel+ 4": "fextralife",
+  "Handicraft/Evasion Jewel 4": "mhwiki",
+  "Handicraft/Maintenance Jewel 4": "mhwiki",
+  "Handicraft/Medicine Jewel 4": "mhwiki",
+  "Handicraft/Physique Jewel 4": "mhwiki",
+  "Handicraft/Protection Jewel 4": "mhwiki",
+  "Handicraft/Vitality Jewel 4": "mhwiki",
+  "Hard Botany Jewel+ 4": "fextralife",
+  "Hard Defense Jewel 4": "fextralife",
+  "Hard Dragon Res Jewel 4": "fextralife",
+  "Hard Enduring Jewel 4": "fextralife",
+  "Hard Fire Res Jewel 4": "fextralife",
+  "Hard Geology Jewel 4": "fextralife",
+  "Hard Ice Res Jewel 4": "fextralife",
+  "Hard Intimidator Jewel 4": "fextralife",
+  "Hard Meowster Jewel 4": "fextralife",
+  "Hard Specimen Jewel 4": "fextralife",
+  "Hard Survival Jewel 4": "fextralife",
+  "Hard Thunder Res Jewel 4": "fextralife",
+  "Hard Tip Toe Jewel 4": "fextralife",
+  "Hard Water Res Jewel 4": "fextralife",
+  "Heavy Artillery Jewel 1": "mhwiki",
+  "Heavy Artillery Jewel+ 4": "fextralife",
+  "Hungerless Jewel 1": "mhwiki",
+  "Hungerless Jewel+ 4": "fextralife",
+  "Ice Res Jewel 1": "mhwiki",
+  "Ice Res Jewel+ 4": "fextralife",
+  "Intimidator Jewel 1": "mhwiki",
+  "Intimidator Jewel+ 4": "fextralife",
+  "Ironwall Jewel 1": "mhwiki",
+  "Ironwall Jewel+ 4": "fextralife",
+  "Ironwall/Attack Jewel 4": "mhwiki",
+  "Ironwall/Evasion Jewel 4": "mhwiki",
+  "Ironwall/Expert Jewel 4": "mhwiki",
+  "Ironwall/Handicraft Jewel 4": "mhwiki",
+  "Ironwall/Physique Jewel 4": "mhwiki",
+  "Ironwall/Release Jewel 4": "mhwiki",
+  "Jumping Jewel 2": "mhwiki",
+  "Jumping/Attack Jewel 4": "mhwiki",
+  "Jumping/Evasion Jewel 4": "mhwiki",
+  "Jumping/Expert Jewel 4": "mhwiki",
+  "Jumping/Handicraft Jewel 4": "mhwiki",
+  "Jumping/Physique Jewel 4": "mhwiki",
+  "Jumping/Release Jewel 4": "mhwiki",
+  "KO Jewel 2": "mhwiki",
+  "KO/Evasion Jewel 4": "mhwiki",
+  "KO/Maintenance Jewel 4": "mhwiki",
+  "KO/Medicine Jewel 4": "mhwiki",
+  "KO/Physique Jewel 4": "mhwiki",
+  "KO/Protection Jewel 4": "mhwiki",
+  "KO/Vitality Jewel 4": "mhwiki",
+  "Magazine Jewel 2": "mhwiki",
+  "Maintenance Jewel 1": "mhwiki",
+  "Medicine Jewel 1": "mhwiki",
+  "Meowster Jewel 1": "mhwiki",
+  "Meowster Jewel+ 4": "fextralife",
+  "Miasma Jewel 1": "mhwiki",
+  "Miasma Jewel+ 4": "fextralife",
+  "Mighty Bow Jewel 2": "mhwiki",
+  "Mighty Jewel 2": "mhwiki",
+  "Mighty/Evasion Jewel 4": "mhwiki",
+  "Mighty/Maintenance Jewel 4": "mhwiki",
+  "Mighty/Medicine Jewel 4": "mhwiki",
+  "Mighty/Physique Jewel 4": "mhwiki",
+  "Mighty/Protection Jewel 4": "mhwiki",
+  "Mighty/Vitality Jewel 4": "mhwiki",
+  "Mind's Eye Jewel 2": "mhwiki",
+  "Mirewalker Jewel 1": "mhwiki",
+  "Mirewalker Jewel+ 4": "fextralife",
+  "Paracoat Jewel 3": "mhwiki",
+  "Paralyzer Jewel 1": "mhwiki",
+  "Paralyzer Jewel+ 4": "fextralife",
+  "Pep Jewel 1": "mhwiki",
+  "Pep Jewel+ 4": "fextralife",
+  "Phoenix Jewel 3": "mhwiki",
+  "Phoenix/Evasion Jewel 4": "mhwiki",
+  "Phoenix/Maintenance Jewel 4": "mhwiki",
+  "Phoenix/Medicine Jewel 4": "mhwiki",
+  "Phoenix/Physique Jewel 4": "mhwiki",
+  "Phoenix/Protection Jewel 4": "mhwiki",
+  "Phoenix/Vitality Jewel 4": "mhwiki",
+  "Physique Jewel 2": "mhwiki",
+  "Physique Jewel+ 4": "fextralife",
+  "Pierce Jewel 3": "mhwiki",
+  "Poisoncoat Jewel 3": "mhwiki",
+  "Potential Jewel 2": "mhwiki",
+  "Potential Jewel+ 4": "fextralife",
+  "Potential/Evasion Jewel 4": "mhwiki",
+  "Potential/Maintenance Jewel 4": "mhwiki",
+  "Potential/Medicine Jewel 4": "mhwiki",
+  "Potential/Physique Jewel 4": "mhwiki",
+  "Potential/Protection Jewel 4": "mhwiki",
+  "Potential/Vitality Jewel 4": "mhwiki",
+  "Protection Jewel 1": "mhwiki",
+  "Recovery Jewel 1": "mhwiki",
+  "Recovery Jewel+ 4": "fextralife",
+  "Refresh Jewel 2": "mhwiki",
+  "Refresh/Attack Jewel 4": "mhwiki",
+  "Refresh/Evasion Jewel 4": "mhwiki",
+  "Refresh/Expert Jewel 4": "mhwiki",
+  "Refresh/Handicraft Jewel 4": "mhwiki",
+  "Refresh/Physique Jewel 4": "mhwiki",
+  "Refresh/Release Jewel 4": "mhwiki",
+  "Release Jewel 3": "mhwiki",
+  "Release/Evasion Jewel 4": "mhwiki",
+  "Release/Maintenance Jewel 4": "mhwiki",
+  "Release/Medicine Jewel 4": "mhwiki",
+  "Release/Physique Jewel 4": "mhwiki",
+  "Release/Protection Jewel 4": "mhwiki",
+  "Release/Vitality Jewel 4": "mhwiki",
+  "Resistor Jewel 1": "mhwiki",
+  "Resistor/Attack Jewel 4": "mhwiki",
+  "Resistor/Evasion Jewel 4": "mhwiki",
+  "Resistor/Expert Jewel 4": "mhwiki",
+  "Resistor/Handicraft Jewel 4": "mhwiki",
+  "Resistor/Physique Jewel 4": "mhwiki",
+  "Resistor/Release Jewel 4": "mhwiki",
+  "Satiated Jewel 1": "mhwiki",
+  "Satiated/Attack Jewel 4": "mhwiki",
+  "Satiated/Evasion Jewel 4": "mhwiki",
+  "Satiated/Expert Jewel 4": "mhwiki",
+  "Satiated/Handicraft Jewel 4": "mhwiki",
+  "Satiated/Physique Jewel 4": "mhwiki",
+  "Satiated/Release Jewel 4": "mhwiki",
+  "Scent Jewel 1": "mhwiki",
+  "Sharp Jewel 2": "mhwiki",
+  "Shaver Jewel 3": "mhwiki",
+  "Sheath Jewel 1": "mhwiki",
+  "Sheath/Attack Jewel 4": "mhwiki",
+  "Sheath/Evasion Jewel 4": "mhwiki",
+  "Sheath/Expert Jewel 4": "mhwiki",
+  "Sheath/Handicraft Jewel 4": "mhwiki",
+  "Sheath/Physique Jewel 4": "mhwiki",
+  "Sheath/Release Jewel 4": "mhwiki",
+  "Shield Jewel 2": "mhwiki",
+  "Sleep Jewel 1": "mhwiki",
+  "Sleep Jewel+ 4": "fextralife",
+  "Sleepcoat Jewel 3": "mhwiki",
+  "Slider Jewel 2": "mhwiki",
+  "Slider/Attack Jewel 4": "mhwiki",
+  "Slider/Evasion Jewel 4": "mhwiki",
+  "Slider/Expert Jewel 4": "mhwiki",
+  "Slider/Handicraft Jewel 4": "mhwiki",
+  "Slider/Physique Jewel 4": "mhwiki",
+  "Slider/Release Jewel 4": "mhwiki",
+  "Sonorous Jewel 1": "mhwiki",
+  "Sonorous Jewel+ 4": "fextralife",
+  "Specimen Jewel 1": "mhwiki",
+  "Specimen Jewel+ 4": "fextralife",
+  "Spread Jewel 3": "mhwiki",
+  "Sprinter Jewel 2": "mhwiki",
+  "Sprinter/Attack Jewel 4": "mhwiki",
+  "Sprinter/Evasion Jewel 4": "mhwiki",
+  "Sprinter/Expert Jewel 4": "mhwiki",
+  "Sprinter/Handicraft Jewel 4": "mhwiki",
+  "Sprinter/Physique Jewel 4": "mhwiki",
+  "Sprinter/Release Jewel 4": "mhwiki",
+  "Steadfast Jewel 1": "mhwiki",
+  "Steadfast Jewel+ 4": "fextralife",
+  "Stonethrower Jewel 1": "mhwiki",
+  "Stonethrower/Attack Jewel 4": "mhwiki",
+  "Stonethrower/Evasion Jewel 4": "mhwiki",
+  "Stonethrower/Expert Jewel 4": "mhwiki",
+  "Stonethrower/Handicraft Jewel 4": "mhwiki",
+  "Stonethrower/Physique Jewel 4": "mhwiki",
+  "Stonethrower/Release Jewel 4": "mhwiki",
+  "Stream Jewel 1": "mhwiki",
+  "Stream Jewel+ 4": "fextralife",
+  "Survival Jewel 1": "none",
+  "Survival Jewel+ 4": "fextralife",
+  "Suture Jewel 1": "mhwiki",
+  "Suture Jewel+ 4": "fextralife",
+  "Tenderizer Jewel 2": "mhwiki",
+  "Tenderizer/Evasion Jewel 4": "mhwiki",
+  "Tenderizer/Maintenance Jewel 4": "mhwiki",
+  "Tenderizer/Medicine Jewel 4": "mhwiki",
+  "Tenderizer/Physique Jewel 4": "mhwiki",
+  "Tenderizer/Protection Jewel 4": "mhwiki",
+  "Tenderizer/Vitality Jewel 4": "mhwiki",
+  "Throttle Jewel 2": "mhwiki",
+  "Throttle Jewel+ 4": "fextralife",
+  "Throttle/Evasion Jewel 4": "mhwiki",
+  "Throttle/Maintenance Jewel 4": "mhwiki",
+  "Throttle/Medicine Jewel 4": "mhwiki",
+  "Throttle/Physique Jewel 4": "mhwiki",
+  "Throttle/Protection Jewel 4": "mhwiki",
+  "Throttle/Vitality Jewel 4": "mhwiki",
+  "Thunder Res Jewel 1": "mhwiki",
+  "Thunder Res Jewel+ 4": "fextralife",
+  "Tip Toe Jewel 1": "mhwiki",
+  "Tip Toe Jewel+ 4": "fextralife",
+  "Trueshot Jewel 1": "mhwiki",
+  "Trueshot Jewel+ 4": "fextralife",
+  "Venom Jewel 1": "mhwiki",
+  "Venom Jewel+ 4": "fextralife",
+  "Vitality Jewel 1": "mhwiki",
+  "Warming Jewel 2": "mhwiki",
+  "Water Res Jewel 1": "mhwiki",
+  "Water Res Jewel+ 4": "fextralife",
+  "Wind Resist Jewel 2": "mhwiki",
+  "Wind Resist Jewel+ 4": "fextralife",
+  "Wind Resist/Evasion Jewel 4": "mhwiki",
+  "Wind Resist/Maintenance Jewel 4": "mhwiki",
+  "Wind Resist/Medicine Jewel 4": "mhwiki",
+  "Wind Resist/Physique Jewel 4": "mhwiki",
+  "Wind Resist/Protection Jewel 4": "mhwiki",
+  "Wind Resist/Vitality Jewel 4": "mhwiki"
+ }
+}

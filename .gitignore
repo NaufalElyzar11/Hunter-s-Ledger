@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output (start-companion.bat always rebuilds)
+dist/
+server/dist/
+web/dist/
+
+# Personal progress data: keep it out of git, use the in-app Backup feature instead
+storage/user.db
+storage/user.db-*
+storage/*.db-wal
+storage/*.db-shm
+storage/*.db-journal
+storage/backups/
+
+# Raw third-party dataset (MHWorldData), cloned separately; see README
+data/raw/
+
+# game.db and guides.db ARE committed so the app runs right after cloning.
+# They are rebuilt with `npm run etl` / `npm run etl:guides`.
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment, logs, OS and editor files
+.env
+.env.*
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

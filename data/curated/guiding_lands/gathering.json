@@ -1,0 +1,57 @@
+{
+  "entries": [
+    { "item_name": "Decayed Crystal", "region": "Forest", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Pasang Geology Lv 3 untuk +1 kali tambang per node. Jangan habiskan node terakhir jika ingin menjaga level node tetap tinggi." },
+    { "item_name": "Forest Crystal", "region": "Forest", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Pasang Geology Lv 3 untuk tambahan hasil tambang di Forest Region." },
+    { "item_name": "Prosperous Crystal", "region": "Forest", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga level Mining Outcrop Forest di Merah (jangan ambil gathering terakhir agar bar tidak reset ke Kuning)." },
+    { "item_name": "Guiding Forest Crystal", "region": "Forest", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Penuhi bar Mining Outcrop Forest sampai muncul Giant Outcrop (100% drop 1x, lalu bar reset ke awal)." },
+
+    { "item_name": "Cracked Crystal", "region": "Wildspire", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Pasang Geology Lv 3 untuk +1 kali tambang di Wildspire Region." },
+    { "item_name": "Wasteland Crystal", "region": "Wildspire", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Tambang Mining Outcrop Wildspire pada bar Oranye dengan Geology Lv 3." },
+    { "item_name": "Serene Crystal", "region": "Wildspire", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga Mining Outcrop Wildspire tetap di bar Merah." },
+    { "item_name": "Guiding Wasteland Crystal", "region": "Wildspire", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Mining Outcrop Wildspire penuh; pasti menjatuhkan 1 kristal." },
+
+    { "item_name": "Pale Crystal", "region": "Coral", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Tambang di area Coral Region Guiding Lands dengan Geology Lv 3." },
+    { "item_name": "Reef Crystal", "region": "Coral", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Tambang Mining Outcrop Coral saat bar berada di Oranye." },
+    { "item_name": "Deepsea Crystal", "region": "Coral", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga bar Mining Outcrop Coral tetap di Merah dengan menyisakan 1 kali tambang per node." },
+    { "item_name": "Guiding Reef Crystal", "region": "Coral", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Tambang terus di Coral Region hingga muncul Giant Mining Outcrop; 100% menjatuhkan Guiding Reef Crystal." },
+
+    { "item_name": "Distorted Crystal", "region": "Rotted", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Tambang di area Rotted Region Guiding Lands dengan Geology Lv 3." },
+    { "item_name": "Effluvial Crystal", "region": "Rotted", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Tambang Mining Outcrop Rotted pada bar Oranye." },
+    { "item_name": "Twilight Crystal", "region": "Rotted", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga bar Mining Outcrop Rotted di Merah." },
+    { "item_name": "Guiding Effluvial Crystal", "region": "Rotted", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Didapat pasti dari Giant Mining Outcrop saat bar tambang Rotted penuh." },
+
+    { "item_name": "Melted Crystal", "region": "Volcanic", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Tambang di area Volcanic Region Guiding Lands dengan Geology Lv 3." },
+    { "item_name": "Magma Crystal", "region": "Volcanic", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Tambang Mining Outcrop Volcanic pada bar Oranye." },
+    { "item_name": "Hellfire Crystal", "region": "Volcanic", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga bar Mining Outcrop Volcanic di Merah." },
+    { "item_name": "Guiding Magma Crystal", "region": "Volcanic", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Didapat pasti dari Giant Mining Outcrop Volcanic saat bar penuh." },
+
+    { "item_name": "Frozen Crystal", "region": "Tundra", "node_type": "Mining Outcrop", "node_tier": "Low (Kuning)", "tip": "Tambang di area Tundra Region Guiding Lands dengan Geology Lv 3." },
+    { "item_name": "Rime Crystal", "region": "Tundra", "node_type": "Mining Outcrop", "node_tier": "Mid (Oranye)", "tip": "Tambang Mining Outcrop Tundra pada bar Oranye." },
+    { "item_name": "Daybreak Crystal", "region": "Tundra", "node_type": "Mining Outcrop", "node_tier": "High (Merah)", "tip": "Jaga bar Mining Outcrop Tundra di Merah." },
+    { "item_name": "Guiding Rime Crystal", "region": "Tundra", "node_type": "Giant Mining Outcrop", "node_tier": "Giant (Penuh)", "tip": "Didapat pasti dari Giant Mining Outcrop Tundra saat bar penuh." },
+
+    { "item_name": "Woodland Greatbone", "region": "Forest", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Pasang Geology Lv 3 untuk +1 kali ambil di Bonepile Forest." },
+    { "item_name": "Slumbering Greatbone", "region": "Forest", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Forest di Merah." },
+    { "item_name": "Guiding Forest Dragonbone", "region": "Forest", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Forest penuh; 100% drop." },
+
+    { "item_name": "Wasteland Cragbone", "region": "Wildspire", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Ambil Bonepile di Wildspire Region dengan Geology Lv 3." },
+    { "item_name": "Tempered Cragbone", "region": "Wildspire", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Wildspire di Merah." },
+    { "item_name": "Guiding Wasteland Dragonbone", "region": "Wildspire", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Wildspire penuh; 100% drop." },
+
+    { "item_name": "Coral Crimsonbone", "region": "Coral", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Ambil Bonepile di Coral Region dengan Geology Lv 3." },
+    { "item_name": "Vibrant Crimsonbone", "region": "Coral", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Coral di Merah." },
+    { "item_name": "Guiding Reef Dragonbone", "region": "Coral", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Coral penuh; 100% drop." },
+
+    { "item_name": "Effluvial Frenzybone", "region": "Rotted", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Ambil Bonepile di Rotted Region dengan Geology Lv 3." },
+    { "item_name": "Afflicted Frenzybone", "region": "Rotted", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Rotted di Merah." },
+    { "item_name": "Guiding Rotted Dragonbone", "region": "Rotted", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Rotted penuh; 100% drop." },
+
+    { "item_name": "Volcanic Wildbone", "region": "Volcanic", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Ambil Bonepile di Volcanic Region dengan Geology Lv 3." },
+    { "item_name": "Dragonscorched Wildbone", "region": "Volcanic", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Volcanic di Merah." },
+    { "item_name": "Guiding Volcanic Dragonbone", "region": "Volcanic", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Volcanic penuh; 100% drop." },
+
+    { "item_name": "Tundra Icebone", "region": "Tundra", "node_type": "Bonepile", "node_tier": "Mid (Oranye)", "tip": "Ambil Bonepile di Tundra Region dengan Geology Lv 3." },
+    { "item_name": "Everfrost Icebone", "region": "Tundra", "node_type": "Bonepile", "node_tier": "High (Merah)", "tip": "Jaga bar Bonepile Tundra di Merah." },
+    { "item_name": "Guiding Tundra Dragonbone", "region": "Tundra", "node_type": "Giant Bonepile", "node_tier": "Giant (Penuh)", "tip": "Muncul otomatis saat bar Bonepile Tundra penuh; 100% drop." }
+  ]
+}

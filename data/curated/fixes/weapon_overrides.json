@@ -1,0 +1,27 @@
+{
+  "_note": "Koreksi nilai yang kosong di MHWorldData. Setiap baris wajib punya sumber; ETL menolak override untuk kolom yang sudah terisi di dataset.",
+  "weapons": [
+    {
+      "name": "Fatalis Gunlance",
+      "weapon_type": "gunlance",
+      "set": { "shelling": "normal", "shelling_level": 7 },
+      "sources": [
+        "https://mhworld.kiranico.com/en/weapons/5aSvbfPM/fatalis-gunlance",
+        "https://mhw.poedb.tw/eng/weapon/Fatalis%20Gunlance",
+        "https://monsterhunter.fandom.com/wiki/Fatalis_Gunlance_(MHWI)"
+      ]
+    },
+    {
+      "name": "True Fatalis Gunlance",
+      "weapon_type": "gunlance",
+      "set": { "shelling": "normal", "shelling_level": 7 },
+      "sources": [
+        "https://mhworld.kiranico.com/en/weapons/VwSp8fqk/true-fatalis-gunlance",
+        "https://mhw.poedb.tw/eng/weapon/True%20Fatalis%20Gunlance",
+        "https://monsterhunterworld.wiki.fextralife.com/True+Fatalis+Gunlance",
+        "https://game8.co/games/Monster-Hunter-World/archives/303895"
+      ],
+      "conflict": "monsterhunterwiki.org (diedit 14 November 2026) menulis Normal Lv 6; dua database datamine (Kiranico, poedb) dan tiga wiki lain menulis Normal Lv 7."
+    }
+  ]
+}

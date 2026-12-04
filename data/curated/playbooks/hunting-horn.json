@@ -1,0 +1,140 @@
+{
+  "weapon_type": "hunting-horn",
+  "label": "Hunting Horn",
+  "summary": "Senjata impact yang memberi buff lewat melodi. Setiap ayunan menambah not; susun not menjadi melodi lalu mainkan dengan Perform.",
+  "clutch": {
+    "weight": "heavy",
+    "tenderize_hits": 1,
+    "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh."
+  },
+  "archetypes": [
+    {
+      "id": "hh-melody",
+      "name": "Melody Support",
+      "summary": "Jaga buff utama tim (misalnya Attack Up atau Health Recovery) tetap aktif sambil menyerang kepala.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Tiga ayunan berbeda memberi tiga not. Perform memainkan melodi yang tersusun, Encore memperpanjang dan menguatkan efeknya.",
+      "skills_required": [
+        {
+          "skill": "Horn Maestro",
+          "level": 1,
+          "reason": "Durasi melodi lebih panjang sehingga Perform lebih jarang."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Kepala adalah target utama impact dan titik lemah."
+        },
+        {
+          "skill": "Attack Boost",
+          "level": 4,
+          "reason": "Damage dasar untuk senjata dengan banyak hit impact."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Earplugs",
+          "level": 3,
+          "reason": "Tetap bisa memainkan melodi saat monster mengaum."
+        },
+        {
+          "skill": "Health Boost",
+          "level": 3,
+          "reason": "HP lebih besar untuk posisi menempel."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Menyusun not dasar",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Left Swing (Note 1)"
+            },
+            {
+              "input": "C",
+              "move": "Right Swing (Note 2)"
+            },
+            {
+              "input": "T+C",
+              "move": "Backward Slam (Note 3)"
+            }
+          ],
+          "note": "Susunan not menentukan melodi; lihat daftar lagu senjata di layar Smithy."
+        },
+        {
+          "situation": "maintain",
+          "name": "Perform dan Encore",
+          "steps": [
+            {
+              "input": "R2",
+              "move": "Perform"
+            },
+            {
+              "input": "R2",
+              "move": "Encore"
+            }
+          ],
+          "note": "Encore di akhir Perform memperkuat efek melodi."
+        }
+      ]
+    },
+    {
+      "id": "hh-impact",
+      "name": "Impact KO",
+      "summary": "Fokus ayunan ke kepala untuk menimbulkan stun, Perform hanya saat ada celah aman.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Setiap ayunan Hunting Horn adalah damage impact yang menumpuk KO pada kepala.",
+      "skills_required": [
+        {
+          "skill": "Slugger",
+          "level": 3,
+          "reason": "Memperbesar penumpukan KO."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Affinity dari kepala sebagai titik lemah."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Horn Maestro",
+          "level": 1,
+          "reason": "Buff tetap aktif lebih lama meski jarang Perform."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Rangkaian ayunan ke kepala",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Left Swing"
+            },
+            {
+              "input": "C",
+              "move": "Right Swing"
+            },
+            {
+              "input": "T+C",
+              "move": "Backward Slam"
+            }
+          ],
+          "note": "Ulangi ke kepala saat monster terjatuh untuk KO beruntun."
+        }
+      ]
+    }
+  ]
+}

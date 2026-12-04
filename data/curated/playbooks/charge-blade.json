@@ -1,0 +1,179 @@
+{
+  "weapon_type": "charge-blade",
+  "label": "Charge Blade",
+  "summary": "Sword dan shield untuk mengisi phial dan guard point, axe untuk menghabiskan phial lewat Discharge.",
+  "clutch": {
+    "weight": "heavy",
+    "tenderize_hits": 1,
+    "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh."
+  },
+  "archetypes": [
+    {
+      "id": "cb-saed",
+      "name": "SAED (Impact Phial)",
+      "summary": "Isi phial, charge shield, lalu Super Amped Element Discharge. Guard point membuka jalan cepat ke SAED.",
+      "position": "stick",
+      "commitment": "high",
+      "defense": [
+        "guard",
+        "counter"
+      ],
+      "core_mechanic": "Damage ledakan impact phial dihitung dari Artillery dan attack, bukan affinity. Guard point yang menahan serangan bisa langsung disambung ke Amped Element Discharge.",
+      "skills_required": [
+        {
+          "skill": "Artillery",
+          "level": 3,
+          "reason": "Menaikkan damage ledakan phial impact."
+        },
+        {
+          "skill": "Attack Boost",
+          "level": 4,
+          "reason": "Ledakan phial impact ikut naik bersama attack."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Guard",
+          "level": 2,
+          "reason": "Guard point dan guard biasa lebih stabil."
+        },
+        {
+          "skill": "Offensive Guard",
+          "level": 3,
+          "reason": "Bonus attack setelah guard tepat waktu."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Isi phial dan charge shield",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Sword: Weak Slash"
+            },
+            {
+              "input": "R2+C",
+              "move": "Charge Phial"
+            },
+            {
+              "input": "hold T",
+              "move": "Condensed Element Slash"
+            }
+          ],
+          "note": "Lepas pada waktu yang tepat agar shield terisi."
+        },
+        {
+          "situation": "max-dps",
+          "name": "SAED dari Shield Thrust",
+          "steps": [
+            {
+              "input": "FWD+T",
+              "move": "Sword: Forward Slash"
+            },
+            {
+              "input": "T+C",
+              "move": "Shield Thrust"
+            },
+            {
+              "input": "T+C",
+              "move": "Amped Element Discharge"
+            },
+            {
+              "input": "T+C",
+              "move": "Super Amped Element Discharge"
+            }
+          ],
+          "note": "SAED menghabiskan semua phial. Isi ulang sebelum mengulang."
+        },
+        {
+          "situation": "neutral",
+          "name": "Guard point ke SAED",
+          "steps": [
+            {
+              "input": "R2+T",
+              "move": "Morph Slash (guard point di awal)"
+            },
+            {
+              "input": "T+C",
+              "move": "Amped Element Discharge"
+            },
+            {
+              "input": "T+C",
+              "move": "Super Amped Element Discharge"
+            }
+          ],
+          "note": "Arahkan Morph Slash agar guard point menahan serangan monster, lalu langsung discharge."
+        }
+      ]
+    },
+    {
+      "id": "cb-savage-axe",
+      "name": "Savage Axe",
+      "summary": "Mode axe yang diperkuat: setiap serangan axe memicu ledakan phial berulang sambil phial terkuras perlahan.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "guard",
+        "evade"
+      ],
+      "core_mechanic": "Savage Axe aktif saat Elemental Roundslash dilakukan dengan shield sudah merah dan phial terisi. Cocok untuk phial Power Element.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Serangan axe ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Hit kritikal axe lebih kuat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Artillery",
+          "level": 2,
+          "reason": "Membantu bila phial bertipe impact."
+        },
+        {
+          "skill": "Guard",
+          "level": 2,
+          "reason": "Bertahan saat kembali ke mode sword."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Masuk Savage Axe",
+          "steps": [
+            {
+              "input": "T+C",
+              "move": "Amped Element Discharge"
+            },
+            {
+              "input": "R2",
+              "move": "Elemental Roundslash"
+            }
+          ],
+          "note": "Butuh shield merah dan phial terisi."
+        },
+        {
+          "situation": "neutral",
+          "name": "Rangkaian axe",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Axe: Rising Slash"
+            },
+            {
+              "input": "T",
+              "move": "Axe: Overhead Slash"
+            }
+          ],
+          "note": "Selama Savage Axe aktif, setiap hit axe memicu ledakan phial."
+        }
+      ]
+    }
+  ]
+}

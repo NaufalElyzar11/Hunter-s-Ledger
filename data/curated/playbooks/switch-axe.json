@@ -1,0 +1,140 @@
+{
+  "weapon_type": "switch-axe",
+  "label": "Switch Axe",
+  "summary": "Senjata dua mode: axe untuk jangkauan dan mengisi gauge, sword untuk damage tinggi. Mode sword yang Amped membuka Zero Sum Discharge.",
+  "clutch": {
+    "weight": "heavy",
+    "tenderize_hits": 1,
+    "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh."
+  },
+  "archetypes": [
+    {
+      "id": "sa-zsd",
+      "name": "Sword Amped + Zero Sum Discharge",
+      "summary": "Bertahan di mode sword yang Amped dan pakai Zero Sum Discharge saat monster terbuka.",
+      "position": "stick",
+      "commitment": "high",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Mengenai monster di mode sword mengisi status Amped. Element Discharge yang mengenai saat Amped menjadi Zero Sum Discharge.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Banyak hit sword ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Hit kritikal lebih kuat."
+        },
+        {
+          "skill": "Power Prolonger",
+          "level": 2,
+          "reason": "Status Amped bertahan lebih lama."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Handicraft",
+          "level": 2,
+          "reason": "Mode sword cepat menguras ketajaman."
+        },
+        {
+          "skill": "Flinch Free",
+          "level": 3,
+          "reason": "Zero Sum Discharge tidak terputus oleh teman."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Mengisi Amped di mode sword",
+          "steps": [
+            {
+              "input": "R2",
+              "move": "Morph ke Sword"
+            },
+            {
+              "input": "T",
+              "move": "Sword: Overhead Slash"
+            },
+            {
+              "input": "C",
+              "move": "Double Slash"
+            },
+            {
+              "input": "C",
+              "move": "Heavenward Flurry"
+            }
+          ],
+          "note": "Ulangi rangkaian ini sampai status Amped aktif."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Zero Sum Discharge",
+          "steps": [
+            {
+              "input": "T+C",
+              "move": "Element Discharge (saat Amped)"
+            },
+            {
+              "input": "T",
+              "move": "Tekan berulang untuk menahan Zero Sum Discharge"
+            }
+          ],
+          "note": "Hit pertama Element Discharge harus mengenai monster agar berubah menjadi Zero Sum Discharge."
+        }
+      ]
+    },
+    {
+      "id": "sa-axe",
+      "name": "Axe Mobility",
+      "summary": "Mode axe untuk jangkauan panjang dan mengisi Switch Gauge, aman untuk monster yang sering bergerak.",
+      "position": "mid",
+      "commitment": "mid",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Mode axe mengisi Switch Gauge yang dibutuhkan untuk berpindah ke mode sword.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Affinity dari titik lemah."
+        },
+        {
+          "skill": "Attack Boost",
+          "level": 4,
+          "reason": "Damage dasar mode axe."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Stamina Surge",
+          "level": 2,
+          "reason": "Wild Swing berulang menguras stamina."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Wild Swing",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Side Slash"
+            },
+            {
+              "input": "C",
+              "move": "Wild Swing (tekan berulang)"
+            }
+          ],
+          "note": "Wild Swing berulang menguras stamina; berhenti sebelum stamina habis."
+        }
+      ]
+    }
+  ]
+}

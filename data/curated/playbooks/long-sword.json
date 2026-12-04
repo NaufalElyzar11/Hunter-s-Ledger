@@ -1,0 +1,96 @@
+{
+  "weapon_type": "long-sword",
+  "label": "Long Sword",
+  "summary": "Senjata cepat dengan Spirit Gauge. Isi gauge, naikkan level gauge lewat Spirit Roundslash atau counter, lalu habiskan untuk Spirit Helm Breaker.",
+  "clutch": { "weight": "light", "tenderize_hits": 2, "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)." },
+  "archetypes": [
+    {
+      "id": "ls-iai",
+      "name": "Iai Spirit Slash + Helm Breaker",
+      "summary": "Masuk Special Sheathe, counter serangan monster dengan Iai Spirit Slash untuk menaikkan level gauge, lalu Spirit Thrust ke Spirit Helm Breaker saat gauge merah.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": ["counter", "evade"],
+      "core_mechanic": "Iai Spirit Slash dan Foresight Slash adalah counter; berhasil counter langsung menaikkan level Spirit Gauge.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Helm Breaker hampir selalu diarahkan ke kepala yang menjadi titik lemah." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Spirit Helm Breaker terdiri dari banyak hit, semuanya mendapat bonus kritikal." },
+        { "skill": "Agitator", "level": 5, "reason": "Long Sword menempel lama pada monster yang marah." }
+      ],
+      "skills_comfort": [
+        { "skill": "Evade Window", "level": 2, "reason": "Toleransi timing saat counter dan dodge lebih longgar." },
+        { "skill": "Handicraft", "level": 3, "reason": "Menjaga ketajaman putih pada senjata dengan bilah putih pendek." }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Counter dengan Special Sheathe",
+          "steps": [
+            { "input": "T", "move": "Overhead Slash" },
+            { "input": "R2+X", "move": "Special Sheathe" },
+            { "input": "R2", "move": "Iai Spirit Slash (saat serangan monster tiba)" }
+          ],
+          "note": "Jika serangan tidak datang, pakai Iai Slash sebagai ganti Iai Spirit Slash agar gauge tetap terisi."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Spirit Helm Breaker saat gauge merah",
+          "steps": [
+            { "input": "R2+T", "move": "Spirit Thrust" },
+            { "input": "T", "move": "Spirit Helm Breaker" },
+            { "input": "R2", "move": "Spirit Release Slash" }
+          ],
+          "note": "Helm Breaker menghabiskan satu level gauge. Paling efektif saat monster jatuh atau terjebak."
+        },
+        {
+          "situation": "maintain",
+          "name": "Menaikkan level gauge dengan Foresight Slash",
+          "steps": [
+            { "input": "T", "move": "Overhead Slash" },
+            { "input": "R2+C", "move": "Foresight Slash (saat serangan monster tiba)" },
+            { "input": "R2", "move": "Spirit Roundslash" }
+          ],
+          "note": "Foresight yang berhasil langsung masuk ke Spirit Roundslash untuk menaikkan level gauge."
+        }
+      ]
+    },
+    {
+      "id": "ls-spirit-blade",
+      "name": "Spirit Blade Combo (tanpa counter)",
+      "summary": "Rantai Spirit Blade I, II, III ke Spirit Roundslash untuk menaikkan gauge tanpa bergantung pada counter. Cocok saat belajar timing.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": ["evade", "mobility"],
+      "core_mechanic": "Spirit Roundslash yang mengenai monster menaikkan level gauge, dan Fade Slash memberi jalan mundur sambil tetap menyerang.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Bonus affinity utama untuk serangan cepat." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Damage kritikal untuk banyak hit." }
+      ],
+      "skills_comfort": [
+        { "skill": "Evade Window", "level": 2, "reason": "Dodge di antara rantai Spirit Blade lebih aman." }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Rantai Spirit Blade",
+          "steps": [
+            { "input": "R2", "move": "Spirit Blade I" },
+            { "input": "R2", "move": "Spirit Blade II" },
+            { "input": "R2", "move": "Spirit Blade III" },
+            { "input": "R2", "move": "Spirit Roundslash" }
+          ],
+          "note": "Butuh Spirit Gauge terisi. Spirit Roundslash yang kena menaikkan level gauge."
+        },
+        {
+          "situation": "neutral",
+          "name": "Fade Slash untuk menjaga jarak",
+          "steps": [
+            { "input": "T", "move": "Overhead Slash" },
+            { "input": "T+C", "move": "Fade Slash (bisa diarahkan)" }
+          ],
+          "note": "Arahkan Fade Slash menjauh dari serangan monster sambil tetap menyerang."
+        }
+      ]
+    }
+  ]
+}

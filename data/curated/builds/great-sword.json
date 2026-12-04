@@ -1,0 +1,697 @@
+{
+ "weapon_type": "great-sword",
+ "label": "Great Sword",
+ "builds": [
+  {
+   "id": "gs-low-rank",
+   "stage": "low-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Low Rank: Bone Slasher II",
+   "weapon": "Bone Slasher II",
+   "loadout": "lr-raw",
+   "decorations": {
+    "meta": [],
+    "budget": []
+   },
+   "why": [
+    "Raw efektif tertinggi di Rarity 4 pada data (attack × (1 + 0,25 × affinity)), di luar seri Defender.",
+    "Rathalos memberi Attack Boost dan Weakness Exploit, Odogaron dan Kulu-Ya-Ku memberi Critical Eye.",
+    "Armor Low Rank belum punya slot dekorasi; dekorasi baru didapat dari feystone di High Rank."
+   ]
+  },
+  {
+   "id": "gs-high-rank",
+   "stage": "high-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword High Rank: Purgation's Atrocity",
+   "weapon": "Purgation's Atrocity",
+   "loadout": "hr-raw-teo",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Expert Jewel 1",
+      "count": 6
+     }
+    ]
+   },
+   "why": [
+    "Senjata Nergigante High Rank: raw tinggi dengan affinity 0% yang ditutup skill armor.",
+    "Tiga bagian Teostra β memberi Master's Touch; Dober dan Nergigante menambah Attack Boost.",
+    "Meta memakai jewel High Rank sampai Rarity 8; Budget hanya Rarity 5 dan 6 yang paling sering keluar dari feystone."
+   ]
+  },
+  {
+   "id": "gs-early-mr",
+   "stage": "early-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Banbaro Awal MR",
+   "weapon": "Mammoth Greataxe II",
+   "loadout": "mr-early-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Charger/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Evasion Jewel 4",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Senjata dari monster awal Master Rank dengan raw tinggi dan slot Lv 4 untuk jewel MR pertama.",
+    "Armor memakai bagian β+ monster awal: Critical Eye dari Kulu-Ya-Ku, Critical Boost dari lengan Kulu, Agitator dari pinggang Barroth."
+   ]
+  },
+  {
+   "id": "gs-mid-mr",
+   "stage": "mid-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Tigrex Pertengahan Story",
+   "weapon": "Tigrex Great Sword",
+   "loadout": "mr-mid-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Senjata Tigrex punya raw sangat tinggi; affinity negatifnya ditutup oleh Weakness Exploit, Agitator, dan Critical Eye dari armor.",
+    "Armor gabungan Tigrex, Rathalos, Brachydios, dan Odogaron Master Rank."
+   ]
+  },
+  {
+   "id": "gs-pre-shara",
+   "stage": "pre-shara",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Acidic Glavenus Menjelang Shara",
+   "weapon": "Acid Shredder II",
+   "loadout": "mr-preshara-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Tenderizer/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Critical/Evasion Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Senjata Acidic Glavenus: raw tinggi, affinity 0%, dan satu slot Lv 4.",
+    "Dua bagian Ruiner Nergigante menambah Attack Boost dan Agitator sebelum melawan Shara Ishvalda."
+   ]
+  },
+  {
+   "id": "gs-post-story",
+   "stage": "post-story",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Rajang + 3 Teostra",
+   "weapon": "Great Demon Rod",
+   "loadout": "mr-post-teostra",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 4
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Senjata Rajang punya raw tinggi dan slot Lv 4 di tahap ini.",
+    "Tiga bagian Teostra (Master's Touch) menahan konsumsi ketajaman saat critical, transisi sebelum Raging Brachydios."
+   ]
+  },
+  {
+   "id": "gs-pre-fatalis",
+   "stage": "pre-fatalis",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Lightbreak (General)",
+   "weapon": "Lightbreak Blade",
+   "loadout": "mr-prefatalis-2rb3teo",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Evasion Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 5
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Lightbreak (Raging Brachydios) adalah senjata raw serba guna untuk berburu monster umum sebelum Fatalis.",
+    "2 bagian Raging Brachy membuka Agitator Secret, 3 bagian Teostra memberi Master's Touch."
+   ],
+   "expect": {
+    "Weakness Exploit": 3,
+    "Critical Boost": 3
+   }
+  },
+  {
+   "id": "gs-endgame",
+   "stage": "endgame",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Fatalis Endgame",
+   "weapon": "Black Fatalis Blade",
+   "loadout": "mr-endgame-fatalis",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Critical/Evasion Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Critical/Protection Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Handicraft Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Handicraft/Protection Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Protection Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 7
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Senjata Fatalis memiliki raw tertinggi untuk jenisnya.",
+    "4 bagian Fatalis memberi Inheritance (membuka batas skill Secret seperti Agitator Lv 7) dan Transcendance."
+   ],
+   "expect": {
+    "Weakness Exploit": 3,
+    "Critical Boost": 3,
+    "Agitator": 7
+   }
+  },
+  {
+   "id": "gs-anti-fatalis",
+   "stage": "endgame",
+   "contexts": [
+    "anti-fatalis"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Anti-Fatalis",
+   "weapon": "Black Fatalis Blade",
+   "loadout": "mr-endgame-fatalis",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Heavy Artillery Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Destroyer/Vitality Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Charger/Evasion Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Critical/Protection Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Hard Fire Res Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Heavy Artillery Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Destroyer Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 5
+     }
+    ]
+   },
+   "why": [
+    "Heavy Artillery Lv 2 menggandakan damage Ballista dan Cannon di arena Castle Schrade.",
+    "Partbreaker membantu mematahkan tanduk Fatalis lebih cepat.",
+    "Bawa Fireproof Mantle+ untuk serangan api besar Fatalis."
+   ],
+   "expect": {
+    "Heavy Artillery": 2
+   }
+  },
+  {
+   "id": "gs-alatreon-fire",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-fire"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Anti-Alatreon (Fire Active)",
+   "weapon": "Kjárr Fellsword \"Ice\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ],
+    "budget": [
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 5
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Saat Alatreon dalam Fire Active ia lemah terhadap Ice: pakai senjata Kjárr Ice.",
+    "Ice Attack tinggi + True Critical Element membantu memenuhi cek damage elemen saat Escaton Judgment.",
+    "Patahkan tanduk saat fase Dragon untuk menjatuhkannya (topple)."
+   ],
+   "charm": "Frost Charm V",
+   "expect": {
+    "Ice Attack": 6,
+    "True Critical Element": 1
+   }
+  },
+  {
+   "id": "gs-alatreon-ice",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-ice"
+   ],
+   "archetype": "gs-tcs",
+   "title": "Great Sword Anti-Alatreon (Ice Active)",
+   "weapon": "Kjárr Fellsword \"King\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 5
+     }
+    ],
+    "budget": [
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 5
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Saat Alatreon dalam Ice Active ia lemah terhadap Fire: pakai senjata Kjárr api.",
+    "Fire Attack tinggi + True Critical Element membantu memenuhi cek damage elemen saat Escaton Judgment.",
+    "Patahkan tanduk saat fase Dragon untuk menjatuhkannya (topple)."
+   ],
+   "charm": "Blaze Charm V",
+   "expect": {
+    "Fire Attack": 6,
+    "True Critical Element": 1
+   }
+  },
+  {
+   "id": "gs-frostcraft",
+   "stage": "post-story",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "gs-frostcraft",
+   "title": "Great Sword Frostcraft Crit Draw",
+   "weapon": "Winged Seraphyd",
+   "loadout": "mr-velkhana-frostcraft",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Draw/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Charger/Vitality Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Charger/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 3
+     },
+     {
+      "name": "Protection Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Draw Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Charger Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 6
+     }
+    ]
+   },
+   "why": [
+    "Lima bagian Velkhana: Frostcraft menaikkan damage selama senjata tersarung.",
+    "Critical Draw 3 membuat tebasan cabut senjata selalu kritikal, Quick Sheath mempercepat siklus sarung dan cabut."
+   ],
+   "charm": "Critical Charm III",
+   "expect": {
+    "Critical Draw": 3,
+    "Frostcraft": 1
+   }
+  }
+ ],
+ "_note": "Build Batch 1. Dekorasi disusun dengan kalkulator dari game.db; total skill dihitung ulang oleh ETL dan tidak diketik manual."
+}

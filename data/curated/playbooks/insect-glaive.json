@@ -1,0 +1,127 @@
+{
+  "weapon_type": "insect-glaive",
+  "label": "Insect Glaive",
+  "summary": "Senjata udara dengan kinsect. Ambil tiga ekstrak (merah, putih, oranye) untuk buff penuh, lalu serang dari darat atau udara.",
+  "clutch": {
+    "weight": "light",
+    "tenderize_hits": 2,
+    "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)."
+  },
+  "archetypes": [
+    {
+      "id": "ig-ground",
+      "name": "Triple Extract Ground",
+      "summary": "Ambil tiga ekstrak dengan kinsect, lalu menempel di darat dengan rangkaian yang diperkuat ekstrak merah.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Ekstrak merah memperkuat serangan dan mengganti Overhead Smash menjadi Tornado Slash.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Banyak hit cepat ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Hit kritikal lebih kuat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Power Prolonger",
+          "level": 2,
+          "reason": "Durasi buff ekstrak lebih lama."
+        },
+        {
+          "skill": "Handicraft",
+          "level": 2,
+          "reason": "Menjaga ketajaman tertinggi."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Ambil ekstrak dengan kinsect",
+          "steps": [
+            {
+              "input": "L2",
+              "move": "Bidik kinsect"
+            },
+            {
+              "input": "R2",
+              "move": "Tembakkan kinsect ke bagian ekstrak"
+            },
+            {
+              "input": "L2+C",
+              "move": "Panggil kinsect kembali"
+            }
+          ],
+          "note": "Warna ekstrak tergantung bagian tubuh dan jenis monster; ambil merah, putih, dan oranye untuk buff penuh."
+        },
+        {
+          "situation": "neutral",
+          "name": "Harvest Extract",
+          "steps": [
+            {
+              "input": "L2+T",
+              "move": "Harvest Extract"
+            }
+          ],
+          "note": "Kinsect mengambil ekstrak dari beberapa bagian sekaligus."
+        }
+      ]
+    },
+    {
+      "id": "ig-aerial",
+      "name": "Aerial Vault",
+      "summary": "Vault ke udara, serang dari atas untuk menumpuk mount, dan pakai midair evade untuk tetap di udara.",
+      "position": "hit-run",
+      "commitment": "low",
+      "defense": [
+        "mobility",
+        "evade"
+      ],
+      "core_mechanic": "Serangan udara menumpuk nilai mount; Airborne menaikkan damage serangan lompatan.",
+      "skills_required": [
+        {
+          "skill": "Airborne",
+          "level": 1,
+          "reason": "Damage serangan lompatan +30%."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Stamina Surge",
+          "level": 2,
+          "reason": "Vault menguras stamina."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Vault ke serangan udara",
+          "steps": [
+            {
+              "input": "R2+X",
+              "move": "Vault"
+            },
+            {
+              "input": "C",
+              "move": "Jumping Advancing Slash"
+            },
+            {
+              "input": "X",
+              "move": "Midair Evade"
+            }
+          ],
+          "note": "Midair Evade menjaga posisi di udara untuk serangan berikutnya."
+        }
+      ]
+    }
+  ]
+}

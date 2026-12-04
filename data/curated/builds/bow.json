@@ -1,0 +1,660 @@
+{
+ "weapon_type": "bow",
+ "label": "Bow",
+ "builds": [
+  {
+   "id": "bow-low-rank",
+   "stage": "low-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-power",
+   "title": "Bow Low Rank: Diablos Bow I",
+   "weapon": "Diablos Bow I",
+   "loadout": "lr-raw",
+   "decorations": {
+    "meta": [],
+    "budget": []
+   },
+   "why": [
+    "Raw efektif tertinggi di antara bow Rarity 4 pada data (attack × (1 + 0,25 × affinity)), di luar seri Defender; mendukung Power Coating.",
+    "Rathalos memberi Attack Boost dan Weakness Exploit, Odogaron dan Kulu-Ya-Ku memberi Critical Eye.",
+    "Armor Low Rank belum punya slot dekorasi; dekorasi baru didapat dari feystone di High Rank."
+   ],
+   "coating": "power"
+  },
+  {
+   "id": "bow-high-rank",
+   "stage": "high-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-power",
+   "title": "Bow High Rank: Doom's Shaft",
+   "weapon": "Doom's Shaft",
+   "loadout": "hr-ranged",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Trueshot Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Senjata Nergigante High Rank: raw tinggi dengan affinity 0% yang ditutup skill armor.",
+    "Dober dan Nergigante menambah Attack Boost dan Agitator tanpa set ketajaman.",
+    "Meta memakai jewel High Rank sampai Rarity 8; Budget hanya Rarity 5 dan 6 yang paling sering keluar dari feystone."
+   ],
+   "coating": "power"
+  },
+  {
+   "id": "bow-early-mr",
+   "stage": "early-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Awal MR: Anjanath Flamebow II",
+   "weapon": "Anjanath Flamebow II",
+   "loadout": "mr-early-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Blaze Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Blaze Jewel 1",
+      "count": 5
+     }
+    ]
+   },
+   "why": [
+    "Fire 450 dari Anjanath Master Rank, tersedia di awal MR.",
+    "Elemen Fire 450: skill Fire Attack dinaikkan sampai Lv 6.",
+    "Armor dari monster awal Master Rank; setiap bagian β+ punya satu slot Lv 4 untuk jewel MR pertama."
+   ],
+   "coating": "close"
+  },
+  {
+   "id": "bow-mid-mr",
+   "stage": "mid-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Pertengahan Story: Glavenus Arrow II",
+   "weapon": "Glavenus Arrow II",
+   "loadout": "mr-mid-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Blaze Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Blaze Jewel 1",
+      "count": 6
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Fire 390 dengan dua slot.",
+    "Elemen Fire 390: skill Fire Attack dinaikkan sampai Lv 6.",
+    "Armor gabungan Tigrex, Rathalos, Brachydios, dan Odogaron Master Rank untuk Attack Boost, Weakness Exploit, dan Agitator."
+   ],
+   "coating": "close"
+  },
+  {
+   "id": "bow-pre-shara",
+   "stage": "pre-shara",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Menjelang Shara: Mist Glacia",
+   "weapon": "Mist Glacia",
+   "loadout": "mr-preshara-raw",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Frost Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ],
+    "budget": [
+     {
+      "name": "Frost Jewel 1",
+      "count": 6
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Ice 450 dari Legiana Master Rank.",
+    "Elemen Ice 450: skill Ice Attack dinaikkan sampai Lv 6.",
+    "Dua bagian Ruiner Nergigante menambah Attack Boost dan Agitator sebelum melawan Shara Ishvalda."
+   ],
+   "coating": "close"
+  },
+  {
+   "id": "bow-post-story",
+   "stage": "post-story",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Post-Story: Royal North Wing",
+   "weapon": "Royal North Wing",
+   "loadout": "mr-post-ranged",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Stream Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Physique Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ],
+    "budget": [
+     {
+      "name": "Stream Jewel 1",
+      "count": 6
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Water 420 dengan affinity 15% dan slot Lv 3.",
+    "Elemen Water 420: skill Water Attack dinaikkan sampai Lv 6.",
+    "Tanpa set ketajaman: bagian Rajang, Brute Tigrex, Shara Ishvalda, Ruiner Nergigante, dan Namielle memberi skill raw dan Stamina Surge langsung."
+   ],
+   "coating": "close"
+  },
+  {
+   "id": "bow-pre-fatalis",
+   "stage": "pre-fatalis",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-power",
+   "title": "Bow Pre-Fatalis: Lightbreak Bow",
+   "weapon": "Lightbreak Bow",
+   "loadout": "mr-prefatalis-ranged",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Trueshot Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ],
+    "budget": [
+     {
+      "name": "Refresh Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Trueshot Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Raw 360 dengan slot Lv 4 dan Lv 2; mendukung Power Coating.",
+    "Power Coating dan Dragon Piercer menjadi sumber damage utama; elemen senjata ini rendah.",
+    "Dua bagian Raging Brachydios membuka Agitator Secret (Agitator sampai Lv 7)."
+   ],
+   "coating": "power"
+  },
+  {
+   "id": "bow-endgame",
+   "stage": "endgame",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "bow-power",
+   "title": "Bow Fatalis Endgame: Bow of Vice & Violence",
+   "weapon": "Bow of Vice & Violence",
+   "loadout": "mr-endgame-fatalis",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Critical/Physique Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Attack Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Trueshot Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Evasion Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Vitality Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Trueshot Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Raw tertinggi di antara semua bow pada data, dua slot Lv 4, mendukung Power Coating.",
+    "Power Coating dan Dragon Piercer menjadi sumber damage utama; elemen senjata ini rendah.",
+    "4 bagian Fatalis memberi Inheritance (membuka batas skill Secret) dan Transcendance."
+   ],
+   "coating": "power"
+  },
+  {
+   "id": "bow-anti-fatalis",
+   "stage": "endgame",
+   "contexts": [
+    "anti-fatalis"
+   ],
+   "archetype": "bow-power",
+   "title": "Bow Anti-Fatalis: Bow of Vice & Violence",
+   "weapon": "Bow of Vice & Violence",
+   "loadout": "mr-endgame-fatalis",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Heavy Artillery Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Critical/Physique Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Refresh/Attack Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Trueshot Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Hard Fire Res Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Vitality Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Heavy Artillery Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Trueshot Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Heavy Artillery Lv 2 menggandakan damage Ballista dan Cannon di arena Castle Schrade.",
+    "Power Coating dan Dragon Piercer menjadi sumber damage utama; elemen senjata ini rendah."
+   ],
+   "coating": "power",
+   "expect": {
+    "Heavy Artillery": 2
+   }
+  },
+  {
+   "id": "bow-alatreon-fire",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-fire"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Anti-Alatreon (Fire Active): Kjárr Bow \"Stream\" (MR)",
+   "weapon": "Kjárr Bow \"Stream\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ],
+    "budget": [
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Saat Alatreon dalam Fire Active ia lemah terhadap Ice; panah elemen ini membantu memenuhi cek damage elemen saat Escaton Judgment.",
+    "Elemen Ice 450: skill Ice Attack dinaikkan sampai Lv 6."
+   ],
+   "coating": "close",
+   "charm": "Frost Charm V",
+   "expect": {
+    "Ice Attack": 6,
+    "True Critical Element": 1
+   }
+  },
+  {
+   "id": "bow-alatreon-ice",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-ice"
+   ],
+   "archetype": "bow-element",
+   "title": "Bow Anti-Alatreon (Ice Active): Kjárr Bow \"King\" (MR)",
+   "weapon": "Kjárr Bow \"King\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Refresh/Physique Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Mighty Bow Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ],
+    "budget": [
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Refresh Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Physique Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Saat Alatreon dalam Ice Active ia lemah terhadap Fire; panah elemen ini membantu memenuhi cek damage elemen saat Escaton Judgment.",
+    "Elemen Fire 390: skill Fire Attack dinaikkan sampai Lv 6."
+   ],
+   "coating": "close",
+   "charm": "Blaze Charm V",
+   "expect": {
+    "Fire Attack": 6,
+    "True Critical Element": 1
+   }
+  }
+ ],
+ "_note": "Build Batch 3. Dekorasi disusun dengan kalkulator dari game.db; total skill dihitung ulang oleh ETL dan tidak diketik manual. focus_ammo dan coating divalidasi terhadap data senjata."
+}

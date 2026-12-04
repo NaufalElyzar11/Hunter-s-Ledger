@@ -1,0 +1,10 @@
+# Normalise text files; Windows batch files need CRLF to run correctly.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.db binary
+*.png binary
+*.woff binary
+*.woff2 binary

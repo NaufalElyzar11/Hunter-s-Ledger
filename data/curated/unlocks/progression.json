@@ -1,0 +1,73 @@
+{
+  "_source": [
+    "Target monster, lokasi, rank, dan bintang quest diambil otomatis dari game.db (MHWorldData) saat ETL.",
+    "Urutan dan syarat: Game8 'How to Break Rank Caps', Fextralife 'To the Very Ends with You', monsterhunterwiki.org (Sterling Pride, Reveal Thyself Destroyer, Across the Lost Path)."
+  ],
+  "chains": [
+    {
+      "id": "guiding-lands-mr-cap",
+      "category": "progression",
+      "title": "Guiding Lands & Batas Master Rank",
+      "reward_name": "Region Volcanic + Tundra, level region Lv 7, MR tanpa batas",
+      "summary": "Dua cabang setelah cerita utama selesai: cabang region (Volcanic lalu Tundra) dan cabang batas MR yang sekaligus menaikkan batas level region Guiding Lands.",
+      "steps": [
+        {
+          "step_id": "glmr-paean",
+          "kind": "quest",
+          "quest": "Paean of Guidance",
+          "detail": "Quest terakhir cerita utama Iceborne.",
+          "milestone": "Guiding Lands terbuka (Forest, Wildspire, Coral, Rotted) dengan batas level region Lv 4. MR bisa naik sampai 49.",
+          "depends_on": []
+        },
+        {
+          "step_id": "glmr-sterling",
+          "kind": "quest",
+          "quest": "Sterling Pride",
+          "detail": "Syarat: MR 24 ke atas dan sudah menyelesaikan Paean of Guidance.",
+          "milestone": "Membuka Special Assignment Reveal Thyself, Destroyer.",
+          "depends_on": ["glmr-paean"]
+        },
+        {
+          "step_id": "glmr-reveal",
+          "kind": "quest",
+          "quest": "Reveal Thyself, Destroyer",
+          "detail": "Bicara dengan The Admiral di Seliana setelah Sterling Pride.",
+          "milestone": "Volcanic Region terbuka di Guiding Lands.",
+          "depends_on": ["glmr-sterling"]
+        },
+        {
+          "step_id": "glmr-lostpath",
+          "kind": "quest",
+          "quest": "Across the Lost Path",
+          "detail": "Muncul setelah Reveal Thyself, Destroyer selesai (klien: The Seeker).",
+          "milestone": "Tundra Region terbuka di Guiding Lands.",
+          "depends_on": ["glmr-reveal"]
+        },
+        {
+          "step_id": "glmr-mr49",
+          "kind": "quest",
+          "quest": "Sleep Now in the Fire",
+          "detail": "Muncul saat MR mencapai 49.",
+          "milestone": "Batas MR naik ke 69. Batas level region Guiding Lands naik ke Lv 5.",
+          "depends_on": ["glmr-paean"]
+        },
+        {
+          "step_id": "glmr-mr69",
+          "kind": "quest",
+          "quest": "Big Burly Bash",
+          "detail": "Syarat: MR 69 dan minimal satu region Guiding Lands sudah Lv 5.",
+          "milestone": "Batas MR naik ke 99. Batas level region naik ke Lv 6.",
+          "depends_on": ["glmr-mr49"]
+        },
+        {
+          "step_id": "glmr-mr99",
+          "kind": "quest",
+          "quest": "To the Very Ends with You",
+          "detail": "Syarat: MR 99 dan total level seluruh region Guiding Lands minimal 12.",
+          "milestone": "Batas MR dibuka hingga MR 999. Batas level region naik ke Lv 7.",
+          "depends_on": ["glmr-mr69"]
+        }
+      ]
+    }
+  ]
+}

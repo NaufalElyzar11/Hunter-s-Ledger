@@ -1,0 +1,86 @@
+{
+  "_note": "Swap dekorasi untuk monster bermekanik khusus. Berlaku untuk semua senjata: ganti dekorasi kenyamanan dengan jewel di bawah.",
+  "matchups": [
+    {
+      "id": "vaal-hazak",
+      "monsters": [
+        "Vaal Hazak",
+        "Blackveil Vaal Hazak"
+      ],
+      "title": "Effluvia Resistance untuk Vaal Hazak",
+      "skill": "Effluvia Resistance",
+      "level": 3,
+      "decorations": [
+        {
+          "name": "Miasma Jewel+ 4",
+          "count": 1
+        },
+        {
+          "name": "Miasma Jewel 1",
+          "count": 1
+        }
+      ],
+      "note": "Effluvia membuat batas HP merah menyusut. Effluvia Resistance 3 mencegah penumpukan effluvia sepenuhnya."
+    },
+    {
+      "id": "kushala-daora",
+      "monsters": [
+        "Kushala Daora"
+      ],
+      "title": "Windproof 5 untuk Kushala Daora",
+      "skill": "Windproof",
+      "level": 5,
+      "decorations": [
+        {
+          "name": "Wind Resist Jewel+ 4",
+          "count": 2
+        },
+        {
+          "name": "Wind Resist Jewel 2",
+          "count": 1
+        }
+      ],
+      "note": "Windproof 3 menghapus tekanan angin kecil; Windproof 5 menghapus tekanan angin kecil dan besar dari Kushala Daora."
+    },
+    {
+      "id": "kirin",
+      "monsters": [
+        "Kirin"
+      ],
+      "title": "Stun Resistance 3 untuk Kirin",
+      "skill": "Stun Resistance",
+      "level": 3,
+      "decorations": [
+        {
+          "name": "Steadfast Jewel+ 4",
+          "count": 1
+        },
+        {
+          "name": "Steadfast Jewel 1",
+          "count": 1
+        }
+      ],
+      "note": "Stun Resistance 3 mencegah stun dari petir Kirin. Tambahkan Thunder Res Jewel bila slot masih ada."
+    },
+    {
+      "id": "raging-brachydios",
+      "monsters": [
+        "Raging Brachydios"
+      ],
+      "title": "Blast Resistance 3 untuk Raging Brachydios",
+      "skill": "Blast Resistance",
+      "level": 3,
+      "decorations": [
+        {
+          "name": "Antiblast Jewel+ 4",
+          "count": 1
+        },
+        {
+          "name": "Antiblast Jewel 1",
+          "count": 1
+        }
+      ],
+      "note": "Blast Resistance 3 mencegah status Blastblight dari lendir Raging Brachydios."
+    }
+  ]
+}

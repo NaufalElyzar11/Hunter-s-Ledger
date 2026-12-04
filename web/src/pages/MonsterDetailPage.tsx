@@ -1,0 +1,314 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { api, type MonsterDetailResponse } from "../lib/api";
+import { useLedger } from "../context/LedgerContext";
+import { ErrorState, LoadingState } from "../components/StateView";
+import { formatLevelRanges } from "../lib/format";
+
+type DamageFilter = "all" | "cut" | "impact" | "shot";
+
+const AILMENT_LABELS: Array<[string, string]> = [
+  ["fireblight", "Fireblight"],
+  ["waterblight", "Waterblight"],
+  ["thunderblight", "Thunderblight"],
+  ["iceblight", "Iceblight"],
+  ["dragonblight", "Dragonblight"],
+  ["blastblight", "Blastblight"],
+  ["poison", "Poison"],
+  ["sleep", "Sleep"],
+  ["paralysis", "Paralysis"],
+  ["bleed", "Bleed"],
+  ["stun", "Stun"],
+  ["mud", "Mud"],
+  ["effluvia", "Effluvia"],
+  ["defense_down", "Defense Down"],
+];
+
+function stars(val: number | null): string {
+  if (!val || val <= 0) return "Imun (0)";
+  return `${val}*`;
+}
+
+export function MonsterDetailPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const { openMaterialDrawer } = useLedger();
+
+  const [data, setData] = useState<MonsterDetailResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [activePhase, setActivePhase] = useState(0);
+  const [damageFilter, setDamageFilter] = useState<DamageFilter>("all");
+
+  const load = () => {
+    if (!slug) return;
+    setLoading(true);
+    setError(null);
+    api
+      .getMonsterDetail(slug)
+      .then((res) => {
+        setData(res);
+        setActivePhase(0);
+      })
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    load();
+  }, [slug]);
+
+  if (loading) return <LoadingState message="Memuat lembar taktis monster..." />;
+  if (error || !data) return <ErrorState message={error ?? "Monster tidak ditemukan."} onRetry={load} />;
+
+  const m = data.monster;
+  const currentPhase = data.hitzone_phases[activePhase] ?? data.hitzone_phases[0];
+  const activeAilments = data.ailments
+    ? AILMENT_LABELS.filter(([key]) => Number(data.ailments?.[key]) === 1).map(([, label]) => label)
+    : [];
+
+  return (
+    <div className="stack-lg">
+      <section className="journal-header">
+        <div>
+          <p className="journal-kicker">
+            <Link to="/monsters">ENSIKLOPEDIA MONSTER</Link> / {m.ecology.toUpperCase()}
+          </p>
+          <h1>{m.name}</h1>
+          {m.description ? <p className="journal-subtitle">{m.description}</p> : null}
+        </div>
+
+        <div className="row-wrap">
+          <span className={m.capturable ? "badge badge-moss" : "badge badge-accent"}>
+            {m.capturable ? "Bisa di-Capture (Trap Aktif)" : "Imun Trap (Slay Only)"}
+          </span>
+          {data.ailments?.roar ? <span className="badge badge-ochre">Roar: {String(data.ailments.roar)}</span> : null}
+          {data.ailments?.wind ? <span className="badge">Wind: {String(data.ailments.wind)}</span> : null}
+          {data.ailments?.tremor ? <span className="badge">Tremor: {String(data.ailments.tremor)}</span> : null}
+        </div>
+      </section>
+
+      {/* Weaknesses & Guiding Lands Spawn */}
+      <div className="two-col-grid">
+        <section className="paper-card stack-sm">
+          <h2>Kelemahan Elemen &amp; Status</h2>
+          {data.weaknesses.length === 0 ? (
+            <p style={{ fontSize: "var(--text-sm)", color: "var(--ink-secondary)" }}>
+              Data bintang kelemahan tidak tersedia untuk monster ini.
+            </p>
+          ) : (
+            data.weaknesses.map((w, idx) => (
+              <div key={`${w.form}-${idx}`} className="inset-panel stack-sm">
+                <div style={{ fontWeight: 700 }}>
+                  Form: {w.form === "normal" ? "Normal" : w.alt_description || w.form}
+                </div>
+                <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
+                  <span className={(w.fire ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Fire {stars(w.fire)}</span>
+                  <span className={(w.water ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Water {stars(w.water)}</span>
+                  <span className={(w.thunder ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Thunder {stars(w.thunder)}</span>
+                  <span className={(w.ice ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Ice {stars(w.ice)}</span>
+                  <span className={(w.dragon ?? 0) >= 3 ? "badge badge-accent" : "badge"}>Dragon {stars(w.dragon)}</span>
+                </div>
+                <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                  <span>Poison {stars(w.poison)}</span>
+                  <span>Sleep {stars(w.sleep)}</span>
+                  <span>Paralysis {stars(w.paralysis)}</span>
+                  <span>Blast {stars(w.blast)}</span>
+                  <span>Stun {stars(w.stun)}</span>
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+
+        <section className="stack-md">
+          <div className="paper-card stack-sm">
+            <h3>Ancaman Blight &amp; Status</h3>
+            {activeAilments.length === 0 ? (
+              <p style={{ fontSize: "var(--text-sm)", color: "var(--ink-secondary)" }}>
+                Tidak ada blight khusus tercatat.
+              </p>
+            ) : (
+              <div className="row-wrap">
+                {activeAilments.map((al) => (
+                  <span key={al} className="badge badge-ochre">
+                    {al}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="paper-card stack-sm">
+            <h3>Wilayah Guiding Lands</h3>
+            {data.guiding_lands.length === 0 ? (
+              <p style={{ fontSize: "var(--text-sm)", color: "var(--ink-secondary)" }}>
+                Monster ini tidak spawn di Guiding Lands (diburunya lewat Quest khusus / Event).
+              </p>
+            ) : (
+              data.guiding_lands.map((gl) => (
+                <div
+                  key={gl.region}
+                  className="inset-panel row-wrap"
+                  style={{ justifyContent: "space-between", fontSize: "var(--text-sm)" }}
+                >
+                  <Link to={`/guiding-lands?region=${encodeURIComponent(gl.region)}`} style={{ fontWeight: 700 }}>
+                    {gl.region} Region
+                  </Link>
+                  <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
+                    {gl.normal_levels.length > 0 ? (
+                      <span className="badge">Normal Lv {formatLevelRanges(gl.normal_levels)}</span>
+                    ) : null}
+                    {gl.tempered_levels.length > 0 ? (
+                      <span className="badge badge-ochre">Tempered Lv {formatLevelRanges(gl.tempered_levels)}</span>
+                    ) : null}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+
+      {/* Focal Point: Hitzones & Tenderize */}
+      {data.hitzone_phases.length > 0 && currentPhase ? (
+        <section className="paper-card stack-md">
+          <div className="row-wrap" style={{ justifyContent: "space-between" }}>
+            <div>
+              <h2>Hitzone &amp; Kalkulasi Tenderize</h2>
+              <p style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)", marginTop: "0.2rem" }}>
+                Angka dalam tanda kurung adalah estimasi setelah Clutch Claw Tenderize. Sel bertanda * memicu Weakness
+                Exploit (HZV &gt;= 45).
+              </p>
+            </div>
+
+            <div className="row-wrap">
+              {(
+                [
+                  ["all", "Semua"],
+                  ["cut", "Sever"],
+                  ["impact", "Blunt"],
+                  ["shot", "Shot"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`tab-btn ${damageFilter === id ? "active" : ""}`}
+                  onClick={() => setDamageFilter(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {data.hitzone_phases.length > 1 ? (
+            <div className="tab-bar" role="tablist" aria-label="Pilih Fase Monster">
+              {data.hitzone_phases.map((p, idx) => (
+                <button
+                  key={p.phase}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activePhase}
+                  className={`tab-btn ${idx === activePhase ? "active" : ""}`}
+                  onClick={() => setActivePhase(idx)}
+                >
+                  Fase: {p.phase}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Bagian</th>
+                  {damageFilter === "all" || damageFilter === "cut" ? <th>Sever (Tend.)</th> : null}
+                  {damageFilter === "all" || damageFilter === "impact" ? <th>Blunt (Tend.)</th> : null}
+                  {damageFilter === "all" || damageFilter === "shot" ? <th>Shot (Tend.)</th> : null}
+                  <th>Fire</th>
+                  <th>Water</th>
+                  <th>Thun</th>
+                  <th>Ice</th>
+                  <th>Drag</th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentPhase.parts.map((pt, idx) => (
+                  <tr key={`${pt.part_name}-${idx}`}>
+                    <td style={{ fontWeight: 700 }}>{pt.part_name}</td>
+                    {damageFilter === "all" || damageFilter === "cut" ? (
+                      <td className={`mono ${pt.cut_wex ? "wex-cell" : ""}`}>
+                        {pt.cut ?? "-"} ({pt.cut_tenderized ?? "-"}){pt.cut_wex ? " *" : ""}
+                      </td>
+                    ) : null}
+                    {damageFilter === "all" || damageFilter === "impact" ? (
+                      <td className={`mono ${pt.impact_wex ? "wex-cell" : ""}`}>
+                        {pt.impact ?? "-"} ({pt.impact_tenderized ?? "-"}){pt.impact_wex ? " *" : ""}
+                      </td>
+                    ) : null}
+                    {damageFilter === "all" || damageFilter === "shot" ? (
+                      <td className={`mono ${pt.shot_wex ? "wex-cell" : ""}`}>
+                        {pt.shot ?? "-"} ({pt.shot_tenderized ?? "-"}){pt.shot_wex ? " *" : ""}
+                      </td>
+                    ) : null}
+                    <td className="mono">{pt.fire ?? "-"}</td>
+                    <td className="mono">{pt.water ?? "-"}</td>
+                    <td className="mono">{pt.thunder ?? "-"}</td>
+                    <td className="mono">{pt.ice ?? "-"}</td>
+                    <td className="mono">{pt.dragon ?? "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Breakable Parts & Notable Drops */}
+      <div className="two-col-grid">
+        <section className="paper-card stack-sm">
+          <h2>Bagian Tubuh Breakable ({data.breaks.length})</h2>
+          {data.breaks.length === 0 ? (
+            <p style={{ fontSize: "var(--text-sm)", color: "var(--ink-secondary)" }}>Tidak ada data part break khusus.</p>
+          ) : (
+            data.breaks.map((b, idx) => (
+              <div key={`${b.part_name}-${idx}`} className="inset-panel row-wrap" style={{ justifyContent: "space-between" }}>
+                <strong>{b.part_name}</strong>
+                <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)" }}>
+                  {b.wound ? <span className="badge">Break</span> : null}
+                  {b.sever ? <span className="badge badge-accent">Severable</span> : null}
+                  {b.extract ? <span className="badge badge-ochre">Kinsect: {b.extract}</span> : null}
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+
+        <section className="paper-card stack-sm">
+          <h2>Drop Material Utama ({data.notable_drops.length})</h2>
+          <p style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+            Klik material untuk langsung melihat cara farming tercepat di panel samping.
+          </p>
+          {data.notable_drops.map((d, idx) => (
+            <button
+              key={`${d.id}-${d.rank}-${idx}`}
+              type="button"
+              className="material-row"
+              onClick={() => openMaterialDrawer(d.slug, d.name)}
+            >
+              <div>
+                <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>{d.name}</div>
+                <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                  Rank {d.rank} · Rarity {d.rarity ?? "?"}
+                </div>
+              </div>
+              <span className="badge mono">Maks {d.max_percentage}%</span>
+            </button>
+          ))}
+        </section>
+      </div>
+    </div>
+  );
+}

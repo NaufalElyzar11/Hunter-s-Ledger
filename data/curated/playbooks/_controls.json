@@ -1,0 +1,54 @@
+{
+  "_note": "Token input kanonik dipakai oleh semua playbook. Notasi PC memakai key default Monster Hunter World; jika key sudah diubah di Options > Controls, ikuti pengaturan sendiri.",
+  "tokens": {
+    "T": {
+      "xbox": "Y",
+      "ps": "△",
+      "pc": "Klik Kiri"
+    },
+    "C": {
+      "xbox": "B",
+      "ps": "○",
+      "pc": "Klik Kanan"
+    },
+    "S": {
+      "xbox": "X",
+      "ps": "□",
+      "pc": "E"
+    },
+    "X": {
+      "xbox": "A",
+      "ps": "✕",
+      "pc": "Spasi"
+    },
+    "R2": {
+      "xbox": "RT",
+      "ps": "R2",
+      "pc": "Ctrl"
+    },
+    "L2": {
+      "xbox": "LT",
+      "ps": "L2",
+      "pc": "V"
+    },
+    "BACK": {
+      "xbox": "Stik kiri ke belakang",
+      "ps": "Stik kiri ke belakang",
+      "pc": "S"
+    },
+    "FWD": {
+      "xbox": "Stik kiri ke depan",
+      "ps": "Stik kiri ke depan",
+      "pc": "W"
+    },
+    "SIDE": {
+      "xbox": "Stik kiri ke samping",
+      "ps": "Stik kiri ke samping",
+      "pc": "A / D"
+    }
+  },
+  "sources": [
+    "Input PS4: Kiranico (Great Sword, Hammer, Dual Blades), Samurai Gamers 'Sword and Shield Move List and Combos', Game8 'How To Use Long Swords'.",
+    "Key PC: klik kiri, klik kanan, dan Ctrl untuk serangan mengikuti PC Gamer; V untuk membidik mengikuti Alienware Arena. Spasi, E, dan WASD adalah key default yang umum, pastikan di Options > Controls."
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "weapon_type": "heavy-bowgun",
+  "label": "Heavy Bowgun",
+  "summary": "Bowgun berat dengan clip besar. Pilih ammo yang paling banyak clip-nya dan recoil-nya rendah, berdiri di jarak kritikal, dan pakai Special Ammo (Wyvernheart atau Wyvernsnipe) saat celah besar.",
+  "clutch": {
+    "weight": "heavy",
+    "tenderize_hits": 1,
+    "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh."
+  },
+  "archetypes": [
+    {
+      "id": "hbg-spread",
+      "name": "Spread (Jarak Dekat)",
+      "summary": "Spread Ammo menyebar ke area lebar dari jarak dekat, sangat kuat ke kepala atau badan besar.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Spread Ammo memecah menjadi beberapa pelet; semua pelet harus mengenai monster untuk damage penuh.",
+      "skills_required": [
+        {
+          "skill": "Spread/Power Shots",
+          "level": 2,
+          "reason": "Menaikkan damage Spread Ammo."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Pelet ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Pelet kritikal lebih kuat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Health Boost",
+          "level": 3,
+          "reason": "Posisi dekat lebih berisiko."
+        },
+        {
+          "skill": "Evade Window",
+          "level": 2,
+          "reason": "Roll lebih aman."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Spread dari jarak dekat",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik dari dekat"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak Spread"
+            }
+          ],
+          "note": "Mendekat cukup jauh agar semua pelet mengenai satu bagian tubuh."
+        }
+      ]
+    },
+    {
+      "id": "hbg-pierce",
+      "name": "Pierce (Monster Panjang)",
+      "summary": "Pierce Ammo menembus dan mengenai banyak bagian sekaligus, cocok untuk monster besar dan panjang.",
+      "position": "long",
+      "commitment": "mid",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Pierce Ammo memberi banyak hit sepanjang lintasan; tembak searah panjang tubuh monster.",
+      "skills_required": [
+        {
+          "skill": "Piercing Shots",
+          "level": 2,
+          "reason": "Menaikkan damage Pierce Ammo."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Banyak hit ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Setiap hit bisa kritikal."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Mind's Eye/Ballistics",
+          "level": 1,
+          "reason": "Jarak kritikal lebih cepat tercapai."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Pierce sepanjang tubuh",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik dari kepala ke ekor"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak Pierce"
+            }
+          ],
+          "note": "Posisikan diri di depan atau belakang monster agar peluru melewati seluruh tubuh."
+        }
+      ]
+    },
+    {
+      "id": "hbg-normal",
+      "name": "Normal (Titik Lemah)",
+      "summary": "Normal Ammo dengan clip besar ke titik lemah, cara paling stabil untuk damage per detik.",
+      "position": "mid",
+      "commitment": "mid",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Normal Ammo mengenai satu titik; damage tertinggi di jarak kritikal dan ke titik lemah.",
+      "skills_required": [
+        {
+          "skill": "Normal Shots",
+          "level": 2,
+          "reason": "Menaikkan damage Normal Ammo."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Semua peluru ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Peluru kritikal lebih kuat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Special Ammo Boost",
+          "level": 2,
+          "reason": "Special Ammo lebih kuat."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Normal ke titik lemah",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik titik lemah"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak Normal"
+            }
+          ],
+          "note": "Jaga jarak kritikal dan isi ulang di saat monster tidak menyerang."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Wyvernheart saat monster jatuh",
+          "steps": [
+            {
+              "input": "hold R2",
+              "move": "Wyvernheart (Special Ammo terpasang)"
+            }
+          ],
+          "note": "Hanya untuk senjata dengan Special Ammo Wyvernheart; tahan tombol tembak untuk menembak terus."
+        }
+      ]
+    },
+    {
+      "id": "hbg-element",
+      "name": "Elemental Ammo",
+      "summary": "Ammo elemen dengan clip besar untuk monster yang lemah terhadap elemen tersebut.",
+      "position": "mid",
+      "commitment": "mid",
+      "defense": [
+        "evade"
+      ],
+      "core_mechanic": "Damage elemen ammo naik bersama skill Elemental Attack dan Critical Element.",
+      "skills_required": [
+        {
+          "skill": "Ice Attack",
+          "level": 6,
+          "reason": "Contoh untuk Freeze Ammo; ganti dengan elemen ammo yang dipakai."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Free Elem/Ammo Up",
+          "level": 1,
+          "reason": "Menambah clip untuk sebagian ammo."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Tembak ammo elemen",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak ammo elemen"
+            }
+          ],
+          "note": "Arahkan ke bagian tubuh dengan nilai elemen tertinggi di Hunter's Notes."
+        }
+      ]
+    }
+  ]
+}

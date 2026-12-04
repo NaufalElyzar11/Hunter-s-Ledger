@@ -1,0 +1,253 @@
+{
+  "weapon_type": "gunlance",
+  "label": "Gunlance",
+  "summary": "Lance dengan shelling. Damage shelling bersifat tetap dan tidak bergantung pada affinity maupun titik lemah, sehingga build bisa memasang skill bertahan.",
+  "clutch": {
+    "weight": "light",
+    "tenderize_hits": 2,
+    "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)."
+  },
+  "archetypes": [
+    {
+      "id": "gl-normal",
+      "name": "Normal Shelling (Full Burst)",
+      "summary": "Loop Rising Slash, Overhead Smash, lalu Burst Fire untuk menembakkan semua peluru sekaligus. Commitment tinggi.",
+      "position": "stick",
+      "commitment": "high",
+      "defense": [
+        "guard"
+      ],
+      "core_mechanic": "Shelling Normal memiliki kapasitas peluru terbanyak sehingga Burst Fire memberi damage terbesar.",
+      "skills_required": [
+        {
+          "skill": "Artillery",
+          "level": 3,
+          "reason": "Menaikkan damage shelling dan Wyrmstake."
+        },
+        {
+          "skill": "Guard",
+          "level": 3,
+          "reason": "Menahan serangan tanpa keluar dari posisi."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Capacity Boost",
+          "level": 1,
+          "reason": "Satu peluru tambahan untuk Burst Fire."
+        },
+        {
+          "skill": "Offensive Guard",
+          "level": 3,
+          "reason": "Bonus attack untuk serangan fisik setelah guard tepat waktu."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Full Burst",
+          "steps": [
+            {
+              "input": "T+C",
+              "move": "Rising Slash"
+            },
+            {
+              "input": "T",
+              "move": "Overhead Smash"
+            },
+            {
+              "input": "C",
+              "move": "Burst Fire"
+            }
+          ],
+          "note": "Isi ulang lalu ulangi saat monster terjatuh."
+        }
+      ]
+    },
+    {
+      "id": "gl-long",
+      "name": "Long Shelling (Charged Shell + Wyrmstake)",
+      "summary": "Charged Shelling dari jarak menengah dan Wyrmstake untuk damage tambahan.",
+      "position": "mid",
+      "commitment": "mid",
+      "defense": [
+        "guard",
+        "evade"
+      ],
+      "core_mechanic": "Charged Shelling dengan tipe Long memberi damage per peluru tertinggi; Wyrmstake bisa disambung setelah dua shelling.",
+      "skills_required": [
+        {
+          "skill": "Artillery",
+          "level": 3,
+          "reason": "Damage shelling dan Wyrmstake."
+        },
+        {
+          "skill": "Guard",
+          "level": 2,
+          "reason": "Tetap aman di depan monster."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Evade Extender",
+          "level": 2,
+          "reason": "Reposisi lebih jauh."
+        },
+        {
+          "skill": "Earplugs",
+          "level": 3,
+          "reason": "Tidak terhenti oleh auman."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Charged Shelling",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Lateral Thrust"
+            },
+            {
+              "input": "hold C",
+              "move": "Charged Shelling"
+            }
+          ],
+          "note": "Tahan sampai terisi penuh untuk damage terbesar."
+        },
+        {
+          "situation": "maintain",
+          "name": "Wyrmstake setelah dua shelling",
+          "steps": [
+            {
+              "input": "C",
+              "move": "Shelling"
+            },
+            {
+              "input": "C",
+              "move": "Shelling"
+            },
+            {
+              "input": "C",
+              "move": "Wyrmstake"
+            }
+          ],
+          "note": "Wyrmstake bisa disambung setelah dua shelling biasa berturut-turut."
+        }
+      ]
+    },
+    {
+      "id": "gl-wide",
+      "name": "Wide Shelling (Poke-Shell)",
+      "summary": "Tusukan cepat diselingi shelling dengan commitment rendah, siap guard kapan saja.",
+      "position": "stick",
+      "commitment": "low",
+      "defense": [
+        "guard",
+        "evade"
+      ],
+      "core_mechanic": "Tipe Wide memberi damage shelling tunggal terbesar, cocok untuk pola tusuk lalu tembak.",
+      "skills_required": [
+        {
+          "skill": "Artillery",
+          "level": 3,
+          "reason": "Damage shelling."
+        },
+        {
+          "skill": "Guard",
+          "level": 3,
+          "reason": "Siap menahan serangan setiap saat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Offensive Guard",
+          "level": 3,
+          "reason": "Bonus attack setelah guard tepat waktu."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Poke-Shell",
+          "steps": [
+            {
+              "input": "T",
+              "move": "Lateral Thrust"
+            },
+            {
+              "input": "C",
+              "move": "Shelling"
+            },
+            {
+              "input": "T",
+              "move": "Lateral Thrust"
+            },
+            {
+              "input": "C",
+              "move": "Shelling"
+            }
+          ],
+          "note": "Berhenti dan guard begitu monster mulai menyerang."
+        }
+      ]
+    },
+    {
+      "id": "gl-slaplance",
+      "name": "Slaplance (Raw)",
+      "summary": "Bermain tanpa mengandalkan shelling: Rising Slash, Overhead Smash, dan Wide Sweep untuk damage fisik.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": [
+        "guard",
+        "evade"
+      ],
+      "core_mechanic": "Damage fisik dari raw senjata memanfaatkan Weakness Exploit, Agitator, dan Critical Boost.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Damage fisik ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Hit kritikal lebih kuat."
+        },
+        {
+          "skill": "Agitator",
+          "level": 5,
+          "reason": "Affinity dan attack saat monster marah."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Guard",
+          "level": 3,
+          "reason": "Tetap aman saat menempel."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Rangkaian slam",
+          "steps": [
+            {
+              "input": "T+C",
+              "move": "Rising Slash"
+            },
+            {
+              "input": "T",
+              "move": "Overhead Smash"
+            },
+            {
+              "input": "T",
+              "move": "Wide Sweep"
+            }
+          ],
+          "note": "Isi ulang dengan Quick Reload di sela rangkaian bila perlu."
+        }
+      ]
+    }
+  ]
+}

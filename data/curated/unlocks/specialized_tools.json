@@ -1,0 +1,186 @@
+{
+  "_source": [
+    "Rantai unlock versi dasar dan versi +: Fextralife 'Specialized Tools' (diakses 2026-12-03).",
+    "Seluruh nama quest divalidasi otomatis terhadap game.db saat ETL; rank, bintang, lokasi, dan target monster diambil dari game.db.",
+    "Hadiah Dragonproof Mantle dari The Food Chain Dominator dicocokkan dengan monsterhunterwiki.org; quest upgrade Cleanser Booster+ dicocokkan dengan GameWith; quest MR 125/150/175 dicocokkan dengan Game8."
+  ],
+  "general_note": "Versi + hanya bisa didapat setelah memiliki versi dasarnya.",
+  "chains": [
+    {
+      "id": "tool-ghillie-mantle", "category": "specialized_tool", "tool": "Ghillie Mantle+",
+      "title": "Ghillie Mantle & Ghillie Mantle+", "reward_name": "Ghillie Mantle+",
+      "steps": [
+        { "step_id": "ghillie-1", "kind": "quest", "quest": "Sinister Shadows in the Swamp", "milestone": "Mendapat Ghillie Mantle.", "depends_on": [] },
+        { "step_id": "ghillie-2", "kind": "quest", "quest": "Ice Catch!", "milestone": "Upgrade ke Ghillie Mantle+.", "depends_on": ["ghillie-1"] }
+      ]
+    },
+    {
+      "id": "tool-health-booster", "category": "specialized_tool", "tool": "Health Booster+",
+      "title": "Health Booster & Health Booster+", "reward_name": "Health Booster+",
+      "steps": [
+        { "step_id": "healthb-1", "kind": "quest", "quest": "One for the History Books", "milestone": "Health Booster diberikan setelah assigned quest ini selesai.", "depends_on": [] },
+        { "step_id": "healthb-2", "kind": "quest", "quest": "Feisty Girl Talk", "milestone": "Upgrade ke Health Booster+.", "depends_on": ["healthb-1"] }
+      ]
+    },
+    {
+      "id": "tool-cleanser-booster", "category": "specialized_tool", "tool": "Cleanser Booster+",
+      "title": "Cleanser Booster & Cleanser Booster+", "reward_name": "Cleanser Booster+",
+      "steps": [
+        { "step_id": "cleanser-1", "kind": "quest", "quest": "On Nightmare's Wings", "milestone": "Mendapat Cleanser Booster.", "depends_on": [] },
+        { "step_id": "cleanser-2", "kind": "quest", "quest": "Poison and Paralysis Pinch", "detail": "Quest muncul setelah bicara dengan Armory di Seliana.", "milestone": "Upgrade ke Cleanser Booster+.", "depends_on": ["cleanser-1"] }
+      ]
+    },
+    {
+      "id": "tool-vitality-mantle", "category": "specialized_tool", "tool": "Vitality Mantle+",
+      "title": "Vitality Mantle & Vitality Mantle+", "reward_name": "Vitality Mantle+",
+      "steps": [
+        { "step_id": "vitality-1", "kind": "quest", "quest": "Into the Bowels of the Vale", "milestone": "Mendapat Vitality Mantle.", "depends_on": [] },
+        { "step_id": "vitality-2", "kind": "quest", "quest": "This Here's Big Horn Country!", "milestone": "Upgrade ke Vitality Mantle+.", "depends_on": ["vitality-1"] }
+      ]
+    },
+    {
+      "id": "tool-thunderproof-mantle", "category": "specialized_tool", "tool": "Thunderproof Mantle+",
+      "title": "Thunderproof Mantle & Thunderproof Mantle+", "reward_name": "Thunderproof Mantle+",
+      "steps": [
+        { "step_id": "thunderproof-1", "kind": "quest", "quest": "Gone in a Flash", "milestone": "Mendapat Thunderproof Mantle.", "depends_on": [] },
+        { "step_id": "thunderproof-2", "kind": "quest", "quest": "Trap the Thunder Jaw", "milestone": "Upgrade ke Thunderproof Mantle+.", "depends_on": ["thunderproof-1"] }
+      ]
+    },
+    {
+      "id": "tool-bandit-mantle", "category": "specialized_tool", "tool": "Bandit Mantle+",
+      "title": "Bandit Mantle & Bandit Mantle+", "reward_name": "Bandit Mantle+",
+      "steps": [
+        { "step_id": "bandit-1", "kind": "quest", "quest": "Redefining the \"Power Couple\"", "milestone": "Mendapat Bandit Mantle.", "depends_on": [] },
+        { "step_id": "bandit-2", "kind": "quest", "quest": "A Nasty Flesh Wound", "milestone": "Upgrade ke Bandit Mantle+.", "depends_on": ["bandit-1"] }
+      ]
+    },
+    {
+      "id": "tool-glider-mantle", "category": "specialized_tool", "tool": "Glider Mantle+",
+      "title": "Glider Mantle & Glider Mantle+", "reward_name": "Glider Mantle+",
+      "steps": [
+        { "step_id": "glider-1", "kind": "requirement", "title": "Selesaikan quest pertama di Coral Highlands", "milestone": "Mendapat Glider Mantle.", "depends_on": [] },
+        { "step_id": "glider-2", "kind": "quest", "quest": "Red and Black Aces", "milestone": "Upgrade ke Glider Mantle+.", "depends_on": ["glider-1"] }
+      ]
+    },
+    {
+      "id": "tool-waterproof-mantle", "category": "specialized_tool", "tool": "Waterproof Mantle+",
+      "title": "Waterproof Mantle & Waterproof Mantle+", "reward_name": "Waterproof Mantle+",
+      "steps": [
+        { "step_id": "waterproof-1", "kind": "delivery", "title": "Delivery: Armory R&D: Waterproofing", "items": [ { "item": "Jyuratodus Scale+", "qty": 3 }, { "item": "Jyuratodus Fin+", "qty": 1 } ], "milestone": "Mendapat Waterproof Mantle.", "depends_on": [] },
+        { "step_id": "waterproof-2", "kind": "quest", "quest": "Put That Red Cup Away", "milestone": "Upgrade ke Waterproof Mantle+.", "depends_on": ["waterproof-1"] }
+      ]
+    },
+    {
+      "id": "tool-iceproof-mantle", "category": "specialized_tool", "tool": "Iceproof Mantle+",
+      "title": "Iceproof Mantle & Iceproof Mantle+", "reward_name": "Iceproof Mantle+",
+      "steps": [
+        { "step_id": "iceproof-1", "kind": "delivery", "title": "Delivery: Armory R&D: Weatherizing", "items": [ { "item": "Paolumu Pelt+", "qty": 3 }, { "item": "Paolumu Wing", "qty": 1 } ], "milestone": "Mendapat Iceproof Mantle.", "depends_on": [] },
+        { "step_id": "iceproof-2", "kind": "quest", "quest": "Duet of Rime", "milestone": "Upgrade ke Iceproof Mantle+.", "depends_on": ["iceproof-1"] }
+      ]
+    },
+    {
+      "id": "tool-fireproof-mantle", "category": "specialized_tool", "tool": "Fireproof Mantle+",
+      "title": "Fireproof Mantle & Fireproof Mantle+", "reward_name": "Fireproof Mantle+",
+      "steps": [
+        { "step_id": "fireproof-1", "kind": "quest", "quest": "A Fiery Convergence", "milestone": "Mendapat Fireproof Mantle.", "depends_on": [] },
+        { "step_id": "fireproof-2", "kind": "quest", "quest": "Festival of Explosions!", "milestone": "Upgrade ke Fireproof Mantle+.", "depends_on": ["fireproof-1"] }
+      ]
+    },
+    {
+      "id": "tool-challenger-mantle", "category": "specialized_tool", "tool": "Challenger Mantle+",
+      "title": "Challenger Mantle & Challenger Mantle+", "reward_name": "Challenger Mantle+",
+      "steps": [
+        { "step_id": "challenger-1", "kind": "quest", "quest": "The Red and Blue Crew", "milestone": "Mendapat Challenger Mantle.", "depends_on": [] },
+        { "step_id": "challenger-2", "kind": "quest", "quest": "Runnin', Rollin', and Weepin'", "milestone": "Upgrade ke Challenger Mantle+.", "depends_on": ["challenger-1"] }
+      ]
+    },
+    {
+      "id": "tool-dragonproof-mantle", "category": "specialized_tool", "tool": "Dragonproof Mantle+",
+      "title": "Dragonproof Mantle & Dragonproof Mantle+", "reward_name": "Dragonproof Mantle+",
+      "steps": [
+        { "step_id": "dragonproof-1", "kind": "quest", "quest": "Old World Monster in the New World", "detail": "Selesaikan assigned quest ini lalu temukan Deviljho di lapangan.", "milestone": "Membuka Special Assignment The Food Chain Dominator.", "depends_on": [] },
+        { "step_id": "dragonproof-2", "kind": "quest", "quest": "The Food Chain Dominator", "milestone": "Mendapat Dragonproof Mantle.", "depends_on": ["dragonproof-1"] },
+        { "step_id": "dragonproof-3", "kind": "delivery", "title": "Delivery: Technician's Temperament", "items": [ { "item": "Teostra Fellwing", "qty": 1 }, { "item": "Daora Fellwing", "qty": 1 } ], "milestone": "Upgrade ke Dragonproof Mantle+.", "depends_on": ["dragonproof-2"] }
+      ]
+    },
+    {
+      "id": "tool-affinity-booster", "category": "specialized_tool", "tool": "Affinity Booster+",
+      "title": "Affinity Booster & Affinity Booster+", "reward_name": "Affinity Booster+",
+      "steps": [
+        { "step_id": "affinity-1", "kind": "quest", "quest": "A Tingling Taste", "milestone": "Membuka rangkaian quest Third Fleet Master.", "depends_on": [] },
+        { "step_id": "affinity-2", "kind": "delivery", "title": "Bicara dengan Third Fleet Master di Research Base, lalu Delivery: A Master's Toast", "items": [ { "item": "Thunder Sac", "qty": 2 } ], "depends_on": ["affinity-1"] },
+        { "step_id": "affinity-3", "kind": "quest", "quest": "Stuck in Their Ways", "depends_on": ["affinity-2"] },
+        { "step_id": "affinity-4", "kind": "delivery", "title": "Delivery: A Fire-Spewing Brew", "items": [ { "item": "Dodogama Jaw", "qty": 2 } ], "depends_on": ["affinity-3"] },
+        { "step_id": "affinity-5", "kind": "quest", "quest": "A Sore Site", "depends_on": ["affinity-4"] },
+        { "step_id": "affinity-6", "kind": "quest", "quest": "RRRRRumble in the Waste!", "milestone": "Mendapat Affinity Booster.", "depends_on": ["affinity-5"] },
+        { "step_id": "affinity-7", "kind": "quest", "quest": "The Storm Brings the Unexpected", "detail": "Terbuka di MR 175.", "milestone": "Upgrade ke Affinity Booster+.", "depends_on": ["affinity-6"] }
+      ]
+    },
+    {
+      "id": "tool-apothecary-mantle", "category": "specialized_tool", "tool": "Apothecary Mantle+",
+      "title": "Apothecary Mantle & Apothecary Mantle+", "reward_name": "Apothecary Mantle+",
+      "steps": [
+        { "step_id": "apothecary-1", "kind": "requirement", "title": "Riset 10 jenis monster berbeda", "depends_on": [] },
+        { "step_id": "apothecary-2", "kind": "quest", "quest": "A Portent of Disaster", "milestone": "Mendapat Apothecary Mantle.", "depends_on": ["apothecary-1"] },
+        { "step_id": "apothecary-3", "kind": "quest", "quest": "The Tyrant's Banquet", "milestone": "Upgrade ke Apothecary Mantle+.", "depends_on": ["apothecary-2"] }
+      ]
+    },
+    {
+      "id": "tool-immunity-mantle", "category": "specialized_tool", "tool": "Immunity Mantle+",
+      "title": "Immunity Mantle & Immunity Mantle+", "reward_name": "Immunity Mantle+",
+      "steps": [
+        { "step_id": "immunity-1", "kind": "requirement", "title": "Riset 15 jenis monster berbeda", "depends_on": [] },
+        { "step_id": "immunity-2", "kind": "quest", "quest": "A Blaze on the Sand", "milestone": "Mendapat Immunity Mantle.", "depends_on": ["immunity-1"] },
+        { "step_id": "immunity-3", "kind": "quest", "quest": "It's the Afterlife for Me", "milestone": "Upgrade ke Immunity Mantle+.", "depends_on": ["immunity-2"] }
+      ]
+    },
+    {
+      "id": "tool-temporal-mantle", "category": "specialized_tool", "tool": "Temporal Mantle+",
+      "title": "Temporal Mantle & Temporal Mantle+", "reward_name": "Temporal Mantle+",
+      "steps": [
+        { "step_id": "temporal-1", "kind": "quest", "quest": "Teostra the Infernal", "depends_on": [] },
+        { "step_id": "temporal-2", "kind": "quest", "quest": "The Blazing Sun", "depends_on": ["temporal-1"] },
+        { "step_id": "temporal-3", "kind": "quest", "quest": "Pandora's Arena", "depends_on": ["temporal-2"] },
+        { "step_id": "temporal-4", "kind": "quest", "quest": "No Remorse, No Surrender", "milestone": "Mendapat Temporal Mantle.", "depends_on": ["temporal-3"] },
+        { "step_id": "temporal-5", "kind": "quest", "quest": "Divine Surge", "detail": "Terbuka di MR 150.", "milestone": "Upgrade ke Temporal Mantle+.", "depends_on": ["temporal-4"] }
+      ]
+    },
+    {
+      "id": "tool-impact-mantle", "category": "specialized_tool", "tool": "Impact Mantle+",
+      "title": "Impact Mantle & Impact Mantle+", "reward_name": "Impact Mantle+",
+      "steps": [
+        { "step_id": "impact-1", "kind": "requirement", "title": "Berburu 5 jenis monster Tempered berbeda (Threat Level 1)", "depends_on": [] },
+        { "step_id": "impact-2", "kind": "quest", "quest": "Showdown: the Muck and the Maul", "milestone": "Mendapat Impact Mantle.", "depends_on": ["impact-1"] },
+        { "step_id": "impact-3", "kind": "quest", "quest": "Hymn of Moon and Sun", "detail": "Terbuka di MR 125.", "milestone": "Upgrade ke Impact Mantle+.", "depends_on": ["impact-2"] }
+      ]
+    },
+    {
+      "id": "tool-evasion-mantle", "category": "specialized_tool", "tool": "Evasion Mantle+",
+      "title": "Evasion Mantle & Evasion Mantle+", "reward_name": "Evasion Mantle+",
+      "steps": [
+        { "step_id": "evasion-1", "kind": "requirement", "title": "Berburu 7 jenis monster Tempered berbeda (Threat Level 2)", "depends_on": [] },
+        { "step_id": "evasion-2", "kind": "quest", "quest": "New World Sky, New World Flower", "milestone": "Mendapat Evasion Mantle.", "depends_on": ["evasion-1"] },
+        { "step_id": "evasion-3", "kind": "quest", "quest": "Proud White Knight", "milestone": "Upgrade ke Evasion Mantle+.", "depends_on": ["evasion-2"] }
+      ]
+    },
+    {
+      "id": "tool-rocksteady-mantle", "category": "specialized_tool", "tool": "Rocksteady Mantle+",
+      "title": "Rocksteady Mantle & Rocksteady Mantle+", "reward_name": "Rocksteady Mantle+",
+      "steps": [
+        { "step_id": "rocksteady-1", "kind": "requirement", "title": "Berburu 3 jenis monster Tempered berbeda (Threat Level 3)", "depends_on": [] },
+        { "step_id": "rocksteady-2", "kind": "quest", "quest": "A Summons from Below", "milestone": "Mendapat Rocksteady Mantle.", "depends_on": ["rocksteady-1"] },
+        { "step_id": "rocksteady-3", "kind": "quest", "quest": "Piercing Black", "milestone": "Upgrade ke Rocksteady Mantle+.", "depends_on": ["rocksteady-2"] }
+      ]
+    },
+    {
+      "id": "tool-assassins-hood", "category": "specialized_tool", "tool": "Assassin's Hood+",
+      "title": "Assassin's Hood & Assassin's Hood+", "reward_name": "Assassin's Hood+",
+      "availability_note": "Quest kolaborasi ini tidak lagi tersedia sejak 3 Desember 2021.",
+      "steps": [
+        { "step_id": "assassin-1", "kind": "quest", "quest": "SDF: Silent, Deadly, and Fierce", "detail": "Event quest; hadiahnya Senu's Feather yang dibutuhkan untuk delivery berikutnya.", "depends_on": [] },
+        { "step_id": "assassin-2", "kind": "delivery", "title": "Delivery: Specialized Tool: Assassin's Hood", "detail": "Serahkan Senu's Feather dari quest sebelumnya.", "milestone": "Mendapat Assassin's Hood.", "depends_on": ["assassin-1"] },
+        { "step_id": "assassin-3", "kind": "quest", "quest": "The Assassin", "milestone": "Upgrade ke Assassin's Hood+.", "depends_on": ["assassin-2"] }
+      ]
+    }
+  ]
+}

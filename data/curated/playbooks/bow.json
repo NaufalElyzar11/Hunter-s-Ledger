@@ -1,0 +1,170 @@
+{
+  "weapon_type": "bow",
+  "label": "Bow",
+  "summary": "Senjata jarak menengah yang lincah. Charged Shot dan Charging Side Step mengisi level charge; coating menentukan gaya: Close dan Power untuk raw, elemen untuk build elemen.",
+  "clutch": {
+    "weight": "light",
+    "tenderize_hits": 2,
+    "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)."
+  },
+  "archetypes": [
+    {
+      "id": "bow-element",
+      "name": "Elemental Charge Step",
+      "summary": "Loop Charged Shot, Charging Side Step, lalu Charged Shot lagi di level charge maksimal. Damage utama dari elemen panah.",
+      "position": "mid",
+      "commitment": "low",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Charging Side Step menaikkan level charge sehingga tembakan berikutnya langsung di level tinggi. Stamina menjadi sumber daya utama.",
+      "skills_required": [
+        {
+          "skill": "Stamina Surge",
+          "level": 3,
+          "reason": "Stamina pulih lebih cepat untuk Charge Step berulang."
+        },
+        {
+          "skill": "Constitution",
+          "level": 3,
+          "reason": "Charge dan Charge Step lebih hemat stamina."
+        },
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Affinity dari titik lemah."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Bow Charge Plus",
+          "level": 1,
+          "reason": "Menambah satu level charge maksimal pada bow yang mendukung."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Bagian raw panah lebih kuat."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Charge Step loop",
+          "steps": [
+            {
+              "input": "hold R2",
+              "move": "Charged Shot"
+            },
+            {
+              "input": "release R2",
+              "move": "Shoot"
+            },
+            {
+              "input": "SIDE+X",
+              "move": "Charging Side Step"
+            },
+            {
+              "input": "hold R2",
+              "move": "Charged Shot (level lebih tinggi)"
+            },
+            {
+              "input": "release R2",
+              "move": "Shoot"
+            }
+          ],
+          "note": "Ulangi selama stamina cukup; arahkan ke bagian dengan nilai elemen tertinggi."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Power Shot setelah Charged Shot",
+          "steps": [
+            {
+              "input": "hold R2",
+              "move": "Charged Shot"
+            },
+            {
+              "input": "release R2",
+              "move": "Shoot"
+            },
+            {
+              "input": "C",
+              "move": "Power Shot"
+            }
+          ],
+          "note": "Dipakai saat monster diam agar semua panah masuk."
+        }
+      ]
+    },
+    {
+      "id": "bow-power",
+      "name": "Raw: Power Coating + Dragon Piercer",
+      "summary": "Bow raw dengan Power Coating dan Dragon Piercer untuk monster panjang atau saat monster jatuh.",
+      "position": "mid",
+      "commitment": "mid",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Power Coating menaikkan damage panah; Dragon Piercer menembus seluruh tubuh dan diperkuat Special Ammo Boost.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Affinity dari titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Panah kritikal lebih kuat."
+        },
+        {
+          "skill": "Special Ammo Boost",
+          "level": 2,
+          "reason": "Dragon Piercer lebih kuat."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Stamina Surge",
+          "level": 3,
+          "reason": "Charge Step tetap lancar."
+        },
+        {
+          "skill": "Spread/Power Shots",
+          "level": 2,
+          "reason": "Menaikkan damage Power Shot."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "maintain",
+          "name": "Pasang coating",
+          "steps": [
+            {
+              "input": "hold R2",
+              "move": "Charged Shot"
+            },
+            {
+              "input": "T",
+              "move": "Pasang atau lepas coating"
+            }
+          ],
+          "note": "Pilih Power Coating lebih dulu lewat menu coating."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Dragon Piercer",
+          "steps": [
+            {
+              "input": "T+C",
+              "move": "Dragon Piercer"
+            }
+          ],
+          "note": "Tembak searah panjang tubuh monster agar semua hit masuk."
+        }
+      ]
+    }
+  ]
+}

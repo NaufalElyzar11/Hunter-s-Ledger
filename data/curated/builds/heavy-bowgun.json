@@ -1,0 +1,705 @@
+{
+ "weapon_type": "heavy-bowgun",
+ "label": "Heavy Bowgun",
+ "builds": [
+  {
+   "id": "hbg-low-rank",
+   "stage": "low-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-normal",
+   "title": "Heavy Bowgun Low Rank: Diablos Shooter I",
+   "weapon": "Diablos Shooter I",
+   "loadout": "lr-raw",
+   "decorations": {
+    "meta": [],
+    "budget": []
+   },
+   "why": [
+    "Ammo utama Normal 2: clip 5, recoil 1, reload normal (dari data senjata).",
+    "Rathalos memberi Attack Boost dan Weakness Exploit, Odogaron dan Kulu-Ya-Ku memberi Critical Eye.",
+    "Armor Low Rank belum punya slot dekorasi; dekorasi baru didapat dari feystone di High Rank."
+   ],
+   "focus_ammo": "normal2"
+  },
+  {
+   "id": "hbg-high-rank",
+   "stage": "high-rank",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-normal",
+   "title": "Heavy Bowgun High Rank: Destruction's Fusillade",
+   "weapon": "Destruction's Fusillade",
+   "loadout": "hr-ranged",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ],
+    "budget": [
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 6
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Normal 2: clip 5, recoil 1, reload normal (dari data senjata).",
+    "Senjata Nergigante High Rank: raw tinggi dengan affinity 0% yang ditutup skill armor.",
+    "Dober dan Nergigante menambah Attack Boost dan Agitator tanpa set ketajaman.",
+    "Meta memakai jewel High Rank sampai Rarity 8; Budget hanya Rarity 5 dan 6 yang paling sering keluar dari feystone."
+   ],
+   "focus_ammo": "normal2"
+  },
+  {
+   "id": "hbg-early-mr",
+   "stage": "early-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-spread",
+   "title": "Heavy Bowgun Awal MR: Gluttonous Direcannon",
+   "weapon": "Gluttonous Direcannon",
+   "loadout": "mr-early-raw",
+   "focus_ammo": "spread2",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Vitality Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Spread Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Spread Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Spread 2: clip 6, recoil 1, reload normal (dari data senjata).",
+    "Great Jagras tersedia sejak awal MR; Spread 2 dengan recoil sangat rendah.",
+    "Armor dari monster awal Master Rank; setiap bagian β+ punya satu slot Lv 4 untuk jewel MR pertama."
+   ]
+  },
+  {
+   "id": "hbg-mid-mr",
+   "stage": "mid-mr",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-pierce",
+   "title": "Heavy Bowgun Pertengahan Story: Crimson Kadachi Lion II",
+   "weapon": "Crimson Kadachi Lion II",
+   "loadout": "mr-mid-raw",
+   "focus_ammo": "pierce3",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Pierce Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Pierce Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Pierce 3: clip 6, recoil 2, reload normal (dari data senjata).",
+    "Pierce 3 dengan recoil rendah dan affinity 15%.",
+    "Armor gabungan Tigrex, Rathalos, Brachydios, dan Odogaron Master Rank untuk Attack Boost, Weakness Exploit, dan Agitator."
+   ]
+  },
+  {
+   "id": "hbg-pre-shara",
+   "stage": "pre-shara",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-normal",
+   "title": "Heavy Bowgun Menjelang Shara: The Guttering Gasp",
+   "weapon": "The Guttering Gasp",
+   "loadout": "mr-preshara-raw",
+   "focus_ammo": "normal2",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Tenderizer/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical/Vitality Jewel 4",
+      "count": 2
+     },
+     {
+      "name": "Critical/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Normal 2: clip 9, recoil 2, reload normal (dari data senjata).",
+    "Senjata Acidic Glavenus dengan clip Normal 2 besar dan satu slot Lv 4.",
+    "Dua bagian Ruiner Nergigante menambah Attack Boost dan Agitator sebelum melawan Shara Ishvalda."
+   ]
+  },
+  {
+   "id": "hbg-post-story",
+   "stage": "post-story",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-spread",
+   "title": "Heavy Bowgun Post-Story: Stygian Humilitas",
+   "weapon": "Stygian Humilitas",
+   "loadout": "mr-post-ranged",
+   "focus_ammo": "spread3",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Spread Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical/Vitality Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ],
+    "budget": [
+     {
+      "name": "Spread Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Spread 3: clip 6, recoil 2, reload normal (dari data senjata).",
+    "Spread 3 dengan clip besar untuk gaya jarak dekat.",
+    "Tanpa set ketajaman: bagian Rajang, Brute Tigrex, Shara Ishvalda, Ruiner Nergigante, dan Namielle memberi skill raw dan Stamina Surge langsung."
+   ]
+  },
+  {
+   "id": "hbg-pre-fatalis",
+   "stage": "pre-fatalis",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-pierce",
+   "title": "Heavy Bowgun Pre-Fatalis: Lightbreak Cannon",
+   "weapon": "Lightbreak Cannon",
+   "loadout": "mr-prefatalis-ranged",
+   "focus_ammo": "pierce2",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Pierce Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     },
+     {
+      "name": "Vitality Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Pierce Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 5
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Pierce 2: clip 8, recoil 1, reload normal (dari data senjata).",
+    "Pierce 2 clip 8 dengan recoil paling ringan; slot Lv 4.",
+    "Dua bagian Raging Brachydios membuka Agitator Secret (Agitator sampai Lv 7)."
+   ]
+  },
+  {
+   "id": "hbg-endgame",
+   "stage": "endgame",
+   "contexts": [
+    "general"
+   ],
+   "archetype": "hbg-normal",
+   "title": "Heavy Bowgun Fatalis Endgame: Vor Buster",
+   "weapon": "Vor Buster",
+   "loadout": "mr-endgame-fatalis",
+   "focus_ammo": "normal3",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Jumping/Attack Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Jumping/Expert Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Release/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Protection Jewel 1",
+      "count": 2
+     }
+    ],
+    "budget": [
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Mind's Eye Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 7
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 2
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Normal 3: clip 8, recoil 1, reload very slow (dari data senjata).",
+    "Normal 3 clip 8 dengan recoil ringan; dua slot Lv 4.",
+    "4 bagian Fatalis memberi Inheritance (membuka batas skill Secret) dan Transcendance."
+   ]
+  },
+  {
+   "id": "hbg-anti-fatalis",
+   "stage": "endgame",
+   "contexts": [
+    "anti-fatalis"
+   ],
+   "archetype": "hbg-normal",
+   "title": "Heavy Bowgun Anti-Fatalis: Vor Buster",
+   "weapon": "Vor Buster",
+   "loadout": "mr-endgame-fatalis",
+   "focus_ammo": "normal3",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Heavy Artillery Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical/Vitality Jewel 4",
+      "count": 3
+     },
+     {
+      "name": "Attack Jewel+ 4",
+      "count": 3
+     },
+     {
+      "name": "Hard Fire Res Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Evasion Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Protection Jewel 1",
+      "count": 1
+     }
+    ],
+    "budget": [
+     {
+      "name": "Heavy Artillery Jewel 1",
+      "count": 2
+     },
+     {
+      "name": "Forceshot Jewel 3",
+      "count": 2
+     },
+     {
+      "name": "Critical Jewel 2",
+      "count": 3
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 2
+     },
+     {
+      "name": "Attack Jewel 1",
+      "count": 7
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 1
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Normal 3: clip 8, recoil 1, reload very slow (dari data senjata).",
+    "Heavy Artillery Lv 2 menggandakan damage Ballista dan Cannon di arena Castle Schrade."
+   ],
+   "expect": {
+    "Heavy Artillery": 2
+   }
+  },
+  {
+   "id": "hbg-alatreon-fire",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-fire"
+   ],
+   "archetype": "hbg-element",
+   "title": "Heavy Bowgun Anti-Alatreon (Fire Active): Kjárr Assault \"Ice\" (MR)",
+   "weapon": "Kjárr Assault \"Ice\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "focus_ammo": "freeze1",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 5
+     }
+    ],
+    "budget": [
+     {
+      "name": "Frost Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 5
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Freeze 1: clip 7, recoil 1, reload slow (dari data senjata).",
+    "Saat Alatreon dalam Fire Active ia lemah terhadap Ice; ammo elemen ini membantu memenuhi cek damage elemen saat Escaton Judgment."
+   ],
+   "charm": "Frost Charm V",
+   "expect": {
+    "Ice Attack": 6,
+    "True Critical Element": 1
+   }
+  },
+  {
+   "id": "hbg-alatreon-ice",
+   "stage": "endgame",
+   "contexts": [
+    "anti-alatreon-ice"
+   ],
+   "archetype": "hbg-element",
+   "title": "Heavy Bowgun Anti-Alatreon (Ice Active): Kjárr Assault \"Rage\" (MR)",
+   "weapon": "Kjárr Assault \"Rage\" (MR)",
+   "loadout": "mr-element-silver-sol",
+   "focus_ammo": "flaming1",
+   "decorations": {
+    "meta": [
+     {
+      "name": "Challenger Jewel+ 4",
+      "count": 2
+     },
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer/Evasion Jewel 4",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel+ 4",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 4
+     }
+    ],
+    "budget": [
+     {
+      "name": "Blaze Jewel 1",
+      "count": 1
+     },
+     {
+      "name": "Tenderizer Jewel 2",
+      "count": 1
+     },
+     {
+      "name": "Challenger Jewel 2",
+      "count": 5
+     },
+     {
+      "name": "Expert Jewel 1",
+      "count": 3
+     }
+    ]
+   },
+   "why": [
+    "Ammo utama Flaming 1: clip 7, recoil 1, reload slow (dari data senjata).",
+    "Saat Alatreon dalam Ice Active ia lemah terhadap Fire; ammo elemen ini membantu memenuhi cek damage elemen saat Escaton Judgment."
+   ],
+   "charm": "Blaze Charm V",
+   "expect": {
+    "Fire Attack": 6,
+    "True Critical Element": 1
+   }
+  }
+ ],
+ "_note": "Build Batch 3. Dekorasi disusun dengan kalkulator dari game.db; total skill dihitung ulang oleh ETL dan tidak diketik manual. focus_ammo dan coating divalidasi terhadap data senjata."
+}

@@ -1,0 +1,5 @@
+{
+  "_superseded_by": "spawn_table.json",
+  "_note": "Sejak Fase 2 file ini tidak lagi dibaca ETL. Level minimum per monster dan region dihitung otomatis dari spawn_table.json (tabel spawn Hunter's Notes Lv 1-7). File ini aman dihapus.",
+  "spawns": []
+}

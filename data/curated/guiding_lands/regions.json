@@ -1,0 +1,30 @@
+{
+  "_source": [
+    "Region dan quest pembuka: game.db (quest_monsters) + monsterhunterwiki.org (Reveal Thyself, Destroyer membuka Volcanic Region; Across the Lost Path membuka Tundra Region).",
+    "Batas level region per quest: Game8 'How to Break Rank Caps', PowerPyx, Gamestegy (Lv 4 awal, Lv 5/6/7 lewat Sleep Now in the Fire, Big Burly Bash, To the Very Ends with You).",
+    "Batas total level: Fextralife Guiding Lands (7/7/7/4/1/1 dengan 6 region; naik 3 poin x level region per hunt, 10.000 poin per +1 level).",
+    "Kunci level region: Capcom Title Update 11.01 (10 Okt 2019)."
+  ],
+  "default_total_cap": 27,
+  "total_cap_note": "Angka 27 adalah batas total awal saat keenam region sudah terbuka (pola 7/7/7/4/1/1). Batas ini naik perlahan: setiap monster yang diburu di Guiding Lands menambah 3 poin x level region tempat monster itu muncul, dan setiap 10.000 poin menambah batas total 1 level. Ubah angkanya di sini jika batas di game kamu sudah lebih tinggi.",
+  "regions": [
+    { "region": "Forest", "label": "Forest Region", "unlock_quest": "Paean of Guidance", "unlock_note": "Terbuka bersama Guiding Lands setelah cerita utama Iceborne selesai." },
+    { "region": "Wildspire", "label": "Wildspire Region", "unlock_quest": "Paean of Guidance", "unlock_note": "Terbuka bersama Guiding Lands setelah cerita utama Iceborne selesai." },
+    { "region": "Coral", "label": "Coral Region", "unlock_quest": "Paean of Guidance", "unlock_note": "Terbuka bersama Guiding Lands setelah cerita utama Iceborne selesai." },
+    { "region": "Rotted", "label": "Rotted Region", "unlock_quest": "Paean of Guidance", "unlock_note": "Terbuka bersama Guiding Lands setelah cerita utama Iceborne selesai." },
+    { "region": "Volcanic", "label": "Volcanic Region", "unlock_quest": "Reveal Thyself, Destroyer", "unlock_note": "Terbuka setelah Special Assignment Reveal Thyself, Destroyer (Rajang)." },
+    { "region": "Tundra", "label": "Tundra Region", "unlock_quest": "Across the Lost Path", "unlock_note": "Terbuka setelah Special Assignment Across the Lost Path (Stygian Zinogre)." }
+  ],
+  "level_caps": [
+    { "max_level": 4, "quest": "Paean of Guidance", "note": "Batas awal saat Guiding Lands terbuka." },
+    { "max_level": 5, "quest": "Sleep Now in the Fire", "note": "Assigned MR 49." },
+    { "max_level": 6, "quest": "Big Burly Bash", "note": "Assigned MR 69, butuh minimal satu region Lv 5." },
+    { "max_level": 7, "quest": "To the Very Ends with You", "note": "Assigned MR 99, butuh total level region minimal 12." }
+  ],
+  "leveling_tips": [
+    "Mematahkan bagian tubuh monster selalu menambah progres level region tempat monster itu berada.",
+    "Capture atau slay monster di region asalnya memberi progres lebih besar; monster yang hanya muncul di satu region paling efektif untuk menaikkan region itu.",
+    "Mengambil jejak monster (tracks) di sebuah region juga menambah progres region tersebut.",
+    "Sejak Title Update 11.01 tersedia pengaturan untuk mengunci level region agar tidak naik atau turun saat berburu."
+  ]
+}

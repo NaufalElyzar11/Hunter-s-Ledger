@@ -1,0 +1,91 @@
+{
+  "celestial_wyverian_print_items": [
+    "Fey Wyvern Gem",
+    "Large Wyvern Gem",
+    "Large Elder Dragon Gem",
+    "Anjanath Mantle",
+    "Fulgur Anjanath Mantle",
+    "Rathian Mantle",
+    "Legiana Mantle",
+    "Odogaron Mantle",
+    "Ebony Odogaron Mantle",
+    "Rathalos Mantle",
+    "Uragaan Pallium",
+    "Nargacuga Mantle",
+    "Tigrex Mantle",
+    "Glavenus Mantle",
+    "Brachydios Pallium",
+    "Immortal Reactor",
+    "Zinogre Skymerald",
+    "Stygian Zinogre Skymerald",
+    "Bazelgeuse Mantle",
+    "Deviljho Crook",
+    "Rajang Heart",
+    "Velkhana Crystal",
+    "Golden Dragonsphire",
+    "Shara Ishvalda Gem",
+    "Zionium Crystal"
+  ],
+  "gold_wyverian_print_items": [
+    "Bird Wyvern Gem",
+    "Wyvern Gem",
+    "Anjanath Gem",
+    "Rathian Ruby",
+    "Legiana Gem",
+    "Odogaron Gem",
+    "Rathalos Ruby",
+    "Uragaan Ruby",
+    "Bazelgeuse Gem",
+    "Deviljho Gem",
+    "Zorah Magdaros Gem",
+    "Nergigante Gem",
+    "Teostra Gem",
+    "Lunastra Gem",
+    "Daora Gem",
+    "Vaal Hazak Gem",
+    "Xeno'jiiva Gem"
+  ],
+  "tactical_overrides": [
+    {
+      "item_name": "Rathian Mantle",
+      "meldable_override": true,
+      "notes": [
+        "Prioritaskan MR Investigation Pink Rathian atau Gold Rathian dengan kotak Gold (18% per kotak Gold) dibandingkan Standard Rathian (13%).",
+        "Pecahkan kepala dan punggung lalu potong ekor untuk peluang tambahan di luar kotak Investigation.",
+        "Peluang Capture dan Carve identik pada masing-masing varian, sehingga Capture lebih hemat waktu."
+      ]
+    },
+    {
+      "item_name": "Fatalis Evil Eye",
+      "meldable_override": false,
+      "notes": [
+        "Tidak bisa ditukar di Elder Melder.",
+        "Pecahkan kepala Fatalis dua kali (2nd Head Break) untuk jaminan 100% Evil Eye pada layar reward meskipun quest gagal setelahnya.",
+        "Alternatif solo santai: bawa Palico Plunderblade (1% peluang per steal) atau gunakan strategi Partbreaker 3 + Heavy Artillery 2 untuk fokus kepala."
+      ]
+    },
+    {
+      "item_name": "Azure Dragonsphire",
+      "meldable_override": false,
+      "notes": [
+        "Tidak bisa ditukar di Elder Melder.",
+        "Bisa diperoleh dari Carve tubuh, Carve ekor, Break Horn/Wings, maupun Plunderblade selama berburu Alatreon."
+      ]
+    },
+    {
+      "item_name": "Immortal Reactor",
+      "meldable_override": true,
+      "notes": [
+        "Bisa langsung ditukar di Elder Melder pakai 1x Celestial Wyverian Print setelah pernah mengalahkan Raging Brachydios.",
+        "Jika berburu manual: wajib pecahkan kepala dan potong ekor, serta manfaatkan Palico Plunderblade."
+      ]
+    },
+    {
+      "item_name": "Phantomcore Ore",
+      "meldable_override": false,
+      "notes": [
+        "Didapat sebagai Quest Reward dari Master Rank Optional/Investigation Quest ancaman sedang hingga tinggi (MR 3 sampai MR 6 bintang), terutama Tempered MR Investigation."
+      ]
+    }
+  ]
+}

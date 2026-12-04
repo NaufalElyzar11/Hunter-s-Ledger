@@ -1,0 +1,32 @@
+{
+  "entries": [
+    { "entity_type": "charm", "title": "Frost Charm I", "aliases": "charm es ice attack lv1" },
+    { "entity_type": "charm", "title": "Frost Charm II", "aliases": "charm es ice attack lv2" },
+    { "entity_type": "charm", "title": "Frost Charm III", "aliases": "charm es ice attack lv3" },
+    { "entity_type": "charm", "title": "Frost Charm IV", "aliases": "charm es ice attack lv4" },
+    { "entity_type": "charm", "title": "Frost Charm V", "aliases": "charm es ice attack max lv5" },
+    { "entity_type": "charm", "title": "Blaze Charm V", "aliases": "charm api fire attack max" },
+    { "entity_type": "charm", "title": "Challenger Charm V", "aliases": "charm agitator max" },
+    { "entity_type": "charm", "title": "Exploiter Charm II", "aliases": "charm wex weakness exploit" },
+    { "entity_type": "charm", "title": "Artillery Charm V", "aliases": "charm gunlance shelling charge blade" },
+    { "entity_type": "item", "title": "Rathian Mantle", "aliases": "mantel rathian mr rare drop" },
+    { "entity_type": "item", "title": "Legiana Mantle", "aliases": "mantel legiana mr es" },
+    { "entity_type": "item", "title": "Tempered Icehide", "aliases": "legiana guiding lands coral hoarfrost" },
+    { "entity_type": "item", "title": "Smooth Icehide", "aliases": "legiana guiding lands normal" },
+    { "entity_type": "item", "title": "Guiding Reef Crystal", "aliases": "kristal coral guiding lands mining" },
+    { "entity_type": "item", "title": "Immortal Reactor", "aliases": "raging brachy brachydios mantle rare" },
+    { "entity_type": "item", "title": "Fatalis Evil Eye", "aliases": "mata fatalis head break" },
+    { "entity_type": "monster", "title": "Raging Brachydios", "aliases": "raging brachy lightbreak" },
+    { "entity_type": "monster", "title": "Alatreon", "aliases": "ala escaton judgment elemen es api" },
+    { "entity_type": "monster", "title": "Fatalis", "aliases": "fata endgame naga hitam" },
+    { "entity_type": "monster", "title": "Kushala Daora", "aliases": "kush angin windproof" },
+    { "entity_type": "monster", "title": "Teostra", "aliases": "teo master touch" },
+    { "entity_type": "monster", "title": "Lunastra", "aliases": "luna temporal mantle" },
+    { "entity_type": "monster", "title": "Frostfang Barioth", "aliases": "frostfang senjata es anti alatreon" },
+    { "entity_type": "monster", "title": "Blackveil Vaal Hazak", "aliases": "vaal effluvia miasma" },
+    { "entity_type": "tool", "title": "Temporal Mantle", "aliases": "mantle kebal dodge otomatis lunastra" },
+    { "entity_type": "tool", "title": "Rocksteady Mantle", "aliases": "mantle anti mental tahan pukul" },
+    { "entity_type": "tool", "title": "Evasion Mantle", "aliases": "mantle iframe dodge" },
+    { "entity_type": "tool", "title": "Glider Mantle", "aliases": "mantle terbang slot 4" }
+  ]
+}

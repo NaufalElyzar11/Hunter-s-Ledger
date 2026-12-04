@@ -1,0 +1,151 @@
+{
+  "_note": "Tabel per rarity di sini adalah angka terbitan sumber (High Rank resmi dari Capcom lewat Fextralife, Master Rank dari Game8). Angka yang dipakai aplikasi dihitung ETL dari peluang per jewel (jewel_odds.json); High Rank wajib sama dengan tabel resmi, selisih Master Rank ditampilkan sebagai selisih sumber.",
+  "feystones": [
+    {
+      "name": "Mysterious Feystone",
+      "rank": "HR",
+      "rates": {
+        "5": 85,
+        "6": 15
+      }
+    },
+    {
+      "name": "Glowing Feystone",
+      "rank": "HR",
+      "rates": {
+        "5": 65,
+        "6": 34,
+        "7": 1
+      }
+    },
+    {
+      "name": "Worn Feystone",
+      "rank": "HR",
+      "rates": {
+        "5": 10,
+        "6": 82,
+        "7": 6,
+        "8": 2
+      }
+    },
+    {
+      "name": "Warped Feystone",
+      "rank": "HR",
+      "rates": {
+        "6": 77,
+        "7": 18,
+        "8": 5
+      }
+    },
+    {
+      "name": "Ancient Feystone",
+      "rank": "MR",
+      "rates": {
+        "hr": 53,
+        "9": 33,
+        "10": 14
+      }
+    },
+    {
+      "name": "Carved Feystone",
+      "rank": "MR",
+      "rates": {
+        "hr": 34,
+        "9": 21,
+        "10": 37,
+        "11": 8
+      }
+    },
+    {
+      "name": "Sealed Feystone",
+      "rank": "MR",
+      "rates": {
+        "hr": 22,
+        "10": 55,
+        "11": 20,
+        "12": 3
+      }
+    }
+  ],
+  "phases": [
+    {
+      "stage": "high-rank",
+      "title": "High Rank",
+      "group_of": [
+        "Rathalos",
+        "Kirin"
+      ],
+      "points": [
+        "Investigasi High Rank dengan kotak hadiah ungu adalah sumber feystone utama.",
+        "Kelompok Rathalos, Diablos, dan Odogaron memberi Warped Feystone lebih sering daripada elder dragon High Rank; bandingkan peluang Rarity 7 dan 8 di tabel."
+      ]
+    },
+    {
+      "stage": "early-mr",
+      "title": "Awal MR",
+      "group_of": [
+        "Banbaro"
+      ],
+      "points": [
+        "Monster awal Master Rank memberi Ancient Feystone dan Carved Feystone; hampir setengah hasilnya masih dekorasi High Rank, tetapi Rarity 9 dan 10 mulai muncul.",
+        "Pakai jewel High Rank yang sudah dimiliki di slot Lv 1 sampai 3 armor β+."
+      ]
+    },
+    {
+      "stage": "mid-mr",
+      "title": "Pertengahan Story sampai Menjelang Shara",
+      "group_of": [
+        "Tigrex"
+      ],
+      "points": [
+        "Monster pertengahan story (Barioth, Nargacuga, Glavenus, Tigrex, Brachydios, dan seterusnya) mulai memberi Sealed Feystone.",
+        "Carved Feystone menjadi feystone paling umum di tahap ini; Rarity 10 adalah hasil MR yang paling sering."
+      ]
+    },
+    {
+      "stage": "post-story",
+      "title": "Elder Dragon dan Post-Story",
+      "group_of": [
+        "Velkhana"
+      ],
+      "points": [
+        "Elder dragon dan monster apex memberi peluang Sealed Feystone tertinggi per kotak ungu. Sealed Feystone adalah satu-satunya feystone yang bisa menjadi jewel Rarity 12.",
+        "Velkhana, Namielle, Ruiner Nergigante, Blackveil Vaal Hazak, Seething Bazelgeuse, dan Savage Deviljho sudah muncul sebelum Shara Ishvalda; Kirin, Teostra, Kushala Daora, Lunastra, Rajang, Gold Rathian, Silver Rathalos, dan Stygian Zinogre menyusul setelah story.",
+        "Pilih investigasi dengan jumlah kotak hadiah terbanyak."
+      ]
+    }
+  ],
+  "melder_tips": [
+    "Elder Melder bisa meleburkan dekorasi yang tidak terpakai bersama Research Points menjadi dekorasi lain.",
+    "First Wyverian Ritual menukar Streamstone dan dekorasi yang tidak terpakai menjadi dekorasi acak; hasilnya tidak bisa dipilih.",
+    "Melding Ticket (Steel, Silver, Gold, Astral) diserahkan ke Elder Melder di Seliana dan berubah menjadi satu dekorasi acak dari tabel tiket tersebut."
+  ],
+  "_sources": [
+    "Peluang feystone High Rank (Mysterious, Glowing, Worn, Warped) per rarity: tabel resmi Capcom yang dikutip Fextralife 'Decorations'; cocok dengan MHWorldData.",
+    "Peluang Ancient, Carved, Sealed Feystone per rarity yang dipakai aplikasi dihitung dari peluang per jewel. Tabel Game8 'List of All Decorations' ditampilkan sebagai selisih sumber.",
+    "Peluang feystone per kotak investigasi ungu dan hadiah quest: MHWorldData (game.db).",
+    "Investigasi tempered memberi 1 sampai 5 kotak hadiah berisi feystone atau streamstone: Samurai Gamers 'Decoration Farming Guide'.",
+    "Elder Melder dan First Wyverian Ritual: Game8 'List of All Decorations'. Melding Ticket: deskripsi item di game.db.",
+    "Steamworks: Fextralife 'Steamworks'."
+  ],
+  "steamworks": {
+    "points": [
+      "Steamworks di Seliana tidak memberi feystone. Melding Ticket hanya muncul saat festival musiman berlangsung.",
+      "Steel Melding Ticket: hadiah Tier 1 (Failure) saat festival.",
+      "Silver Melding Ticket: hadiah Tier 2 (Success) saat festival.",
+      "Gold Melding Ticket: hadiah Tier 3 (Jackpot) saat festival, juga Tier 4 (Overdrive Bonus) harian selama festival.",
+      "Sumber tidak mencantumkan peluang tiap tier."
+    ],
+    "source": "https://monsterhunterworld.wiki.fextralife.com/Steamworks"
+  },
+  "quest_notes": {
+    "_source": "https://monsterhunterworld.wiki.fextralife.com/Decorations",
+    "The Wrath of Thunder Descends": "Saran Fextralife untuk Master Rank sebelum MR 100.",
+    "Day of Ruin": "Saran Fextralife untuk MR 100 ke atas.",
+    "In the Tempest's Wake": "Saran Fextralife untuk MR 100 ke atas.",
+    "The Cold Never Bothered Me": "Saran Fextralife untuk MR 100 ke atas.",
+    "The Name's Lavasioth!": "Saran Fextralife untuk High Rank.",
+    "The Greatest Jagras": "Saran Fextralife untuk High Rank.",
+    "Mew are Number One!": "Fextralife menyebut quest ini bagus berkat Astral Melding Ticket."
+  }
+}

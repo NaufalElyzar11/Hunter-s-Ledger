@@ -1,0 +1,43 @@
+:root {
+  /* Warm parchment low-glare surfaces (verified WCAG AA via contrast-check.py) */
+  --bg-canvas: #EFE9DC;
+  --bg-surface: #F7F3E9;
+  --bg-inset: #E4DCCB;
+
+  /* Ink and structural rules */
+  --ink-primary: #231E18;
+  --ink-secondary: #52493C;
+  --border-subtle: #C8BDA6;
+  --border-strong: #7A6D57;
+
+  /* Single deliberate accent + two functional core tones */
+  --accent-guild: #9B3420;
+  --accent-tint: #F3E1DA;
+  --tone-moss: #2C5E3B;
+  --tone-moss-tint: #DFEBE2;
+  --tone-ochre: #7B4B0A;
+  --tone-ochre-tint: #F2E6CD;
+
+  /* Self-hosted offline font stacks */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Fluid typography */
+  --text-h1: clamp(1.5rem, 2.4vw, 2.125rem);
+  --text-h2: clamp(1.2rem, 1.6vw, 1.5rem);
+  --text-h3: clamp(1.05rem, 1.2vw, 1.1875rem);
+  --text-body: clamp(0.9375rem, 1vw, 1rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Hierarchy radii and floating-only elevation */
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --shadow-floating: 0 12px 28px rgba(35, 30, 24, 0.16);
+
+  /* Layout metrics */
+  --max-width: 1200px;
+  --header-height: 60px;
+  --bottom-nav-height: 64px;
+}

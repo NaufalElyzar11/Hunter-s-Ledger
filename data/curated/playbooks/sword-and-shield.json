@@ -1,0 +1,90 @@
+{
+  "weapon_type": "sword-and-shield",
+  "label": "Sword & Shield",
+  "summary": "Senjata serba bisa: cepat, bisa guard, bisa memakai item tanpa menyarungkan. Perfect Rush adalah sumber damage terbesar di Iceborne.",
+  "clutch": { "weight": "light", "tenderize_hits": 2, "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)." },
+  "archetypes": [
+    {
+      "id": "sns-perfect-rush",
+      "name": "Perfect Rush",
+      "summary": "Backstep dari tengah kombo, Leaping Slash, lalu tiga serangan lanjutan untuk Perfect Rush. Damage tinggi dan bisa diulang.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": ["guard", "evade", "mobility"],
+      "core_mechanic": "Backstep membuka Leaping Slash, dan Perfect Rush menjadi rangkaian serangan utama yang bisa disambung lagi.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Perfect Rush terdiri dari banyak hit ke titik lemah." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Menguatkan setiap hit kritikal." },
+        { "skill": "Handicraft", "level": 3, "reason": "Banyak hit cepat menguras ketajaman." }
+      ],
+      "skills_comfort": [
+        { "skill": "Evade Window", "level": 2, "reason": "Mempermudah dodge di antara rangkaian." },
+        { "skill": "Recovery Up", "level": 2, "reason": "Item bisa dipakai tanpa menyarungkan; efek pemulihan lebih besar." }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Perfect Rush",
+          "steps": [
+            { "input": "T", "move": "Chop" },
+            { "input": "BACK+C", "move": "Backstep" },
+            { "input": "T", "move": "Leaping Slash" },
+            { "input": "T", "move": "Perfect Rush 1" },
+            { "input": "T", "move": "Perfect Rush 2" },
+            { "input": "T", "move": "Perfect Rush 3" }
+          ],
+          "note": "Ulangi dari Backstep setelah Perfect Rush selesai jika monster masih terbuka."
+        },
+        {
+          "situation": "neutral",
+          "name": "Kombo dasar sambil siap guard",
+          "steps": [
+            { "input": "T+C", "move": "Advancing Slash" },
+            { "input": "T", "move": "Chop" },
+            { "input": "T", "move": "Side Slash" },
+            { "input": "hold R2", "move": "Guard saat serangan datang" }
+          ],
+          "note": "Guard bisa dipakai kapan saja di sela kombo untuk serangan yang tidak bisa dihindari."
+        }
+      ]
+    },
+    {
+      "id": "sns-ko-bash",
+      "name": "KO Shield Bash",
+      "summary": "Fokus ke kepala dengan Hard Bash dan Falling Bash untuk menimbulkan stun (KO), membuka waktu untuk Perfect Rush.",
+      "position": "stick",
+      "commitment": "mid",
+      "defense": ["guard", "evade"],
+      "core_mechanic": "Serangan perisai memberi damage impact (KO) ke kepala. Slugger memperbesar penumpukan stun.",
+      "skills_required": [
+        { "skill": "Slugger", "level": 3, "reason": "Memperbesar penumpukan KO dari serangan perisai." },
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Kepala biasanya titik lemah, sekaligus target KO." }
+      ],
+      "skills_comfort": [
+        { "skill": "Guard", "level": 2, "reason": "Perisai kecil menahan lebih banyak serangan." }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Rangkaian bash untuk stun",
+          "steps": [
+            { "input": "FWD+C", "move": "Shield Bash" },
+            { "input": "C", "move": "Back Slash" },
+            { "input": "C", "move": "Hard Bash" },
+            { "input": "hold BACK+C", "move": "Backstep ke Charged Slash" }
+          ],
+          "note": "Arahkan ke kepala. Setelah Charged Slash, lanjutkan dengan Falling Bash."
+        },
+        {
+          "situation": "maintain",
+          "name": "Falling Bash berulang",
+          "steps": [
+            { "input": "hold BACK+C", "move": "Backstep ke Charged Slash" },
+            { "input": "C", "move": "Falling Bash (setelah Scaling Slash)" }
+          ],
+          "note": "Ulangi Backstep ke Charged Slash setelah mendarat untuk menekan kepala terus."
+        }
+      ]
+    }
+  ]
+}

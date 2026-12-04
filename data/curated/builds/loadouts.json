@@ -1,0 +1,207 @@
+{
+  "_note": "Kerangka armor + charm yang dipakai bersama oleh beberapa senjata. Dekorasi ditentukan per build karena slot senjata dan skill prioritas tiap senjata berbeda.",
+  "loadouts": [
+    {
+      "id": "mr-early-raw",
+      "label": "Raw Awal MR (bahan MR 1-6)",
+      "armor": {
+        "head": "Bone Helm β+",
+        "chest": "Kulu Mail β+",
+        "arms": "Kulu Vambraces β+",
+        "waist": "Barroth Coil β+",
+        "legs": "Kulu Greaves β+"
+      },
+      "charm": "Attack Charm III",
+      "tools": [],
+      "notes": "Semua bagian dari monster awal Master Rank. Setiap bagian β+ punya satu slot Lv 4 sehingga jewel MR pertama langsung terpakai."
+    },
+    {
+      "id": "mr-mid-raw",
+      "label": "Raw Pertengahan Story (Barioth sampai Velkhana)",
+      "armor": {
+        "head": "Tigrex Helm β+",
+        "chest": "Rathalos Mail β+",
+        "arms": "Brachydios Braces β+",
+        "waist": "Odogaron Coil β+",
+        "legs": "Brachydios Greaves β+"
+      },
+      "charm": "Exploiter Charm II",
+      "tools": [],
+      "notes": "Gabungan Tigrex, Rathalos, Brachydios, dan Odogaron Master Rank untuk Attack Boost, Weakness Exploit, Agitator, dan Critical Eye."
+    },
+    {
+      "id": "mr-preshara-raw",
+      "label": "Raw Menjelang Shara Ishvalda",
+      "armor": {
+        "head": "Tigrex Helm β+",
+        "chest": "Rathalos Mail β+",
+        "arms": "Ruinous Vambraces β+",
+        "waist": "Ruinous Coil β+",
+        "legs": "Brachydios Greaves β+"
+      },
+      "charm": "Attack Charm IV",
+      "tools": [],
+      "notes": "Dua bagian Ruiner Nergigante menambah Attack Boost dan Agitator, plus set bonus Hasten Recovery."
+    },
+    {
+      "id": "mr-post-teostra",
+      "label": "Transisi Post-Story: 3 Bagian Teostra",
+      "armor": {
+        "head": "Golden Headdress β+",
+        "chest": "Kaiser Mail β+",
+        "arms": "Kaiser Vambraces β+",
+        "waist": "Ruinous Coil β+",
+        "legs": "Kaiser Greaves β+"
+      },
+      "charm": "Critical Charm III",
+      "tools": [
+        "Rocksteady Mantle+",
+        "Ghillie Mantle+"
+      ],
+      "notes": "Tiga bagian Teostra memberi Master's Touch (pengurangan konsumsi ketajaman saat critical) yang menahan senjata tetap di ketajaman tertinggi."
+    },
+    {
+      "id": "mr-prefatalis-2rb3teo",
+      "label": "Pre-Fatalis: 2 Raging Brachy + 3 Teostra",
+      "armor": {
+        "head": "Kaiser Crown β+",
+        "chest": "Brachydium Mail β+",
+        "arms": "Kaiser Vambraces β+",
+        "waist": "Brachydium Faulds β+",
+        "legs": "Kaiser Greaves β+"
+      },
+      "charm": "Critical Charm III",
+      "tools": [
+        "Temporal Mantle+",
+        "Rocksteady Mantle+"
+      ],
+      "notes": "Dua bagian Raging Brachydios membuka Agitator Secret (Agitator sampai Lv 7), tiga bagian Teostra memberi Master's Touch."
+    },
+    {
+      "id": "mr-endgame-fatalis",
+      "label": "Endgame: 4 Bagian Fatalis",
+      "armor": {
+        "head": "Dragonhead β+",
+        "chest": "Dragonhide β+",
+        "arms": "Dragonclaws β+",
+        "waist": "Dragonbarbs β+",
+        "legs": "Brachydium Greaves β+"
+      },
+      "charm": "Challenger Charm V",
+      "tools": [
+        "Temporal Mantle+",
+        "Rocksteady Mantle+"
+      ],
+      "notes": "Empat bagian Fatalis memberi Inheritance (membuka batas semua skill Secret) dan Transcendance. Slot Lv 4 di semua bagian Fatalis memberi ruang dekorasi paling besar."
+    },
+    {
+      "id": "mr-element-silver-sol",
+      "label": "Elemen: 4 Bagian Silver Rathalos",
+      "armor": {
+        "head": "Silver Solhelm β+",
+        "chest": "Silver Solmail β+",
+        "arms": "Silver Solbraces β+",
+        "waist": "Silver Solcoil β+",
+        "legs": "Brachydium Greaves β+"
+      },
+      "charm": null,
+      "tools": [
+        "Temporal Mantle+",
+        "Rocksteady Mantle+"
+      ],
+      "notes": "Empat bagian Silver Rathalos memberi True Critical Element untuk menaikkan damage elemen saat critical. Charm diganti sesuai elemen (Frost Charm V atau Blaze Charm V)."
+    },
+    {
+      "id": "mr-velkhana-frostcraft",
+      "label": "Frostcraft: 5 Bagian Velkhana",
+      "armor": {
+        "head": "Rimeguard Helm β+",
+        "chest": "Rimeguard Mail β+",
+        "arms": "Rimeguard Vambraces β+",
+        "waist": "Rimeguard Coil β+",
+        "legs": "Rimeguard Greaves β+"
+      },
+      "charm": "Draw Charm III",
+      "tools": [
+        "Ghillie Mantle+"
+      ],
+      "notes": "Empat bagian Velkhana membuka Frostcraft; bagian kelima menambah Critical Draw dan Quick Sheath dari set yang sama."
+    },
+    {
+      "id": "mr-post-ranged",
+      "label": "Ranged Post-Story (tanpa set ketajaman)",
+      "armor": {
+        "head": "Golden Headdress β+",
+        "chest": "Rex Roar Mail β+",
+        "arms": "Shara Ishvalda Braces β+",
+        "waist": "Ruinous Coil β+",
+        "legs": "Tentacle Greaves β+"
+      },
+      "charm": "Challenger Charm V",
+      "tools": [
+        "Ghillie Mantle+",
+        "Rocksteady Mantle+"
+      ],
+      "notes": "Bowgun dan Bow tidak memakai ketajaman, jadi set Teostra (Master's Touch) diganti bagian yang langsung memberi Weakness Exploit, Attack Boost, Critical Boost, dan Stamina Surge."
+    },
+    {
+      "id": "mr-prefatalis-ranged",
+      "label": "Ranged Pre-Fatalis: 2 Raging Brachy",
+      "armor": {
+        "head": "Golden Headdress β+",
+        "chest": "Rex Roar Mail β+",
+        "arms": "Brachydium Braces β+",
+        "waist": "Brachydium Faulds β+",
+        "legs": "Shara Ishvalda Greaves β+"
+      },
+      "charm": "Critical Charm III",
+      "tools": [
+        "Temporal Mantle+",
+        "Rocksteady Mantle+"
+      ],
+      "notes": "Dua bagian Raging Brachydios membuka Agitator Secret (Agitator sampai Lv 7). Tanpa set Teostra karena senjata jarak jauh tidak memakai ketajaman."
+    },
+    {
+      "id": "lr-raw",
+      "label": "Low Rank: Rathalos + Odogaron + Kulu",
+      "armor": {
+        "head": "Rathalos Helm",
+        "chest": "Rathalos Mail",
+        "arms": "Odogaron Vambraces",
+        "waist": "Odogaron Coil",
+        "legs": "Kulu Greaves"
+      },
+      "charm": "Attack Charm I",
+      "tools": [],
+      "notes": "Armor Low Rank di data tidak punya slot dekorasi, dan feystone baru muncul sebagai hadiah quest High Rank. Skill berasal dari armor dan charm saja."
+    },
+    {
+      "id": "hr-raw-teo",
+      "label": "High Rank: 3 Teostra + Dober + Nergigante",
+      "armor": {
+        "head": "Kaiser Crown β",
+        "chest": "Dober Mail β",
+        "arms": "Kaiser Vambraces β",
+        "waist": "Nergigante Coil β",
+        "legs": "Kaiser Greaves β"
+      },
+      "charm": "Exploiter Charm II",
+      "tools": [],
+      "notes": "Tiga bagian Teostra β memberi Master's Touch; Dober dan Nergigante menambah Attack Boost. Dekorasi dibatasi ke jewel High Rank (Rarity 5 sampai 8)."
+    },
+    {
+      "id": "hr-ranged",
+      "label": "High Rank Ranged: Dober + Nergigante + Kulve Taroth",
+      "armor": {
+        "head": "Kulve Taroth's Fury β",
+        "chest": "Dober Mail β",
+        "arms": "Nergigante Vambraces β",
+        "waist": "Nergigante Coil β",
+        "legs": "Dober Greaves β"
+      },
+      "charm": "Exploiter Charm II",
+      "tools": [],
+      "notes": "Tanpa set ketajaman untuk senjata jarak jauh. Dekorasi dibatasi ke jewel High Rank (Rarity 5 sampai 8)."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "weapon_type": "light-bowgun",
+  "label": "Light Bowgun",
+  "summary": "Senjata jarak jauh yang lincah. Pilih ammo yang punya Rapid Fire atau clip besar di senjatamu, tembak dari jarak kritikal, dan pakai Wyvernblast di sela tembakan.",
+  "clutch": {
+    "weight": "light",
+    "tenderize_hits": 2,
+    "note": "Senjata ringan: butuh dua serangan Clutch Claw untuk melunakkan bagian tubuh, atau satu kali dengan skill Clutch Claw Boost (Shaver Jewel 3)."
+  },
+  "archetypes": [
+    {
+      "id": "lbg-rapid",
+      "name": "Rapid Fire Raw (Normal / Pierce / Spread)",
+      "summary": "Pakai ammo raw yang punya Rapid Fire: satu peluru menembakkan beberapa proyektil. Tabel ammo di kartu build menunjukkan ammo mana yang punya Rapid Fire.",
+      "position": "mid",
+      "commitment": "low",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Rapid Fire menembakkan beberapa proyektil dengan biaya satu ammo. Damage maksimal hanya didapat di jarak kritikal ammo tersebut.",
+      "skills_required": [
+        {
+          "skill": "Weakness Exploit",
+          "level": 3,
+          "reason": "Tembakan diarahkan ke titik lemah."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Setiap proyektil Rapid Fire bisa kritikal."
+        },
+        {
+          "skill": "Normal Shots",
+          "level": 2,
+          "reason": "Menaikkan damage Normal Ammo bila itu ammo utama; ganti dengan Piercing Shots atau Spread/Power Shots sesuai ammo."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Mind's Eye/Ballistics",
+          "level": 1,
+          "reason": "Memperpendek jarak sebelum ammo mencapai damage maksimal."
+        },
+        {
+          "skill": "Evade Extender",
+          "level": 2,
+          "reason": "Reposisi lebih jauh sambil menjaga jarak kritikal."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Bidik dan tembak",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak"
+            }
+          ],
+          "note": "Jaga jarak sampai lingkaran crosshair berubah menandakan jarak kritikal."
+        },
+        {
+          "situation": "max-dps",
+          "name": "Habiskan clip saat monster jatuh",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik ke titik lemah"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak sampai clip habis"
+            }
+          ],
+          "note": "Isi ulang sebelum monster bangun agar siap menembak lagi."
+        }
+      ]
+    },
+    {
+      "id": "lbg-element",
+      "name": "Elemental Rapid Fire",
+      "summary": "Pakai ammo elemen yang punya Rapid Fire (misalnya Freeze atau Flaming) untuk monster yang lemah terhadap elemen tersebut.",
+      "position": "mid",
+      "commitment": "low",
+      "defense": [
+        "evade",
+        "mobility"
+      ],
+      "core_mechanic": "Damage elemen ammo naik bersama skill Elemental Attack dan Critical Element; cocok untuk cek damage elemen seperti Alatreon.",
+      "skills_required": [
+        {
+          "skill": "Ice Attack",
+          "level": 6,
+          "reason": "Contoh untuk Freeze Ammo; ganti dengan elemen ammo yang dipakai."
+        },
+        {
+          "skill": "Critical Boost",
+          "level": 3,
+          "reason": "Tetap berguna untuk bagian raw tiap proyektil."
+        }
+      ],
+      "skills_comfort": [
+        {
+          "skill": "Free Elem/Ammo Up",
+          "level": 1,
+          "reason": "Menambah clip untuk sebagian ammo."
+        },
+        {
+          "skill": "Evade Window",
+          "level": 2,
+          "reason": "Lebih aman saat menghindar."
+        }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Tembak ammo elemen",
+          "steps": [
+            {
+              "input": "hold L2",
+              "move": "Bidik"
+            },
+            {
+              "input": "R2",
+              "move": "Tembak ammo elemen"
+            }
+          ],
+          "note": "Ganti ammo lewat menu pilih ammo sebelum pertarungan berat."
+        }
+      ]
+    }
+  ]
+}

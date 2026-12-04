@@ -1,0 +1,78 @@
+{
+  "weapon_type": "hammer",
+  "label": "Hammer",
+  "summary": "Senjata impact untuk KO kepala. Charge (R2) memberi mobilitas, dan Big Bang adalah rangkaian damage utama.",
+  "clutch": { "weight": "heavy", "tenderize_hits": 1, "note": "Senjata berat: satu serangan senjata saat menempel dengan Clutch Claw langsung melunakkan bagian tubuh." },
+  "archetypes": [
+    {
+      "id": "hammer-big-bang",
+      "name": "Big Bang + Power Charge",
+      "summary": "Power Charge saat mengisi charge untuk memperkuat serangan, lalu masuk rangkaian Big Bang ke kepala sampai Finisher.",
+      "position": "stick",
+      "commitment": "high",
+      "defense": ["evade", "mobility"],
+      "core_mechanic": "Serangan impact ke kepala menumpuk KO. Monster yang pingsan memberi waktu untuk Big Bang penuh.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Kepala hampir selalu titik lemah untuk impact." },
+        { "skill": "Critical Boost", "level": 3, "reason": "Big Bang Finisher bernilai besar saat kritikal." },
+        { "skill": "Slugger", "level": 3, "reason": "Memperbesar penumpukan KO." }
+      ],
+      "skills_comfort": [
+        { "skill": "Focus", "level": 1, "reason": "Charge lebih cepat untuk serangan dari posisi bergerak." },
+        { "skill": "Handicraft", "level": 2, "reason": "Menjaga ketajaman tertinggi." }
+      ],
+      "combos": [
+        {
+          "situation": "max-dps",
+          "name": "Big Bang penuh",
+          "steps": [
+            { "input": "T", "move": "Overhead Smash I" },
+            { "input": "C", "move": "Big Bang I" },
+            { "input": "C", "move": "Big Bang II" },
+            { "input": "C", "move": "Big Bang III" },
+            { "input": "C", "move": "Big Bang IV" },
+            { "input": "C", "move": "Big Bang Finisher" }
+          ],
+          "note": "Setiap Big Bang harus mengenai monster untuk naik ke level berikutnya. Arahkan ke kepala saat monster pingsan atau jatuh."
+        },
+        {
+          "situation": "neutral",
+          "name": "Power Charge",
+          "steps": [
+            { "input": "hold R2", "move": "Charge" },
+            { "input": "C", "move": "Power Charge" },
+            { "input": "release R2", "move": "Charged Upswing (level 2)" }
+          ],
+          "note": "Power Charge memperkuat Charged Upswing dan Charged Big Bang selama efeknya aktif."
+        }
+      ]
+    },
+    {
+      "id": "hammer-spin",
+      "name": "Charge Mobility (Spinning Bludgeon)",
+      "summary": "Tetap bergerak sambil menahan charge, lalu lepas di level 3 saat berjalan untuk Spinning Bludgeon. Gaya aman untuk monster yang sering bergerak.",
+      "position": "hit-run",
+      "commitment": "low",
+      "defense": ["mobility", "evade"],
+      "core_mechanic": "Selama tombol charge ditahan pemain tetap bisa bergerak, jadi posisi bisa disesuaikan sebelum melepas serangan.",
+      "skills_required": [
+        { "skill": "Weakness Exploit", "level": 3, "reason": "Affinity dari titik lemah." },
+        { "skill": "Focus", "level": 2, "reason": "Charge mencapai level 3 lebih cepat." }
+      ],
+      "skills_comfort": [
+        { "skill": "Stamina Surge", "level": 2, "reason": "Charge sambil bergerak menguras stamina." }
+      ],
+      "combos": [
+        {
+          "situation": "neutral",
+          "name": "Spinning Bludgeon",
+          "steps": [
+            { "input": "hold R2", "move": "Charge sampai level 3 sambil berjalan" },
+            { "input": "release R2", "move": "Spinning Bludgeon" }
+          ],
+          "note": "Lepas charge saat sedang berjalan di level 3. Lepas di tempat untuk serangan charge lain."
+        }
+      ]
+    }
+  ]
+}

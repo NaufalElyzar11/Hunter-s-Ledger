@@ -1,0 +1,61 @@
+{
+  "_source": [
+    "Botanical Research: Fextralife 'Botanical Research' (slot, Harvest Box, Soft Soil), mhw.poedb.tw plant_item (delivery dan bahan setiap pupuk), monsterhunterwiki.org (Secret of the Ooze butuh MR 10+ dan semua upgrade Botanical lain; Looking For That Glimmer butuh Greetings from the Tundra), dicocokkan dengan game8.jp.",
+    "Palico Gadgets: PowerPyx (langkah per suku dan Tailraider Signal), Game8 (suku per gadget), Shacknews (Troubled Troupers), monsterhunterwiki.org dan RPG Site (By Our Powers Combined).",
+    "Clutch Claw: Game8, monsterhunterwiki.org, dan Twinfinite (bicara dengan Smithy, lalu Learning the Clutch).",
+    "Nama quest, rank, bintang, lokasi, dan target divalidasi serta diambil otomatis dari game.db saat ETL."
+  ],
+  "chains": [
+    {
+      "id": "facility-botanical-research",
+      "category": "facility",
+      "title": "Botanical Research: Slot, Harvest Box, dan Pupuk",
+      "reward_name": "4 slot tanam, Harvest Box +40, Soft Soil",
+      "summary": "Upgrade kebun Botanical Research. Sebagian besar langkah bisa dikerjakan dalam urutan apa saja; slot ke-4 (Secret of the Ooze) menuntut semua upgrade lain selesai lebih dulu.",
+      "steps": [
+        { "step_id": "botanical-slot2", "kind": "quest", "quest": "Persistent Pests", "milestone": "Slot tanam ke-2.", "depends_on": [] },
+        { "step_id": "botanical-slot3", "kind": "quest", "quest": "Talons of Ire and Ice", "milestone": "Slot tanam ke-3.", "depends_on": [] },
+        { "step_id": "botanical-box1", "kind": "delivery", "title": "Delivery: To Hold a Harvest", "items": [ { "item": "Aqua Sac", "qty": 2 } ], "milestone": "Harvest Box +10.", "depends_on": [] },
+        { "step_id": "botanical-box2", "kind": "delivery", "title": "Delivery: Your Storage Solution", "items": [ { "item": "Torrent Sac", "qty": 1 } ], "milestone": "Harvest Box +10.", "depends_on": [] },
+        { "step_id": "botanical-box3", "kind": "quest", "quest": "Greetings from the Tundra", "milestone": "Harvest Box +10 (penyelesaian pertama).", "depends_on": [] },
+        { "step_id": "botanical-box4", "kind": "quest", "quest": "Looking For That Glimmer", "detail": "Syarat: MR 4+ dan Greetings from the Tundra sudah selesai.", "milestone": "Harvest Box +10 (penyelesaian pertama).", "depends_on": ["botanical-box3"] },
+        { "step_id": "botanical-catalyst", "kind": "delivery", "title": "Delivery: Sprouting an Ancient Tree", "items": [ { "item": "Coral Bone", "qty": 1 } ], "milestone": "Pupuk Catalyst.", "depends_on": [] },
+        { "step_id": "botanical-mega", "kind": "delivery", "title": "Delivery: Grow, Greenery, Grow", "items": [ { "item": "Great Jagras Hide+", "qty": 1 } ], "milestone": "Pupuk Mega Fertilizer.", "depends_on": [] },
+        { "step_id": "botanical-choice", "kind": "delivery", "title": "Delivery: A Mountain of Mushrooms", "items": [ { "item": "Kulu-Ya-Ku Plume+", "qty": 1 } ], "milestone": "Pupuk Choice Mushroom Substrate.", "depends_on": [] },
+        { "step_id": "botanical-thick", "kind": "delivery", "title": "Delivery: The Pied Bug Piper", "items": [ { "item": "Tzitzi-Ya-Ku Photophore+", "qty": 1 } ], "milestone": "Pupuk Thick Summoner Jelly.", "depends_on": [] },
+        { "step_id": "botanical-ancient", "kind": "delivery", "title": "Delivery: Shattering the Grass Ceiling", "items": [ { "item": "Great Girros Hood+", "qty": 1 } ], "milestone": "Pupuk Ancient Catalyst.", "depends_on": [] },
+        { "step_id": "botanical-softsoil", "kind": "delivery", "title": "Delivery: A Gentle Earthen Bed", "detail": "Muncul setelah semua delivery pupuk lain selesai.", "items": [ { "item": "Dragonbone Relic", "qty": 3 } ], "milestone": "Pupuk Soft Soil (memperpanjang durasi semua pupuk aktif).", "depends_on": ["botanical-catalyst", "botanical-mega", "botanical-choice", "botanical-thick", "botanical-ancient"] },
+        { "step_id": "botanical-slot4", "kind": "quest", "quest": "Secret of the Ooze", "detail": "Syarat: MR 10+ dan semua delivery serta quest upgrade Botanical Research lain sudah selesai.", "milestone": "Slot tanam ke-4.", "depends_on": ["botanical-slot2", "botanical-slot3", "botanical-box1", "botanical-box2", "botanical-box4", "botanical-softsoil"] }
+      ]
+    },
+    {
+      "id": "facility-palico-gadgets",
+      "category": "facility",
+      "title": "Palico Gadgets (Suku Grimalkyne & Boaboa)",
+      "reward_name": "Semua Palico Gadget + Tailraider Signal",
+      "summary": "Vigorwasp Spray sudah dimiliki sejak awal. Gadget lain didapat dengan berteman dengan suku Grimalkyne di tiap peta saat Expedition (bukan saat quest) dan Palico harus ikut.",
+      "steps": [
+        { "step_id": "palico-flashfly", "kind": "requirement", "title": "Suku Bugtrapper (Ancient Forest)", "detail": "Naik ke puncak pohon besar, kejar Grimalkyne kecil, lalu ajak bicara. Kumpulkan Doodle hijau bila lokasi suku belum terlihat.", "milestone": "Flashfly Cage.", "depends_on": [] },
+        { "step_id": "palico-shieldspire", "kind": "requirement", "title": "Bounty: Cultural Exchange: Wildspire Waste", "detail": "Bicara dengan Grimalkyne di gua Wildspire Waste, lalu tangkap 3 Protector dengan Capture Net (pakai Ghillie Mantle agar tidak ketahuan) dan kembali ke gua.", "milestone": "Shieldspire.", "depends_on": [] },
+        { "step_id": "palico-coral", "kind": "quest", "quest": "Troubled Troupers", "detail": "Kalahkan 3 Grimalkyne penunggang Shamos di Coral Highlands, lalu bicara di gua mereka untuk memunculkan quest ini.", "milestone": "Coral Orchestra.", "depends_on": [] },
+        { "step_id": "palico-plunder", "kind": "requirement", "title": "Suku Plunderer (Rotten Vale)", "detail": "Pastikan Lynian Researcher ada di Rotten Vale (cek peta). Tunggu Grimalkyne muncul di sarang Odogaron, ikuti, lalu taruh Raw Meat dan bersembunyi.", "milestone": "Plunderblade.", "depends_on": [] },
+        { "step_id": "palico-gajalaka-1", "kind": "requirement", "title": "Bounty: Cultural Exchange: Gajalaka Linguistics", "detail": "Muncul setelah 4 gadget suku lain didapat. Bicara dengan Lynian Researcher di depan Ecological Research Center (Astera), lalu kumpulkan 10 Gajalaka Doodle di peta High Rank.", "depends_on": ["palico-flashfly", "palico-shieldspire", "palico-coral", "palico-plunder"] },
+        { "step_id": "palico-gajalaka-2", "kind": "requirement", "title": "Bounty: Cultural Exchange: Gajalaka Linguistics II", "detail": "Pergi ke Elder's Recess saat malam, bicara dengan Lynian Researcher, lalu menyusup ke kemah Gajalaka memakai Ghillie Mantle tanpa ketahuan.", "milestone": "Meowlotov Cocktail.", "depends_on": ["palico-gajalaka-1"] },
+        { "step_id": "palico-boaboa-story", "kind": "quest", "quest": "Ready to Strike", "milestone": "Syarat cerita agar rangkaian Boaboa muncul.", "depends_on": [] },
+        { "step_id": "palico-boaboa-1", "kind": "requirement", "title": "Bounty: Cultural Exchange: Hoarfrost Reach", "detail": "Bicara dengan Lynian Researcher di Seliana. Di Hoarfrost Reach, buru satu monster besar di depan pengintai Boaboa (solo), lalu naik Wingdrake dari Area 2 ke Area 17 untuk bertemu pemimpin Boaboa.", "depends_on": ["palico-gajalaka-2", "palico-boaboa-story"] },
+        { "step_id": "palico-boaboa-2", "kind": "quest", "quest": "By Our Powers Combined", "detail": "Syarat MR 3+, hanya 1 pemain.", "milestone": "Tailraider Signal, Boaboa sebagai Tailraider, dan Raider Ride di Hoarfrost Reach.", "depends_on": ["palico-boaboa-1"] }
+      ]
+    },
+    {
+      "id": "facility-clutch-claw",
+      "category": "facility",
+      "title": "Clutch Claw (Tutorial Low/High Rank)",
+      "reward_name": "Clutch Claw",
+      "summary": "Untuk save yang masih di Low/High Rank dengan ekspansi Iceborne.",
+      "steps": [
+        { "step_id": "clutch-1", "kind": "requirement", "title": "Bicara dengan Smithy", "detail": "Butuh ekspansi Iceborne. Percakapan ini memunculkan quest Arena untuk latihan Clutch Claw.", "depends_on": [] },
+        { "step_id": "clutch-2", "kind": "quest", "quest": "Learning the Clutch", "detail": "Hanya 1 pemain. Quest gagal jika Great Jagras terbunuh.", "milestone": "Clutch Claw bisa dipakai dalam pertarungan.", "depends_on": ["clutch-1"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_note": "Kalkulator Affinity dan Effective Raw. Angka skill tidak diketik di sini: ETL mengambilnya dari deskripsi level skill di game.db dengan pola di bawah, lalu memvalidasi setiap level.",
+  "_sources": [
+    "Rumus Effective Raw: (True Raw + bonus raw) x (1 + (Crit Damage + Critical Boost) x Affinity). Fextralife 'Damage Type': https://monsterhunterworld.wiki.fextralife.com/Damage+Type",
+    "Critical hit menambah 25% damage raw; Affinity negatif memberi penalti 25%. Fextralife 'Affinity': https://monsterhunterworld.wiki.fextralife.com/Affinity",
+    "Multiplier kelas senjata (angka Attack yang ditampilkan dibagi multiplier = True Raw): MHWorldData mhdata/cfg.py weapon_multiplier.",
+    "Angka per level skill dan deskripsi referensi: deskripsi skill in-game di game.db (MHWorldData)."
+  ],
+  "crit": { "positive_bonus_pct": 25, "negative_penalty_pct": 25 },
+  "weapon_multipliers": {
+    "great-sword": 4.8,
+    "long-sword": 3.3,
+    "sword-and-shield": 1.4,
+    "dual-blades": 1.4,
+    "hammer": 5.2,
+    "hunting-horn": 4.2,
+    "lance": 2.3,
+    "gunlance": 2.3,
+    "switch-axe": 3.5,
+    "charge-blade": 3.6,
+    "insect-glaive": 3.1,
+    "light-bowgun": 1.3,
+    "heavy-bowgun": 1.5,
+    "bow": 1.2
+  },
+  "skills": [
+    { "name": "Attack Boost", "condition": "always", "label": "Selalu aktif",
+      "fields": { "attack": "Attack \\+(\\d+)", "affinity?": "Affinity \\+(\\d+)%" } },
+    { "name": "Critical Eye", "condition": "always", "label": "Selalu aktif",
+      "fields": { "affinity": "Affinity \\+(\\d+)%" } },
+    { "name": "Critical Boost", "condition": "always", "label": "Menaikkan damage critical hit",
+      "fields": { "crit_bonus": "critical hits to (\\d+)%" } },
+    { "name": "Weakness Exploit", "condition": "weak", "label": "Saat mengenai weak spot (dan luka)",
+      "fields": { "affinity": "weak spots have (\\d+)% increased affinity", "affinity_wound": "extra (\\d+)% on wounded" } },
+    { "name": "Agitator", "condition": "enraged", "label": "Saat monster marah",
+      "fields": { "attack": "attack \\+(\\d+)", "affinity": "affinity by (\\d+)%" } },
+    { "name": "Latent Power", "condition": "latent", "label": "Saat Latent Power aktif",
+      "fields": { "affinity": "affinity by (\\d+)%" } },
+    { "name": "Maximum Might", "condition": "stamina", "label": "Saat stamina penuh",
+      "fields": { "affinity": "affinity by (\\d+)%" } },
+    { "name": "Peak Performance", "condition": "full_health", "label": "Saat health penuh",
+      "fields": { "attack": "attack \\+(\\d+)" } },
+    { "name": "Resentment", "condition": "red_health", "label": "Saat ada red health",
+      "fields": { "attack": "attack \\+(\\d+)" } },
+    { "name": "Critical Draw", "condition": "draw", "label": "Untuk serangan draw",
+      "fields": { "affinity": "affinity \\+(\\d+)%" } },
+    { "name": "Affinity Sliding", "condition": "sliding", "label": "Sesaat setelah meluncur",
+      "fields": { "affinity": "affinity by (\\d+)%" } }
+  ],
+  "conditions": {
+    "weak": "Mengenai weak spot",
+    "wound": "Mengenai bagian yang terluka",
+    "enraged": "Monster sedang marah",
+    "latent": "Latent Power aktif",
+    "stamina": "Stamina penuh",
+    "full_health": "Health penuh",
+    "red_health": "Ada red health",
+    "draw": "Serangan draw",
+    "sliding": "Baru meluncur"
+  },
+  "reference": {
+    "skills": ["Guard", "Guard Up", "Offensive Guard", "Focus", "Artillery", "Evade Window", "Evade Extender"],
+    "note": "Deskripsi di bawah adalah teks in-game dari game.db. Angka frame Evade Window dan besar pengurangan dorongan Guard per level tidak tercantum di data game, dan belum ditemukan di wiki yang valid."
+  }
+}
