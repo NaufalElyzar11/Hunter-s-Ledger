@@ -274,6 +274,8 @@ export function UnlocksPage() {
 
   return (
     <div className="stack-lg">
+      <SectionTabs label="Sub-menu Unlocks" tabs={UNLOCK_TABS} />
+
       <section className="journal-header">
         <div>
           <h1>Pohon Prasyarat Unlock</h1>
@@ -294,8 +296,6 @@ export function UnlocksPage() {
           </div>
         ) : null}
       </section>
-
-      <SectionTabs label="Sub-menu Unlocks" tabs={UNLOCK_TABS} />
 
       {loading ? (
         <LoadingState message="Memuat rantai prasyarat dari guides.db..." />

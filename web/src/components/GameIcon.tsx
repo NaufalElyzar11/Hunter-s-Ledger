@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import type { MonsterAura } from "../lib/api";
 import { imgUrl, useImages } from "../lib/images";
 import { usePrefersReducedMotion } from "../lib/motion";
 import { EmberField } from "./EmberField";
@@ -51,6 +52,18 @@ export function ItemIcon({ slug, size = 30 }: { slug: string; size?: number }) {
   return <Socket src={rel ? imgUrl(rel) : undefined} size={size} />;
 }
 
+const FOOD_SLUG: Record<string, string> = {
+  Meat: "raw-meat",
+  Fish: "goldenfish-bait",
+  Veggie: "herb",
+  Drink: "dash-juice",
+};
+
+/** Canteen ingredient category icon backed by transparent MHWorldData item glyphs. */
+export function FoodIcon({ type, size = 24 }: { type: string; size?: number }) {
+  return <ItemIcon slug={FOOD_SLUG[type] ?? "raw-meat"} size={size} />;
+}
+
 export function WeaponIcon({ type, size = 30, round = false }: { type: string; size?: number; round?: boolean }) {
   const m = useImages();
   const rel = m?.weapons[type];
@@ -78,7 +91,6 @@ export function UiIcon({ name, size = 18, label }: { name: string; size?: number
       height={size}
       alt={label ?? ""}
       aria-hidden={label ? undefined : true}
-      loading="lazy"
       decoding="async"
     />
   );
@@ -143,11 +155,13 @@ export function MonsterPortrait({
   name,
   size = 260,
   embers = true,
+  aura = "fire",
 }: {
   slug: string | null;
   name: string;
   size?: number;
   embers?: boolean;
+  aura?: MonsterAura;
 }) {
   const m = useImages();
   const reduced = usePrefersReducedMotion();
@@ -196,11 +210,12 @@ export function MonsterPortrait({
     <div
       ref={ref}
       className={`monster-portrait ${paused ? "is-paused" : ""}`}
+      data-aura={aura}
       style={{ "--portrait-size": `${size}px` } as CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
-      {embers ? <EmberField /> : null}
+      {embers ? <EmberField aura={aura} /> : null}
       <div className="monster-portrait-halo" aria-hidden="true" />
       <div className="monster-portrait-art">
         {rel ? (

@@ -4,16 +4,18 @@ import { api, type CalcReferenceResponse, type CalcWeapon } from "../lib/api";
 import { computeCalc } from "../lib/calc";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
-import { WeaponIcon } from "../components/GameIcon";
+import { UiIcon, WeaponIcon } from "../components/GameIcon";
 import { useCountUp } from "../lib/motion";
 
-/** A result number that rolls to its new value, like a tally in the hunter's notes. */
+/** A result number that rolls to its new value visually while keeping the accessible readout static. */
 function Rolling({ value, digits = 0, suffix = "" }: { value: number; digits?: number; suffix?: string }) {
   const shown = useCountUp(value);
+  const fmtVal = (n: number) =>
+    `${n.toLocaleString("id-ID", { maximumFractionDigits: digits, minimumFractionDigits: digits })}${suffix}`;
   return (
     <strong className="mono">
-      {shown.toLocaleString("id-ID", { maximumFractionDigits: digits, minimumFractionDigits: digits })}
-      {suffix}
+      <span aria-hidden="true">{fmtVal(shown)}</span>
+      <span className="sr-only">{fmtVal(value)}</span>
     </strong>
   );
 }
@@ -327,7 +329,28 @@ export function CalculatorPage() {
               </section>
 
               <section className="paper-card stack-sm" aria-labelledby="calc-cond-title">
-                <h2 id="calc-cond-title">Kondisi</h2>
+                <div className="row-wrap" style={{ justifyContent: "space-between", gap: "0.5rem" }}>
+                  <h2 id="calc-cond-title">Kondisi</h2>
+                  {["weak", "wound", "enraged"].some((k) => usedConditions.includes(k)) ? (
+                    <button
+                      type="button"
+                      className="btn btn-compact"
+                      onClick={() => {
+                        const presetKeys = ["weak", "wound", "enraged"].filter((k) => usedConditions.includes(k));
+                        const allOn = presetKeys.every((k) => !!conditions[k]);
+                        const next = { ...conditions };
+                        for (const k of presetKeys) next[k] = !allOn;
+                        setConditions(next);
+                      }}
+                    >
+                      {["weak", "wound", "enraged"]
+                        .filter((k) => usedConditions.includes(k))
+                        .every((k) => !!conditions[k])
+                        ? "Matikan Preset Hunt"
+                        : "Preset Hunt Standar"}
+                    </button>
+                  ) : null}
+                </div>
                 <p className="step-detail" style={{ margin: 0 }}>
                   Skill bersyarat hanya dihitung jika kondisinya dicentang.
                 </p>
@@ -358,11 +381,18 @@ export function CalculatorPage() {
               </div>
             </div>
 
-            <section className="paper-card stack-sm calc-result" aria-labelledby="calc-result-title" aria-live="polite">
+            <section className="paper-card stack-sm calc-result" aria-labelledby="calc-result-title">
               <h2 id="calc-result-title">Hasil</h2>
+              <p className="sr-only" aria-live="polite">
+                Affinity {fmt(result.affinity, 0)} persen, True Raw {fmt(result.totalTrueRaw, 0)}, Effective Raw{" "}
+                {fmt(result.effectiveRaw)}.
+              </p>
               <div className="calc-stats">
                 <div className="calc-stat">
-                  <span className="step-detail">Affinity</span>
+                  <span className="step-detail calc-stat-label">
+                    <UiIcon name="affinity" size={16} />
+                    Affinity
+                  </span>
                   <Rolling value={result.affinity} suffix="%" />
                 </div>
                 <div className="calc-stat">
@@ -374,10 +404,42 @@ export function CalculatorPage() {
                   <Rolling value={result.totalTrueRaw} />
                 </div>
                 <div className="calc-stat">
-                  <span className="step-detail">Effective Raw</span>
+                  <span className="step-detail calc-stat-label">
+                    <UiIcon name="attack" size={16} />
+                    Effective Raw
+                  </span>
                   <Rolling value={result.effectiveRaw} digits={1} />
                 </div>
               </div>
+              {(() => {
+                const clamped = Math.max(-100, Math.min(100, result.affinityRaw));
+                const neg = clamped < 0;
+                const widthPct = (Math.abs(clamped) / 100) * 50;
+                const leftPct = neg ? 50 - widthPct : 50;
+                return (
+                  <div className="affinity-gauge-wrap">
+                    <div className="affinity-gauge-head mono">
+                      <span>Gauge Affinity</span>
+                      <span>
+                        {fmt(result.affinity, 0)}%
+                        {result.overCap > 0 ? ` (+${fmt(result.overCap, 0)}% overcap)` : ""}
+                      </span>
+                    </div>
+                    <div className="affinity-gauge-track" aria-hidden="true">
+                      <div className="affinity-gauge-zero" />
+                      <div
+                        className={`affinity-gauge-fill ${neg ? "is-negative" : "is-positive"}`}
+                        style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                      />
+                    </div>
+                    <div className="affinity-gauge-ticks mono" aria-hidden="true">
+                      <span>-100%</span>
+                      <span>0%</span>
+                      <span>+100%</span>
+                    </div>
+                  </div>
+                );
+              })()}
               <p className="step-detail" style={{ margin: 0 }}>
                 Setara Attack di game: {fmt(result.effectiveDisplay, 0)} (Effective Raw x {fmt(multiplier)}). Pengali
                 rata-rata critical: x{fmt(result.critMultiplier, 3)}.

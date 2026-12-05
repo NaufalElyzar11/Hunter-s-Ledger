@@ -7,12 +7,13 @@ import { ItemIcon, MonsterIcon } from "../components/GameIcon";
 
 export function ItemDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { bumpWishlist, showToast } = useLedger();
+  const { bumpWishlist, showToast, hasWishlistTarget } = useLedger();
 
   const [data, setData] = useState<ItemFarmingPlan | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
+  const [justSaved, setJustSaved] = useState(false);
 
   const load = () => {
     if (!slug) return;
@@ -26,8 +27,15 @@ export function ItemDetailPage() {
   };
 
   useEffect(() => {
+    setJustSaved(false);
     load();
   }, [slug]);
+
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = window.setTimeout(() => setJustSaved(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [justSaved]);
 
   const handleAddWishlist = async () => {
     if (!data) return;
@@ -38,6 +46,7 @@ export function ItemDetailPage() {
         title: `${data.item.name} x${qty}`,
         to_level: qty,
       });
+      setJustSaved(true);
       bumpWishlist();
       showToast(`${data.item.name} x${qty} masuk ke Wishlist.`);
     } catch (err) {
@@ -47,6 +56,8 @@ export function ItemDetailPage() {
 
   if (loading) return <LoadingState message="Memuat rencana farming material..." />;
   if (error || !data) return <ErrorState message={error ?? "Material tidak ditemukan."} onRetry={load} />;
+
+  const inWishlist = hasWishlistTarget("item", data.item.slug);
 
   return (
     <div className="stack-lg">
@@ -62,7 +73,8 @@ export function ItemDetailPage() {
           {data.item.description ? <p className="journal-subtitle">{data.item.description}</p> : null}
         </div>
 
-        <div className="row-wrap">
+        <div className="row-wrap" style={{ gap: "0.5rem" }}>
+          {inWishlist ? <span className="in-wishlist-pill">Di Wishlist ✓</span> : null}
           <label className="sr-only" htmlFor="item-wishlist-qty">
             Jumlah target
           </label>
@@ -77,7 +89,7 @@ export function ItemDetailPage() {
             onChange={(e) => setQty(Math.max(1, Number.parseInt(e.target.value, 10) || 1))}
           />
           <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
-            + Tambah ke Wishlist
+            {justSaved ? "Tersimpan ✓" : inWishlist ? "+ Tambah Lagi" : "+ Tambah ke Wishlist"}
           </button>
         </div>
       </section>

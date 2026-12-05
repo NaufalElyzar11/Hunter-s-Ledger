@@ -1,5 +1,18 @@
 export type ControlScheme = "xbox" | "ps" | "pc";
 
+export type MonsterAura = "fire" | "ice" | "thunder" | "water" | "dragon" | "blast" | "effluvia" | "poison";
+
+export interface WeaponSharpness {
+  maxed: number;
+  red: number;
+  orange: number;
+  yellow: number;
+  green: number;
+  blue: number;
+  white: number;
+  purple: number;
+}
+
 export interface UserProfile {
   hunter_mr: number;
   hunter_hr: number;
@@ -170,6 +183,7 @@ export interface WeaponTreeResponse {
     shelling_level: number | null;
     skill_name: string;
   };
+  sharpness: WeaponSharpness[];
   ranged: RangedProfile | null;
   selected_from_step: number;
   steps: Array<{
@@ -240,6 +254,7 @@ export interface MonsterDetailResponse {
     shock_trap: number;
     vine_trap: number;
     capturable: boolean;
+    aura?: MonsterAura;
   };
   weaknesses: Array<{
     form: string;
@@ -319,6 +334,7 @@ export interface WishlistSummaryResponse {
     group_title: string;
     detail: string;
     monster_slug?: string;
+    monster_aura?: MonsterAura;
     materials: Array<{
       item_id: number;
       item_slug: string;
@@ -562,6 +578,7 @@ export interface BuildDetail {
     phial: string | null;
     shelling: string | null;
     kinsect_bonus: string | null;
+    sharpness?: WeaponSharpness | null;
     ranged: RangedProfile | null;
   };
   focus_ammo: { ammo: string; level: number } | null;
@@ -805,6 +822,7 @@ export const api = {
         thunder: number | null;
         ice: number | null;
         dragon: number | null;
+        aura?: MonsterAura;
       }>;
     }>(`/api/browse/monsters?${params.toString()}`);
   },

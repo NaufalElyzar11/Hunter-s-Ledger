@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { api, type WishlistSummaryResponse } from "../lib/api";
+import { api, type MonsterAura } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { QrCode } from "../components/QrCode";
@@ -8,20 +8,26 @@ import { DataAppPanel } from "../components/DataAppPanel";
 import { ItemIcon, MonsterIcon, MonsterPortrait, RegionIcon } from "../components/GameIcon";
 import { loadImageManifest } from "../lib/images";
 
+interface FeaturedMonster {
+  slug: string;
+  name: string;
+  aura?: MonsterAura;
+}
+
 /** Same monster all day, a new one tomorrow: picks among large monsters that have a portrait. */
-function useFeaturedMonster(preferred: { slug: string; name: string } | null, ready: boolean) {
-  const [daily, setDaily] = useState<{ slug: string; name: string } | null>(null);
+function useFeaturedMonster(preferred: FeaturedMonster | null, ready: boolean) {
+  const [daily, setDaily] = useState<FeaturedMonster | null>(null);
   const preferredSlug = preferred?.slug ?? null;
   useEffect(() => {
     if (!ready || preferredSlug) return;
     let alive = true;
     Promise.all([api.browseMonsters("large", ""), loadImageManifest()])
       .then(([res, m]) => {
-        const pool = res.items.filter((x: { slug: string }) => m.monsters[x.slug]);
+        const pool = res.items.filter((x) => m.monsters[x.slug]);
         if (!alive || pool.length === 0) return;
         const day = Math.floor(Date.now() / 86_400_000);
-        const pick = pool[day % pool.length] as { slug: string; name: string };
-        setDaily({ slug: pick.slug, name: pick.name });
+        const pick = pool[day % pool.length];
+        setDaily({ slug: pick.slug, name: pick.name, aura: pick.aura });
       })
       .catch(() => undefined);
     return () => {
@@ -48,31 +54,32 @@ function targetRoute(t: { target_type: string; target_id: string }): string {
 }
 
 export function HomePage() {
-  const { health, profile, updateHunterMr, setSearchOpen, openMaterialDrawer, wishlistVersion, bumpWishlist, showToast } =
-    useLedger();
+  const {
+    health,
+    profile,
+    updateHunterMr,
+    setSearchOpen,
+    openMaterialDrawer,
+    wishlist,
+    wishlistLoading: loading,
+    wishlistError: error,
+    reloadWishlist: loadWishlist,
+    bumpWishlist,
+    showToast,
+  } = useLedger();
 
-  const [wishlist, setWishlist] = useState<WishlistSummaryResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [mrDraft, setMrDraft] = useState(String(profile.hunter_mr));
+  const [justCompletedId, setJustCompletedId] = useState<number | null>(null);
 
   useEffect(() => {
     setMrDraft(String(profile.hunter_mr));
   }, [profile.hunter_mr]);
 
-  const loadWishlist = () => {
-    setLoading(true);
-    setError(null);
-    api
-      .getWishlist()
-      .then((res) => setWishlist(res))
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
-  };
-
   useEffect(() => {
-    loadWishlist();
-  }, [wishlistVersion]);
+    if (justCompletedId === null) return;
+    const t = window.setTimeout(() => setJustCompletedId(null), 800);
+    return () => window.clearTimeout(t);
+  }, [justCompletedId]);
 
   const handleRemoveTarget = async (id: number, title: string) => {
     try {
@@ -84,9 +91,13 @@ export function HomePage() {
     }
   };
 
-  const handleQtyChange = async (itemId: number, nextQty: number) => {
+  const handleQtyChange = async (itemId: number, nextQty: number, requiredQty: number, wasDone: boolean) => {
     try {
-      await api.setMaterialOwnedQty(itemId, Math.max(0, nextQty));
+      const clamped = Math.max(0, nextQty);
+      await api.setMaterialOwnedQty(itemId, clamped);
+      if (!wasDone && clamped >= requiredQty) {
+        setJustCompletedId(itemId);
+      }
       bumpWishlist();
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Gagal memperbarui jumlah material.");
@@ -104,8 +115,12 @@ export function HomePage() {
   };
 
   const targetGroup = wishlist?.hunt_plan.find((g) => g.group_type === "monster_hunt" && g.monster_slug);
-  const targetMonster = targetGroup?.monster_slug
-    ? { slug: targetGroup.monster_slug, name: targetGroup.group_title.replace(/^Hunt (LR|HR|MR): /, "") }
+  const targetMonster: FeaturedMonster | null = targetGroup?.monster_slug
+    ? {
+        slug: targetGroup.monster_slug,
+        name: targetGroup.group_title.replace(/^Hunt (LR|HR|MR): /, ""),
+        aura: targetGroup.monster_aura,
+      }
     : null;
   const featured = useFeaturedMonster(targetMonster, !loading);
 
@@ -158,7 +173,13 @@ export function HomePage() {
         <div className="hero-figure">
           {featured ? (
             <>
-              <MonsterPortrait key={featured.slug} slug={featured.slug} name={featured.name} size={250} />
+              <MonsterPortrait
+                key={featured.slug}
+                slug={featured.slug}
+                name={featured.name}
+                aura={featured.aura}
+                size={250}
+              />
               <p className="hero-caption">
                 {targetMonster ? "Target buruan berikutnya" : "Monster hari ini"}
                 <Link to={`/monsters/${featured.slug}`} style={{ textDecoration: "none" }}>
@@ -205,30 +226,43 @@ export function HomePage() {
             <div className="stack-md">
               <div className="paper-card stack-sm">
                 <h3>Target Aktif ({wishlist.targets.length})</h3>
-                {wishlist.targets.map((t) => (
-                  <div
-                    key={t.id}
-                    className="inset-panel"
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <Link to={targetRoute(t)} style={{ fontWeight: 700, display: "block" }}>
-                        {t.title}
-                      </Link>
-                      <span className="mono" style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
-                        {t.completed_material_count}/{t.material_count} jenis bahan terpenuhi
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-compact"
-                      onClick={() => handleRemoveTarget(t.id, t.title)}
-                      aria-label={`Hapus ${t.title} dari Wishlist`}
+                {wishlist.targets.map((t) => {
+                  const pct =
+                    t.material_count > 0 ? Math.min(100, Math.round((t.completed_material_count / t.material_count) * 100)) : 0;
+                  const targetDone = t.material_count > 0 && t.completed_material_count >= t.material_count;
+                  return (
+                    <div
+                      key={t.id}
+                      className="inset-panel"
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}
                     >
-                      Hapus
-                    </button>
-                  </div>
-                ))}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <Link to={targetRoute(t)} style={{ fontWeight: 700, display: "block" }}>
+                          {t.title}
+                        </Link>
+                        <div className="target-progress-row">
+                          <div className="progress-track" aria-hidden="true">
+                            <div
+                              className="progress-fill"
+                              style={{ width: `${pct}%`, backgroundColor: targetDone ? "var(--tone-moss)" : "var(--accent-guild)" }}
+                            />
+                          </div>
+                          <span className="mono" style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)", whiteSpace: "nowrap" }}>
+                            {t.completed_material_count}/{t.material_count}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-compact"
+                        onClick={() => handleRemoveTarget(t.id, t.title)}
+                        aria-label={`Hapus ${t.title} dari Wishlist`}
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="paper-card stack-sm">
@@ -241,7 +275,7 @@ export function HomePage() {
                   return (
                     <div
                       key={m.item_id}
-                      className={`material-row ${done ? "is-complete" : ""}`}
+                      className={`material-row ${done ? "is-complete" : ""} ${justCompletedId === m.item_id ? "just-completed" : ""}`}
                       style={{ flexWrap: "wrap" }}
                     >
                       <button
@@ -277,7 +311,7 @@ export function HomePage() {
                           type="button"
                           className="btn btn-compact mono"
                           aria-label={`Kurangi ${m.item_name}`}
-                          onClick={() => handleQtyChange(m.item_id, m.owned_qty - 1)}
+                          onClick={() => handleQtyChange(m.item_id, m.owned_qty - 1, m.required_qty, done)}
                         >
                           -
                         </button>
@@ -285,7 +319,7 @@ export function HomePage() {
                           type="button"
                           className="btn btn-compact mono"
                           aria-label={`Tambah ${m.item_name}`}
-                          onClick={() => handleQtyChange(m.item_id, m.owned_qty + 1)}
+                          onClick={() => handleQtyChange(m.item_id, m.owned_qty + 1, m.required_qty, done)}
                         >
                           +
                         </button>
@@ -293,7 +327,7 @@ export function HomePage() {
                           <button
                             type="button"
                             className="btn btn-moss btn-compact"
-                            onClick={() => handleQtyChange(m.item_id, m.required_qty)}
+                            onClick={() => handleQtyChange(m.item_id, m.required_qty, m.required_qty, done)}
                           >
                             Cukup
                           </button>

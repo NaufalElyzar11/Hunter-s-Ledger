@@ -152,10 +152,9 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 9px;
+  height: 11px;
   background:
-    linear-gradient(45deg, transparent 42%, var(--accent-guild) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
-    linear-gradient(-45deg, transparent 42%, var(--accent-guild) 42% 58%, transparent 58%) center / 9px 9px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpolygon points='5.5,0.5 10.5,5.5 5.5,10.5 0.5,5.5' fill='%23D3AC62'/%3E%3C/svg%3E") center / 11px 11px no-repeat,
     linear-gradient(90deg, transparent, var(--accent-deep) 12%, var(--accent-guild) 50%, var(--accent-deep) 88%, transparent) center / 100% 1px no-repeat;
 }
 
@@ -513,10 +512,50 @@ input[type="checkbox"]:checked::before {
     box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.8);
   }
 
+  .mobile-nav-item {
+    position: relative;
+    gap: 0.2rem;
+    padding: 0.3rem 0.2rem;
+  }
+
   .mobile-nav-item.active {
     color: var(--accent-bright);
     background-color: var(--accent-tint);
     border-color: var(--accent-deep);
+  }
+
+  .mobile-nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background-color: var(--accent-guild);
+  }
+
+  .mobile-nav-icon {
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-count {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-tint);
+    border: 1px solid var(--accent-deep);
+    color: var(--accent-bright);
   }
 
   .brand-link {
@@ -653,4 +692,426 @@ a.playbook-tile:hover {
     border-color: var(--accent-deep);
     box-shadow: var(--shadow-floating);
   }
+}
+
+/* Header select centering and active Wishlist badge */
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.control-select-display {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: auto;
+  min-width: 4.9rem;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  line-height: 1;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.select-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.select-wrap:hover .control-select-display,
+.select-wrap:focus-within .control-select-display {
+  border-color: var(--accent-guild);
+}
+
+.select-wrap:has(.select-native:focus-visible) .control-select-display {
+  outline: 2px solid var(--accent-guild);
+  outline-offset: 2px;
+}
+
+.select-caret {
+  flex-shrink: 0;
+  color: var(--accent-guild);
+}
+
+.nav-link {
+  gap: 0.4rem;
+}
+
+.nav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  background-color: var(--accent-tint);
+  border: 1px solid var(--accent-deep);
+  color: var(--accent-bright);
+}
+
+/* Monster detail tactical strip and elemental hitzone highlight */
+.hero-tactics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.tactic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+}
+
+.elem-cell {
+  background-color: var(--tone-moss-tint);
+  color: var(--tone-moss);
+  font-weight: 700;
+}
+
+/* Guiding Lands 7-segment meter */
+.gl-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.gl-meter {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.gl-seg {
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.gl-seg.is-filled {
+  background-color: var(--accent-guild);
+  border-color: var(--accent-bright);
+}
+
+.gl-seg.is-target:not(.is-filled) {
+  background-color: var(--tone-ochre-tint);
+  border-color: var(--tone-ochre);
+}
+
+.gl-seg.is-target.is-filled {
+  box-shadow: 0 0 0 1px var(--tone-moss);
+}
+
+.gl-seg.is-locked {
+  background-color: var(--bg-inset);
+  border: 1px dashed var(--border-strong);
+}
+
+.gl-meter-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+/* Canteen platter food visuals and stat summary */
+.meal-slot-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.meal-stat-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Playbook combo flow connectors and platform-styled keycaps */
+.combo-steps {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: combo-step;
+  position: relative;
+  gap: 0.55rem;
+}
+
+.combo-steps li {
+  counter-increment: combo-step;
+  position: relative;
+  padding-left: 1.95rem;
+}
+
+.combo-steps li::before {
+  content: counter(combo-step);
+  position: absolute;
+  left: 0;
+  top: 0.12rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-deep);
+  background-color: var(--accent-tint);
+  color: var(--accent-bright);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.combo-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.66rem;
+  top: 1.55rem;
+  bottom: -0.5rem;
+  width: 1px;
+  background-color: var(--border-strong);
+}
+
+.keycap-ps {
+  border-radius: 999px;
+  min-width: 1.65rem;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keycap-xbox-y {
+  color: #F5D67B;
+  border-color: #8E7432;
+}
+
+.keycap-xbox-b {
+  color: #F49D98;
+  border-color: #8E4A45;
+}
+
+.keycap-xbox-x {
+  color: #8ACEFF;
+  border-color: #467294;
+}
+
+.keycap-xbox-a {
+  color: #98D87A;
+  border-color: #4E7E3C;
+}
+
+.keycap-ps-tri {
+  color: #8BD4B8;
+  border-color: #467B67;
+}
+
+.keycap-ps-cir {
+  color: #F49D98;
+  border-color: #8E4A45;
+}
+
+.keycap-ps-sq {
+  color: #EAAEE8;
+  border-color: #855284;
+}
+
+.keycap-ps-x {
+  color: #9CC8FF;
+  border-color: #4D6F9B;
+}
+
+.keycap-pc {
+  padding: 0.12rem 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Calculator affinity gauge */
+.affinity-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.affinity-gauge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.affinity-gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.affinity-gauge-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--ink-secondary);
+  z-index: 2;
+}
+
+.affinity-gauge-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: left 260ms var(--ease-out), width 260ms var(--ease-out);
+}
+
+.affinity-gauge-fill.is-positive {
+  background-image: linear-gradient(90deg, var(--accent-deep), var(--accent-guild), var(--tone-moss));
+}
+
+.affinity-gauge-fill.is-negative {
+  background-image: linear-gradient(90deg, var(--tone-ember), #B94C33);
+}
+
+.affinity-gauge-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.calc-stat-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+/* Weapon Sharpness gauge & equipment stat icons */
+.sharpness-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-inset);
+}
+
+.sharpness-row {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sharpness-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.sharpness-track {
+  display: flex;
+  height: 10px;
+  width: 100%;
+  background-color: #100C09;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sharpness-seg {
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.sharpness-tier-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sharpness-note {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.sharpness-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 120px;
+}
+
+.sharpness-compact .sharpness-track {
+  width: 84px;
+  height: 7px;
+}
+
+.sharpness-compact .sharpness-tier-text {
+  text-align: left;
+  color: var(--ink-secondary);
+}
+
+.stat-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+/* Wishlist target progress bar and saved pill */
+.target-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.target-progress-row .progress-track {
+  flex: 1;
+  height: 5px;
+}
+
+.in-wishlist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-control);
+  background-color: var(--tone-moss-tint);
+  border: 1px solid var(--tone-moss);
+  color: var(--tone-moss);
+  font-size: var(--text-xs);
+  font-weight: 700;
 }

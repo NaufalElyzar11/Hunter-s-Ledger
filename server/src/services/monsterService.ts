@@ -1,4 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
+import { resolveMonsterAura } from "./monsterAura.js";
 
 interface MonsterRow {
   id: number;
@@ -143,6 +144,7 @@ export function getMonsterDetail(gameDb: DatabaseSync, idOrSlug: string) {
     monster: {
       ...monster,
       capturable: monster.pitfall_trap === 1 || monster.shock_trap === 1,
+      aura: resolveMonsterAura(monster.slug, ailments as Record<string, string | number | null> | undefined),
     },
     weaknesses,
     ailments: ailments ?? null,

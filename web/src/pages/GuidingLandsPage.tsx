@@ -223,6 +223,8 @@ export function GuidingLandsPage() {
 
   return (
     <div className="stack-lg">
+      <SectionTabs label="Sub-menu Monster" tabs={MONSTER_TABS} />
+
       <section className="journal-header">
         <div>
           <h1>Guiding Lands Planner</h1>
@@ -237,8 +239,6 @@ export function GuidingLandsPage() {
           </span>
         ) : null}
       </section>
-
-      <SectionTabs label="Sub-menu Monster" tabs={MONSTER_TABS} />
 
       {loading ? (
         <LoadingState message="Memuat matriks spawn Guiding Lands dari guides.db..." />
@@ -290,6 +290,7 @@ export function GuidingLandsPage() {
               {data.regions.map((r) => {
                 const aboveCap = r.current_level > data.max_region_level;
                 const needsUnlock = r.region === "Volcanic" || r.region === "Tundra";
+                const targetPlan = plan?.regions.find((p) => p.region === r.region);
                 return (
                   <div key={r.region} className="region-card">
                     <div className="row-wrap" style={{ justifyContent: "space-between" }}>
@@ -309,6 +310,35 @@ export function GuidingLandsPage() {
                       disabled={saving}
                       onChange={(next) => changeLevel(r.region, next)}
                     />
+                    <div
+                      className="gl-meter-wrap"
+                      aria-label={`Level ${r.label} ${r.current_level} dari 7, batas MR Lv ${data.max_region_level}${targetPlan ? `, target Wishlist Lv ${targetPlan.required_level}` : ""}`}
+                    >
+                      <div className="gl-meter" aria-hidden="true">
+                        {[1, 2, 3, 4, 5, 6, 7].map((seg) => {
+                          const filled = seg <= r.current_level;
+                          const locked = seg > data.max_region_level;
+                          const target = Boolean(targetPlan && seg === targetPlan.required_level);
+                          return (
+                            <span
+                              key={seg}
+                              className={`gl-seg ${filled ? "is-filled" : ""} ${locked ? "is-locked" : ""} ${target ? "is-target" : ""}`}
+                            />
+                          );
+                        })}
+                      </div>
+                      <div className="gl-meter-caption mono">
+                        <span>Cap Lv {data.max_region_level}</span>
+                        {targetPlan ? (
+                          <span style={{ color: targetPlan.meets ? "var(--tone-moss)" : "var(--tone-ochre)" }}>
+                            Target Lv {targetPlan.required_level}
+                            {targetPlan.meets ? " ✓" : ""}
+                          </span>
+                        ) : (
+                          <span>Maks Lv 7</span>
+                        )}
+                      </div>
+                    </div>
                     {aboveCap ? (
                       <p className="step-detail text-accent">Di atas batas progres (Lv {data.max_region_level}).</p>
                     ) : null}

@@ -3,15 +3,16 @@ import { Link, useParams } from "react-router-dom";
 import { api, type ArmorDetailResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
-import { ArmorIcon, ItemIcon, SlotRow } from "../components/GameIcon";
+import { ArmorIcon, ElementIcon, ItemIcon, SlotRow, UiIcon } from "../components/GameIcon";
 
 export function ArmorDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { openMaterialDrawer, bumpWishlist, showToast } = useLedger();
+  const { openMaterialDrawer, bumpWishlist, showToast, hasWishlistTarget } = useLedger();
 
   const [data, setData] = useState<ArmorDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
 
   const load = () => {
     if (!slug) return;
@@ -25,8 +26,15 @@ export function ArmorDetailPage() {
   };
 
   useEffect(() => {
+    setJustSaved(false);
     load();
   }, [slug]);
+
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = window.setTimeout(() => setJustSaved(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [justSaved]);
 
   const handleAddWishlist = async () => {
     if (!data) return;
@@ -36,6 +44,7 @@ export function ArmorDetailPage() {
         target_id: data.armor.slug,
         title: data.armor.name,
       });
+      setJustSaved(true);
       bumpWishlist();
       showToast(`${data.armor.name} masuk ke Wishlist.`);
     } catch (err) {
@@ -47,6 +56,7 @@ export function ArmorDetailPage() {
   if (error || !data) return <ErrorState message={error ?? "Armor tidak ditemukan."} onRetry={load} />;
 
   const a = data.armor;
+  const inWishlist = hasWishlistTarget("armor", a.slug);
 
   return (
     <div className="stack-lg">
@@ -61,7 +71,8 @@ export function ArmorDetailPage() {
           </h1>
           <div className="row-wrap mono" style={{ marginTop: "0.5rem", fontSize: "var(--text-sm)" }}>
             <span className="badge">Rarity {a.rarity ?? "?"}</span>
-            <span className="badge">
+            <span className="badge stat-icon-label">
+              <UiIcon name="defense" size={15} />
               Def {a.defense_base ?? "-"} (Max {a.defense_max ?? "-"})
             </span>
             <span className="badge badge-ochre with-icon" style={{ gap: "0.35rem" }}>
@@ -75,9 +86,12 @@ export function ArmorDetailPage() {
           </div>
         </div>
 
-        <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
-          + Masukkan ke Wishlist
-        </button>
+        <div className="row-wrap" style={{ gap: "0.5rem" }}>
+          {inWishlist ? <span className="in-wishlist-pill">Di Wishlist ✓</span> : null}
+          <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
+            {justSaved ? "Tersimpan ✓" : inWishlist ? "+ Tambah Lagi" : "+ Masukkan ke Wishlist"}
+          </button>
+        </div>
       </section>
 
       <div className="two-col-grid">
@@ -113,11 +127,26 @@ export function ArmorDetailPage() {
           <div className="paper-card stack-sm">
             <h3>Ketahanan Elemen</h3>
             <div className="row-wrap mono">
-              <span className="badge">Fire {a.defense_fire}</span>
-              <span className="badge">Water {a.defense_water}</span>
-              <span className="badge">Thunder {a.defense_thunder}</span>
-              <span className="badge">Ice {a.defense_ice}</span>
-              <span className="badge">Dragon {a.defense_dragon}</span>
+              <span className="badge stat-icon-label">
+                <ElementIcon element="fire" size={15} />
+                Fire {a.defense_fire}
+              </span>
+              <span className="badge stat-icon-label">
+                <ElementIcon element="water" size={15} />
+                Water {a.defense_water}
+              </span>
+              <span className="badge stat-icon-label">
+                <ElementIcon element="thunder" size={15} />
+                Thunder {a.defense_thunder}
+              </span>
+              <span className="badge stat-icon-label">
+                <ElementIcon element="ice" size={15} />
+                Ice {a.defense_ice}
+              </span>
+              <span className="badge stat-icon-label">
+                <ElementIcon element="dragon" size={15} />
+                Dragon {a.defense_dragon}
+              </span>
             </div>
           </div>
 

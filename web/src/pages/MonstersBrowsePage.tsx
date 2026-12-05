@@ -57,6 +57,8 @@ export function MonstersBrowsePage() {
 
   return (
     <div className="stack-md">
+      <SectionTabs label="Sub-menu Monster" tabs={MONSTER_TABS} />
+
       <section className="journal-header">
         <div>
           <h1>Ensiklopedia Monster</h1>
@@ -66,8 +68,6 @@ export function MonstersBrowsePage() {
           </p>
         </div>
       </section>
-
-      <SectionTabs label="Sub-menu Monster" tabs={MONSTER_TABS} />
 
       <section className="paper-card row-wrap">
         <div style={{ flex: "1 1 240px" }}>

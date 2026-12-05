@@ -1,12 +1,39 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, type MonsterDetailResponse } from "../lib/api";
+import { api, type MonsterAura, type MonsterDetailResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { formatLevelRanges } from "../lib/format";
 import { ElementIcon, ItemIcon, MonsterPortrait, RegionIcon } from "../components/GameIcon";
 
 type DamageFilter = "all" | "cut" | "impact" | "shot";
+
+function resolveDynamicAura(slug: string, base: MonsterAura | undefined, phaseName: string | undefined): MonsterAura {
+  if (slug === "alatreon" && phaseName) {
+    if (/fire/i.test(phaseName)) return "fire";
+    if (/ice/i.test(phaseName)) return "ice";
+    if (/dragon/i.test(phaseName)) return "dragon";
+  }
+  return base ?? "fire";
+}
+
+const ELEM_KEYS: Array<{ key: "fire" | "water" | "thunder" | "ice" | "dragon"; label: string }> = [
+  { key: "fire", label: "Fire" },
+  { key: "water", label: "Water" },
+  { key: "thunder", label: "Thunder" },
+  { key: "ice", label: "Ice" },
+  { key: "dragon", label: "Dragon" },
+];
+
+function ElemHzvCell({ val }: { val: number | null }) {
+  const strong = (val ?? 0) >= 20;
+  return (
+    <td className={`mono ${strong ? "elem-cell" : ""}`}>
+      {val ?? "-"}
+      {strong ? " +" : ""}
+    </td>
+  );
+}
 
 const AILMENT_LABELS: Array<[string, string]> = [
   ["fireblight", "Fireblight"],
@@ -63,9 +90,43 @@ export function MonsterDetailPage() {
 
   const m = data.monster;
   const currentPhase = data.hitzone_phases[activePhase] ?? data.hitzone_phases[0];
+  const dynamicAura = resolveDynamicAura(m.slug, m.aura, currentPhase?.phase);
   const activeAilments = data.ailments
     ? AILMENT_LABELS.filter(([key]) => Number(data.ailments?.[key]) === 1).map(([, label]) => label)
     : [];
+
+  // Derive top elemental weakness + highest melee/shot HZV part for quick mid-hunt scanning.
+  const weaknessSource =
+    m.slug === "alatreon" && currentPhase?.phase
+      ? (data.weaknesses.find((w) => {
+          const p = currentPhase.phase.toLowerCase();
+          return (w.form + " " + (w.alt_description ?? "")).toLowerCase().includes(p.split(" ")[0]);
+        }) ?? data.weaknesses[0])
+      : data.weaknesses[0];
+
+  let topElem: { key: string; label: string; rating: number } | null = null;
+  if (weaknessSource) {
+    for (const e of ELEM_KEYS) {
+      const rating = weaknessSource[e.key] ?? 0;
+      if (rating > (topElem?.rating ?? 0)) topElem = { key: e.key, label: e.label, rating };
+    }
+  }
+
+  let bestPart: { name: string; kind: string; val: number } | null = null;
+  if (currentPhase) {
+    for (const pt of currentPhase.parts) {
+      const candidates: Array<[string, number | null]> = [
+        ["Sever", pt.cut],
+        ["Blunt", pt.impact],
+        ["Shot", pt.shot],
+      ];
+      for (const [kind, val] of candidates) {
+        if (val != null && val > (bestPart?.val ?? 0)) {
+          bestPart = { name: pt.part_name, kind, val };
+        }
+      }
+    }
+  }
 
   return (
     <div className="stack-lg">
@@ -86,9 +147,26 @@ export function MonsterDetailPage() {
             {data.ailments?.wind ? <span className="badge">Wind: {String(data.ailments.wind)}</span> : null}
             {data.ailments?.tremor ? <span className="badge">Tremor: {String(data.ailments.tremor)}</span> : null}
           </div>
+          {topElem || bestPart ? (
+            <div className="hero-tactics" aria-label="Ringkasan taktis cepat">
+              {topElem && topElem.rating > 0 ? (
+                <span className="tactic-chip">
+                  <ElementIcon element={topElem.key} size={16} />
+                  <span>
+                    Elemen Utama: <strong>{topElem.label} {topElem.rating}*</strong>
+                  </span>
+                </span>
+              ) : null}
+              {bestPart ? (
+                <span className="tactic-chip mono">
+                  Titik Lemah Terbaik: <strong>{bestPart.name}</strong> ({bestPart.kind} {bestPart.val})
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
         <div className="hero-figure">
-          <MonsterPortrait slug={m.slug} name={m.name} size={270} />
+          <MonsterPortrait key={`${m.slug}-${dynamicAura}`} slug={m.slug} name={m.name} aura={dynamicAura} size={270} />
         </div>
       </section>
 
@@ -217,7 +295,7 @@ export function MonsterDetailPage() {
               <h2>Hitzone &amp; Kalkulasi Tenderize</h2>
               <p style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)", marginTop: "0.2rem" }}>
                 Angka dalam tanda kurung adalah estimasi setelah Clutch Claw Tenderize. Sel bertanda * memicu Weakness
-                Exploit (HZV &gt;= 45).
+                Exploit (HZV &gt;= 45), dan sel elemen bertanda + menunjukkan rentan elemen (HZV &gt;= 20).
               </p>
             </div>
 
@@ -293,11 +371,11 @@ export function MonsterDetailPage() {
                         {pt.shot ?? "-"} ({pt.shot_tenderized ?? "-"}){pt.shot_wex ? " *" : ""}
                       </td>
                     ) : null}
-                    <td className="mono">{pt.fire ?? "-"}</td>
-                    <td className="mono">{pt.water ?? "-"}</td>
-                    <td className="mono">{pt.thunder ?? "-"}</td>
-                    <td className="mono">{pt.ice ?? "-"}</td>
-                    <td className="mono">{pt.dragon ?? "-"}</td>
+                    <ElemHzvCell val={pt.fire} />
+                    <ElemHzvCell val={pt.water} />
+                    <ElemHzvCell val={pt.thunder} />
+                    <ElemHzvCell val={pt.ice} />
+                    <ElemHzvCell val={pt.dragon} />
                   </tr>
                 ))}
               </tbody>

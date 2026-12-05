@@ -1,10 +1,12 @@
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
-import { api, type ControlScheme, type HealthResponse, type UserProfile } from "../lib/api";
+import { createContext, useContext, useEffect, useState, useCallback, useMemo, type ReactNode } from "react";
+import { api, type ControlScheme, type HealthResponse, type UserProfile, type WishlistSummaryResponse } from "../lib/api";
 
 interface DrawerEntry {
   slug: string;
   label: string;
 }
+
+type WishlistTargetType = "charm" | "weapon" | "armor" | "item";
 
 interface LedgerContextValue {
   health: HealthResponse | null;
@@ -17,7 +19,13 @@ interface LedgerContextValue {
   openMaterialDrawer: (slug: string, label: string) => void;
   popMaterialDrawer: () => void;
   closeMaterialDrawer: () => void;
+  wishlist: WishlistSummaryResponse | null;
+  wishlistLoading: boolean;
+  wishlistError: string | null;
   wishlistVersion: number;
+  wishlistCount: number;
+  hasWishlistTarget: (type: WishlistTargetType, targetId: string) => boolean;
+  reloadWishlist: () => void;
   bumpWishlist: () => void;
   toastMessage: string | null;
   showToast: (msg: string) => void;
@@ -37,6 +45,9 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<UserProfile>(defaultProfile);
   const [searchOpen, setSearchOpen] = useState(false);
   const [drawerStack, setDrawerStack] = useState<DrawerEntry[]>([]);
+  const [wishlist, setWishlist] = useState<WishlistSummaryResponse | null>(null);
+  const [wishlistLoading, setWishlistLoading] = useState(true);
+  const [wishlistError, setWishlistError] = useState<string | null>(null);
   const [wishlistVersion, setWishlistVersion] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -51,6 +62,20 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
         // Individual pages handle offline/server error states explicitly.
       });
   }, []);
+
+  const loadWishlist = useCallback(() => {
+    setWishlistLoading(true);
+    setWishlistError(null);
+    api
+      .getWishlist()
+      .then((res) => setWishlist(res))
+      .catch((err: Error) => setWishlistError(err.message))
+      .finally(() => setWishlistLoading(false));
+  }, []);
+
+  useEffect(() => {
+    loadWishlist();
+  }, [loadWishlist, wishlistVersion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -119,6 +144,21 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
     setWishlistVersion((v) => v + 1);
   }, []);
 
+  const targetKeys = useMemo(() => {
+    const keys = new Set<string>();
+    for (const t of wishlist?.targets ?? []) {
+      keys.add(`${t.target_type}:${t.target_id}`);
+    }
+    return keys;
+  }, [wishlist]);
+
+  const hasWishlistTarget = useCallback(
+    (type: WishlistTargetType, targetId: string) => targetKeys.has(`${type}:${targetId}`),
+    [targetKeys]
+  );
+
+  const wishlistCount = wishlist?.targets.length ?? 0;
+
   return (
     <LedgerContext.Provider
       value={{
@@ -132,7 +172,13 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
         openMaterialDrawer,
         popMaterialDrawer,
         closeMaterialDrawer,
+        wishlist,
+        wishlistLoading,
+        wishlistError,
         wishlistVersion,
+        wishlistCount,
+        hasWishlistTarget,
+        reloadWishlist: loadWishlist,
         bumpWishlist,
         toastMessage,
         showToast,

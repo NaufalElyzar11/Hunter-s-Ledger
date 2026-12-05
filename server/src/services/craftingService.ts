@@ -1,6 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { getRangedProfile } from "./rangedService.js";
 import { getCompactSourceHint } from "./farmingAdvisor.js";
+import { resolveMonsterAura } from "./monsterAura.js";
 
 interface CharmNodeRow {
   id: number;
@@ -453,17 +454,35 @@ export function browseMonsters(gameDb: DatabaseSync, size = "large", q = "") {
     params.push(size);
   }
 
-  return gameDb
+  const rows = gameDb
     .prepare(
       `SELECT m.id, m.slug, m.name, m.ecology, m.size, m.pitfall_trap, m.shock_trap,
-              mw.fire, mw.water, mw.thunder, mw.ice, mw.dragon
+              mw.fire, mw.water, mw.thunder, mw.ice, mw.dragon,
+              ma.fireblight, ma.waterblight, ma.thunderblight, ma.iceblight, ma.dragonblight, ma.blastblight, ma.poison, ma.effluvia
        FROM monsters m
        LEFT JOIN monster_weaknesses mw ON mw.monster_id = m.id AND mw.form = 'normal'
+       LEFT JOIN monster_ailments ma ON ma.monster_id = m.id
        WHERE ${conditions.join(" AND ")}
        GROUP BY m.id
        ORDER BY CASE WHEN m.ecology = 'Elder Dragon' THEN 0 ELSE 1 END, m.name ASC`
     )
-    .all(...params);
+    .all(...params) as unknown as Array<Record<string, unknown>>;
+
+  return rows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.name,
+    ecology: r.ecology,
+    size: r.size,
+    pitfall_trap: r.pitfall_trap,
+    shock_trap: r.shock_trap,
+    fire: r.fire,
+    water: r.water,
+    thunder: r.thunder,
+    ice: r.ice,
+    dragon: r.dragon,
+    aura: resolveMonsterAura(String(r.slug), r),
+  }));
 }
 
 export function browseMaterials(gameDb: DatabaseSync, q = "", rank = "", limit = 60) {

@@ -7,7 +7,7 @@ import { ArmorIcon, ItemIcon } from "../components/GameIcon";
 
 export function CharmDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { openMaterialDrawer, bumpWishlist, showToast } = useLedger();
+  const { openMaterialDrawer, bumpWishlist, showToast, hasWishlistTarget } = useLedger();
 
   const [fromLevel, setFromLevel] = useState(0);
   const [toLevel, setToLevel] = useState<number | undefined>(undefined);
@@ -15,6 +15,7 @@ export function CharmDetailPage() {
   const [data, setData] = useState<CharmTreeResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
 
   const load = (from = fromLevel, to = toLevel) => {
     if (!slug) return;
@@ -34,8 +35,15 @@ export function CharmDetailPage() {
   useEffect(() => {
     setFromLevel(0);
     setToLevel(undefined);
+    setJustSaved(false);
     load(0, undefined);
   }, [slug]);
+
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = window.setTimeout(() => setJustSaved(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [justSaved]);
 
   const handleRangeChange = (nextFrom: number, nextTo: number) => {
     const safeTo = Math.max(nextFrom + 1, nextTo);
@@ -54,6 +62,7 @@ export function CharmDetailPage() {
         from_level: data.selected_range.from_level,
         to_level: data.selected_range.to_level,
       });
+      setJustSaved(true);
       bumpWishlist();
       showToast(`${data.family_name} (Lv ${data.selected_range.from_level} -> Lv ${data.selected_range.to_level}) masuk Wishlist.`);
     } catch (err) {
@@ -63,6 +72,8 @@ export function CharmDetailPage() {
 
   if (loading && !data) return <LoadingState message="Memuat pohon upgrade Charm..." />;
   if (error || !data) return <ErrorState message={error ?? "Charm tidak ditemukan."} onRetry={() => load()} />;
+
+  const inWishlist = hasWishlistTarget("charm", data.root_slug);
 
   return (
     <div className="stack-lg">
@@ -81,9 +92,12 @@ export function CharmDetailPage() {
           </p>
         </div>
 
-        <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
-          + Masukkan Rentang ke Wishlist
-        </button>
+        <div className="row-wrap" style={{ gap: "0.5rem" }}>
+          {inWishlist ? <span className="in-wishlist-pill">Di Wishlist ✓</span> : null}
+          <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
+            {justSaved ? "Tersimpan ✓" : inWishlist ? "+ Tambah / Ubah Rentang" : "+ Masukkan Rentang ke Wishlist"}
+          </button>
+        </div>
       </section>
 
       <section className="paper-card row-wrap" style={{ justifyContent: "space-between" }}>

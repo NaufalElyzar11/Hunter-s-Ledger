@@ -119,6 +119,56 @@
   border-style: dashed;
 }
 
+/* Element-adaptive portrait aura variants */
+.monster-portrait[data-aura="blast"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(242, 118, 56, 0.32), rgba(232, 104, 64, 0.1) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="blast"] .monster-portrait-halo::after {
+  border-color: rgba(242, 118, 56, 0.42);
+}
+
+.monster-portrait[data-aura="ice"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(136, 204, 248, 0.28), rgba(92, 166, 222, 0.09) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="ice"] .monster-portrait-halo::after {
+  border-color: rgba(136, 204, 248, 0.42);
+}
+
+.monster-portrait[data-aura="thunder"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(242, 202, 88, 0.3), rgba(122, 212, 255, 0.09) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="thunder"] .monster-portrait-halo::after {
+  border-color: rgba(242, 202, 88, 0.44);
+}
+
+.monster-portrait[data-aura="water"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(96, 178, 228, 0.28), rgba(148, 204, 228, 0.08) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="water"] .monster-portrait-halo::after {
+  border-color: rgba(96, 178, 228, 0.4);
+}
+
+.monster-portrait[data-aura="dragon"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(214, 72, 98, 0.32), rgba(176, 74, 148, 0.1) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="dragon"] .monster-portrait-halo::after {
+  border-color: rgba(214, 72, 98, 0.44);
+}
+
+.monster-portrait[data-aura="effluvia"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(166, 188, 106, 0.26), rgba(150, 144, 98, 0.08) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="effluvia"] .monster-portrait-halo::after {
+  border-color: rgba(166, 188, 106, 0.38);
+}
+
+.monster-portrait[data-aura="poison"] .monster-portrait-halo {
+  background: radial-gradient(circle, rgba(180, 104, 226, 0.28), rgba(132, 192, 118, 0.09) 45%, transparent 68%);
+}
+.monster-portrait[data-aura="poison"] .monster-portrait-halo::after {
+  border-color: rgba(180, 104, 226, 0.4);
+}
+
 .monster-portrait-art {
   position: relative;
   z-index: 1;
@@ -463,4 +513,20 @@ input[type="checkbox"][data-stamp]:checked::before {
 
 .monster-tile:hover .monster-tile-name {
   color: var(--ink-primary);
+}
+
+@keyframes material-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(140, 196, 140, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(140, 196, 140, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(140, 196, 140, 0);
+  }
+}
+
+.material-row.just-completed {
+  animation: material-flash 650ms var(--ease-out) both;
 }

@@ -9,6 +9,7 @@ import {
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { SectionTabs, UNLOCK_TABS } from "../components/SectionTabs";
+import { FoodIcon, UiIcon } from "../components/GameIcon";
 import { questRankLabel } from "../lib/format";
 
 const TYPE_TABS = ["Semua", "Meat", "Fish", "Veggie", "Drink"] as const;
@@ -209,6 +210,8 @@ export function CanteenPage() {
 
   return (
     <div className="stack-lg">
+      <SectionTabs label="Sub-menu Unlocks" tabs={UNLOCK_TABS} />
+
       <section className="journal-header">
         <div>
           <h1>Canteen &amp; Felyne Skill</h1>
@@ -223,8 +226,6 @@ export function CanteenPage() {
           </span>
         ) : null}
       </section>
-
-      <SectionTabs label="Sub-menu Unlocks" tabs={UNLOCK_TABS} />
 
       {loading ? (
         <LoadingState message="Memuat daftar bahan canteen dari guides.db..." />
@@ -312,7 +313,10 @@ export function CanteenPage() {
                     {plan.picks.flatMap((p) => [
                       ...p.ingredients.map((i) => (
                         <li key={`${p.skill.name}-${i.id}`} className="meal-slot filled">
-                          <span className="meal-slot-name">{i.name}</span>
+                          <div className="meal-slot-top">
+                            <FoodIcon type={i.food_type} size={22} />
+                            <span className="meal-slot-name">{i.name}</span>
+                          </div>
                           <span className="meal-slot-meta">
                             {i.food_type} · {p.skill.group_key}
                           </span>
@@ -371,18 +375,30 @@ export function CanteenPage() {
                   ))}
                 </div>
 
-                <p style={{ fontSize: "var(--text-sm)" }}>
-                  Bonus stat dari bahan di atas:{" "}
-                  <strong>
-                    {[
-                      plan.stat_bonus.attack ? `Attack Up (${plan.stat_bonus.attack})` : null,
-                      plan.stat_bonus.defense ? `Defense Up (${plan.stat_bonus.defense})` : null,
-                      plan.stat_bonus.elemental_res ? `Elemental Res Up (${plan.stat_bonus.elemental_res})` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(", ") || "tidak ada (Drink tidak memberi bonus stat)"}
-                  </strong>
-                </p>
+                <div className="row-wrap" style={{ fontSize: "var(--text-sm)", gap: "0.65rem" }}>
+                  <span>Bonus stat dari bahan di atas:</span>
+                  {plan.stat_bonus.attack ? (
+                    <span className="badge meal-stat-row">
+                      <UiIcon name="attack" size={16} />
+                      Attack Up ({plan.stat_bonus.attack})
+                    </span>
+                  ) : null}
+                  {plan.stat_bonus.defense ? (
+                    <span className="badge meal-stat-row">
+                      <UiIcon name="defense" size={16} />
+                      Defense Up ({plan.stat_bonus.defense})
+                    </span>
+                  ) : null}
+                  {plan.stat_bonus.elemental_res ? (
+                    <span className="badge meal-stat-row">
+                      <UiIcon name="armor_skill" size={16} />
+                      Elemental Res Up ({plan.stat_bonus.elemental_res})
+                    </span>
+                  ) : null}
+                  {!plan.stat_bonus.attack && !plan.stat_bonus.defense && !plan.stat_bonus.elemental_res ? (
+                    <strong>tidak ada (Drink tidak memberi bonus stat)</strong>
+                  ) : null}
+                </div>
               </div>
             ) : (
               <LoadingState message="Menghitung susunan bahan..." />
@@ -482,7 +498,14 @@ export function CanteenPage() {
                     aria-pressed={typeTab === t}
                     onClick={() => setTypeTab(t)}
                   >
-                    {t}
+                    {t === "Semua" ? (
+                      t
+                    ) : (
+                      <span className="with-icon" style={{ gap: "0.3rem" }}>
+                        <FoodIcon type={t} size={18} />
+                        {t}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>
@@ -533,7 +556,10 @@ export function CanteenPage() {
                         <label htmlFor={`ing-check-${ing.id}`} className="step-title">
                           {ing.name}
                         </label>
-                        <span className="badge">{ing.food_type}</span>
+                        <span className="badge with-icon" style={{ gap: "0.25rem" }}>
+                          <FoodIcon type={ing.food_type} size={15} />
+                          {ing.food_type}
+                        </span>
                         <span className="badge badge-ochre">{ing.group_key}</span>
                         <span className={`badge ${ing.unlocked ? "badge-moss" : ""}`}>
                           {ing.unlocked ? "Terbuka" : "Belum"}

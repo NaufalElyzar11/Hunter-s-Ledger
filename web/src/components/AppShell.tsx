@@ -6,14 +6,16 @@ import type { ControlScheme } from "../lib/api";
 import { CommandSearch } from "./CommandSearch";
 import { MaterialDrawer } from "./MaterialDrawer";
 
+type NavKey = "home" | "crafting" | "builds" | "monsters" | "menu";
+
 // Each main destination owns a group of routes so detail pages keep their parent menu highlighted.
 const NAV_ITEMS = [
-  { to: "/", label: "Beranda", shortLabel: "Beranda", prefixes: [] as string[], mobile: true },
-  { to: "/crafting", label: "Crafting", shortLabel: "Crafting", prefixes: ["/crafting", "/items", "/charms", "/weapons", "/armors"], mobile: true },
-  { to: "/builds", label: "Build & Progresi", shortLabel: "Build", prefixes: ["/builds", "/decorations", "/calculator"], mobile: true },
-  { to: "/playbook", label: "Playbook", shortLabel: "Playbook", prefixes: ["/playbook"], mobile: false },
-  { to: "/unlocks", label: "Unlocks & Canteen", shortLabel: "Unlocks", prefixes: ["/unlocks", "/canteen"], mobile: false },
-  { to: "/monsters", label: "Monster & GL", shortLabel: "Monster", prefixes: ["/monsters", "/guiding-lands"], mobile: true },
+  { key: "home" as NavKey, to: "/", label: "Beranda", shortLabel: "Beranda", prefixes: [] as string[], mobile: true },
+  { key: "crafting" as NavKey, to: "/crafting", label: "Crafting", shortLabel: "Crafting", prefixes: ["/crafting", "/items", "/charms", "/weapons", "/armors"], mobile: true },
+  { key: "builds" as NavKey, to: "/builds", label: "Build & Progresi", shortLabel: "Build", prefixes: ["/builds", "/decorations", "/calculator"], mobile: true },
+  { key: "builds" as NavKey, to: "/playbook", label: "Playbook", shortLabel: "Playbook", prefixes: ["/playbook"], mobile: false },
+  { key: "menu" as NavKey, to: "/unlocks", label: "Unlocks & Canteen", shortLabel: "Unlocks", prefixes: ["/unlocks", "/canteen"], mobile: false },
+  { key: "monsters" as NavKey, to: "/monsters", label: "Monster & GL", shortLabel: "Monster", prefixes: ["/monsters", "/guiding-lands"], mobile: true },
 ];
 
 // Destinations that live behind the mobile "Menu" button (bottom nav keeps 4 + Menu).
@@ -28,8 +30,65 @@ function isNavActive(pathname: string, item: { to: string; prefixes: string[] })
   return item.prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+/** Crisp monochrome domain glyphs for mobile bottom navigation; inherits active brass or inactive bone ink. */
+function NavGlyph({ name }: { name: NavKey }) {
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className: "mobile-nav-icon",
+    "aria-hidden": true as const,
+  };
+  switch (name) {
+    case "home":
+      return (
+        <svg {...common}>
+          <path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z" />
+          <path d="M5 17h13" />
+          <path d="M9 8h5M9 12h4" />
+        </svg>
+      );
+    case "crafting":
+      return (
+        <svg {...common}>
+          <path d="M4 10h16l-2 4H6l-2-4Z" />
+          <path d="M8 14v5h8v-5" />
+          <path d="M9 6h6l1 4H8l1-4Z" />
+        </svg>
+      );
+    case "builds":
+      return (
+        <svg {...common}>
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z" />
+          <path d="M12 8v7M9 11h6" />
+        </svg>
+      );
+    case "monsters":
+      return (
+        <svg {...common}>
+          <path d="M5 6l4 3 3-3 3 3 4-3-1 9-6 5-6-5-1-9Z" />
+          <path d="M9.5 12.5l1.5 1.5M14.5 12.5L13 14" />
+        </svg>
+      );
+    case "menu":
+    default:
+      return (
+        <svg {...common}>
+          <path d="M4 7h16M4 12h16M4 17h10" />
+        </svg>
+      );
+  }
+}
+
+const SCHEME_SHORT: Record<ControlScheme, string> = { xbox: "Xbox", ps: "PS", pc: "PC" };
+
 export function AppShell({ children }: { children: ReactNode }) {
-  const { profile, updateControlScheme, setSearchOpen, toastMessage } = useLedger();
+  const { profile, updateControlScheme, setSearchOpen, toastMessage, wishlistCount } = useLedger();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -65,6 +124,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav className="desktop-nav" aria-label="Navigasi Utama">
             {NAV_ITEMS.map((item) => {
               const active = isNavActive(pathname, item);
+              const showCount = item.to === "/" && wishlistCount > 0;
               return (
                 <Link
                   key={item.to}
@@ -76,6 +136,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <span className="nav-label-short" aria-hidden="true">
                     {item.shortLabel}
                   </span>
+                  {showCount ? (
+                    <span className="nav-count mono" aria-label={`${wishlistCount} target wishlist`}>
+                      {wishlistCount}
+                    </span>
+                  ) : null}
                 </Link>
               );
             })}
@@ -95,18 +160,25 @@ export function AppShell({ children }: { children: ReactNode }) {
             <label className="sr-only" htmlFor="control-scheme-select">
               Format tombol kontrol
             </label>
-            <select
-              id="control-scheme-select"
-              className="field-select mono"
-              style={{ width: "auto", minWidth: "82px", padding: "0 0.6rem" }}
-              value={profile.control_scheme}
-              onChange={(e) => updateControlScheme(e.target.value as ControlScheme)}
-              aria-label="Format tombol kontrol"
-            >
-              <option value="xbox">Xbox</option>
-              <option value="ps">PS</option>
-              <option value="pc">PC</option>
-            </select>
+            <div className="select-wrap">
+              <span className="field-select mono control-select-display" aria-hidden="true">
+                <span>{SCHEME_SHORT[profile.control_scheme] ?? "Xbox"}</span>
+                <svg className="select-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2.5 4.25L6 7.75L9.5 4.25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <select
+                id="control-scheme-select"
+                className="select-native mono"
+                value={profile.control_scheme}
+                onChange={(e) => updateControlScheme(e.target.value as ControlScheme)}
+                aria-label="Format tombol kontrol"
+              >
+                <option value="xbox">Xbox</option>
+                <option value="ps">PS</option>
+                <option value="pc">PC</option>
+              </select>
+            </div>
           </div>
         </div>
       </header>
@@ -120,6 +192,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="mobile-bottom-nav" aria-label="Navigasi Mobile">
         {NAV_ITEMS.filter((item) => item.mobile).map((item) => {
           const active = isNavActive(pathname, item);
+          const showCount = item.to === "/" && wishlistCount > 0;
           return (
             <Link
               key={item.to}
@@ -127,7 +200,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               className={`mobile-nav-item ${active ? "active" : ""}`}
               aria-current={active ? "page" : undefined}
             >
-              {item.shortLabel}
+              <NavGlyph name={item.key} />
+              <span>{item.shortLabel}</span>
+              {showCount ? (
+                <span className="mobile-nav-count mono" aria-label={`${wishlistCount} target wishlist`}>
+                  {wishlistCount}
+                </span>
+              ) : null}
             </Link>
           );
         })}
@@ -139,7 +218,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           aria-controls="mobile-menu-sheet"
           onClick={() => setMenuOpen((o) => !o)}
         >
-          Menu
+          <NavGlyph name="menu" />
+          <span>Menu</span>
         </button>
       </nav>
 

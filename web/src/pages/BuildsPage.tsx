@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
 import { AmmoTable, COATING_LABEL, ammoName, recoilLabel, reloadLabel } from "../components/AmmoTable";
 import { ArmorIcon, DecorationIcon, MonsterIcon, WeaponIcon } from "../components/GameIcon";
+import { SharpnessBar } from "../components/SharpnessBar";
 
 const PART_LABEL: Record<string, string> = {
   head: "Kepala",
@@ -36,6 +37,8 @@ function BuildCard({
   stageLabel,
   contextLabel,
   focused,
+  inWishlist,
+  justSaved,
   onWishlist,
   busy,
 }: {
@@ -44,6 +47,8 @@ function BuildCard({
   stageLabel: (k: string) => string;
   contextLabel: (k: string) => string;
   focused: boolean;
+  inWishlist: boolean;
+  justSaved: boolean;
   onWishlist: (b: BuildDetail) => void;
   busy: boolean;
 }) {
@@ -83,6 +88,11 @@ function BuildCard({
               <span className="step-detail" style={{ display: "block" }}>
                 {weaponStats(build.weapon)}
               </span>
+              {!build.weapon.ranged && build.weapon.sharpness ? (
+                <div style={{ marginTop: "0.25rem" }}>
+                  <SharpnessBar sharpness={build.weapon.sharpness} compact />
+                </div>
+              ) : null}
             </div>
           </div>
           {build.focus_ammo && build.weapon.ranged ? (
@@ -239,8 +249,9 @@ function BuildCard({
       </div>
 
       <div className="row-wrap">
+        {inWishlist ? <span className="in-wishlist-pill">Gear di Wishlist ✓</span> : null}
         <button type="button" className="btn btn-primary" onClick={() => onWishlist(build)} disabled={busy}>
-          {busy ? "Menambahkan..." : "Jadikan Target Build"}
+          {busy ? "Menambahkan..." : justSaved ? "Tersimpan ✓" : inWishlist ? "Perbarui Target Build" : "Jadikan Target Build"}
         </button>
         <Link to={`/calculator?build=${encodeURIComponent(build.id)}`} className="btn">
           Hitung Affinity
@@ -252,12 +263,19 @@ function BuildCard({
 }
 
 export function BuildsPage() {
-  const { showToast, bumpWishlist } = useLedger();
+  const { showToast, bumpWishlist, hasWishlistTarget } = useLedger();
   const [searchParams, setSearchParams] = useSearchParams();
   const [catalog, setCatalog] = useState<BuildCatalogResponse | null>(null);
   const [list, setList] = useState<BuildListResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!savedId) return;
+    const t = window.setTimeout(() => setSavedId(null), 1800);
+    return () => window.clearTimeout(t);
+  }, [savedId]);
   const [mode, setMode] = useState<DecoMode>("meta");
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -347,6 +365,7 @@ export function BuildsPage() {
     setBusyId(b.id);
     try {
       const res = await api.addBuildToWishlist(b.id);
+      setSavedId(b.id);
       bumpWishlist();
       showToast(`${b.title}: ${res.added.length} target masuk Wishlist.`);
     } catch (err) {
@@ -515,18 +534,25 @@ export function BuildsPage() {
             />
           ) : (
             <section className="stack-md" aria-label="Daftar build">
-              {list.builds.map((b) => (
-                <BuildCard
-                  key={b.id}
-                  build={b}
-                  mode={mode}
-                  stageLabel={stageLabel}
-                  contextLabel={contextLabel}
-                  focused={b.id === focusBuild}
-                  onWishlist={handleWishlist}
-                  busy={busyId === b.id}
-                />
-              ))}
+              {list.builds.map((b) => {
+                const buildSaved =
+                  hasWishlistTarget("weapon", b.weapon.slug) &&
+                  b.armor.every((a) => hasWishlistTarget("armor", a.armor_slug));
+                return (
+                  <BuildCard
+                    key={b.id}
+                    build={b}
+                    mode={mode}
+                    stageLabel={stageLabel}
+                    contextLabel={contextLabel}
+                    focused={b.id === focusBuild}
+                    inWishlist={buildSaved}
+                    justSaved={savedId === b.id}
+                    onWishlist={handleWishlist}
+                    busy={busyId === b.id}
+                  />
+                );
+              })}
             </section>
           )}
 

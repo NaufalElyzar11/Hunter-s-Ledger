@@ -4,16 +4,18 @@ import { api, type WeaponTreeResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { AmmoTable } from "../components/AmmoTable";
-import { ItemIcon, SlotRow, WeaponIcon } from "../components/GameIcon";
+import { ElementIcon, ItemIcon, SlotRow, UiIcon, WeaponIcon } from "../components/GameIcon";
+import { SharpnessBar } from "../components/SharpnessBar";
 
 export function WeaponDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { openMaterialDrawer, bumpWishlist, showToast } = useLedger();
+  const { openMaterialDrawer, bumpWishlist, showToast, hasWishlistTarget } = useLedger();
 
   const [data, setData] = useState<WeaponTreeResponse | null>(null);
   const [fromStep, setFromStep] = useState<number | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
 
   const load = (from?: number) => {
     if (!slug) return;
@@ -31,8 +33,15 @@ export function WeaponDetailPage() {
 
   useEffect(() => {
     setFromStep(undefined);
+    setJustSaved(false);
     load(undefined);
   }, [slug]);
+
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = window.setTimeout(() => setJustSaved(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [justSaved]);
 
   const handleAddWishlist = async () => {
     if (!data) return;
@@ -43,6 +52,7 @@ export function WeaponDetailPage() {
         title: `${data.weapon.name} (${data.weapon.weapon_type})`,
         from_level: data.selected_from_step,
       });
+      setJustSaved(true);
       bumpWishlist();
       showToast(`${data.weapon.name} masuk ke Wishlist.`);
     } catch (err) {
@@ -54,6 +64,7 @@ export function WeaponDetailPage() {
   if (error || !data) return <ErrorState message={error ?? "Senjata tidak ditemukan."} onRetry={() => load(fromStep)} />;
 
   const w = data.weapon;
+  const inWishlist = hasWishlistTarget("weapon", w.slug);
 
   return (
     <div className="stack-lg">
@@ -68,31 +79,52 @@ export function WeaponDetailPage() {
             {w.name}
           </h1>
           <div className="row-wrap mono" style={{ marginTop: "0.5rem", fontSize: "var(--text-sm)" }}>
-            <span className="badge">ATK {w.attack ?? "-"}</span>
-            <span className="badge">Affinity {w.affinity ?? 0}%</span>
+            <span className="badge stat-icon-label">
+              <UiIcon name="attack" size={15} />
+              ATK {w.attack ?? "-"}
+            </span>
+            <span className="badge stat-icon-label">
+              <UiIcon name="affinity" size={15} />
+              Affinity {w.affinity ?? 0}%
+            </span>
             <span className="badge with-icon" style={{ gap: "0.35rem" }}>
               Slots <SlotRow slots={[w.slot_1, w.slot_2, w.slot_3]} size={15} />
             </span>
             {w.element1 ? (
-              <span className="badge badge-ochre">
+              <span className="badge badge-ochre stat-icon-label">
+                <ElementIcon element={w.element1} size={15} />
                 {w.element1} {w.element1_attack ?? ""}
                 {w.element_hidden ? " (Hidden)" : ""}
               </span>
             ) : null}
             {w.shelling ? (
-              <span className="badge badge-accent">
+              <span className="badge badge-accent stat-icon-label">
+                <UiIcon name="shelling" size={15} />
                 Shelling: {w.shelling} Lv {w.shelling_level ?? ""}
               </span>
             ) : null}
-            {w.phial ? <span className="badge">Phial: {w.phial}</span> : null}
-            {w.elderseal ? <span className="badge">Elderseal: {w.elderseal}</span> : null}
+            {w.phial ? (
+              <span className="badge stat-icon-label">
+                <UiIcon name="phials" size={15} />
+                Phial: {w.phial}
+              </span>
+            ) : null}
+            {w.elderseal ? (
+              <span className="badge stat-icon-label">
+                <UiIcon name="elderseal" size={15} />
+                Elderseal: {w.elderseal}
+              </span>
+            ) : null}
             {w.skill_name ? <span className="badge badge-moss">Skill: {w.skill_name}</span> : null}
           </div>
         </div>
 
-        <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
-          + Masukkan ke Wishlist
-        </button>
+        <div className="row-wrap" style={{ gap: "0.5rem" }}>
+          {inWishlist ? <span className="in-wishlist-pill">Di Wishlist ✓</span> : null}
+          <button type="button" className="btn btn-primary" onClick={handleAddWishlist}>
+            {justSaved ? "Tersimpan ✓" : inWishlist ? "+ Tambah Lagi" : "+ Masukkan ke Wishlist"}
+          </button>
+        </div>
       </section>
 
       {data.steps.length > 1 ? (
@@ -124,6 +156,14 @@ export function WeaponDetailPage() {
         <section className="paper-card stack-sm" aria-labelledby="ranged-title">
           <h2 id="ranged-title">{data.ranged.kind === "bow" ? "Coating" : "Tabel Ammo"}</h2>
           <AmmoTable ranged={data.ranged} />
+        </section>
+      ) : data.sharpness.length > 0 ? (
+        <section className="paper-card stack-sm" aria-labelledby="sharpness-title">
+          <h2 id="sharpness-title" className="with-icon" style={{ gap: "0.5rem" }}>
+            <UiIcon name="whetstone" size={22} />
+            Ketajaman (Sharpness)
+          </h2>
+          <SharpnessBar sharpness={data.sharpness[0]} />
         </section>
       ) : null}
 

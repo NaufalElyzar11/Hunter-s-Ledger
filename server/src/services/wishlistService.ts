@@ -1,6 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { getCharmTree, getWeaponTree, getArmorDetail } from "./craftingService.js";
 import { getCompactSourceHint } from "./farmingAdvisor.js";
+import { resolveMonsterAura, type MonsterAura } from "./monsterAura.js";
 
 export type WishlistTargetType = "charm" | "weapon" | "armor" | "item";
 
@@ -40,6 +41,7 @@ export interface HuntSessionGroup {
   detail: string;
   /** Set for monster_hunt groups so the UI can show the monster's portrait. */
   monster_slug?: string;
+  monster_aura?: MonsterAura;
   materials: Array<{
     item_id: number;
     item_slug: string;
@@ -118,6 +120,7 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
   group_title: string;
   detail: string;
   monster_slug?: string;
+  monster_aura?: MonsterAura;
 } {
   const glGather = gameDb
     .prepare("SELECT region, node_type FROM guides.gl_gathering WHERE item_id = ?")
@@ -158,10 +161,18 @@ function classifyMaterialSession(gameDb: DatabaseSync, itemId: number): {
       };
     }
 
+    const ailments = gameDb
+      .prepare(
+        `SELECT fireblight, waterblight, thunderblight, iceblight, dragonblight, blastblight, poison, effluvia
+         FROM monster_ailments WHERE monster_id = ?`
+      )
+      .get(topReward.monster_id) as Record<string, number | string | null> | undefined;
+
     return {
       key: `hunt:${topReward.rank}:${topReward.monster_name}`,
       group_type: "monster_hunt",
       monster_slug: topReward.monster_slug,
+      monster_aura: resolveMonsterAura(topReward.monster_slug, ailments),
       group_title: `Hunt ${topReward.rank}: ${topReward.monster_name}`,
       detail: `Peluang terbaik ${topReward.percentage}% (${topReward.condition}).`,
     };
@@ -251,6 +262,7 @@ export function getWishlistSummary(gameDb: DatabaseSync, userDb: DatabaseSync) {
         group_title: cls.group_title,
         detail: cls.detail,
         ...(cls.monster_slug ? { monster_slug: cls.monster_slug } : {}),
+        ...(cls.monster_aura ? { monster_aura: cls.monster_aura } : {}),
         materials: [entry],
       });
     }

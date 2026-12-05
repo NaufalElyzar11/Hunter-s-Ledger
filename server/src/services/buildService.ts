@@ -156,6 +156,20 @@ function hydrateBuild(gameDb: DatabaseSync, row: BuildRow, toolChains: Map<strin
         kinsect_bonus: string | null;
       }
     | undefined;
+  const sharpness = gameDb
+    .prepare("SELECT maxed, red, orange, yellow, green, blue, white, purple FROM weapon_sharpness WHERE weapon_id = ? LIMIT 1")
+    .get(row.weapon_id) as
+    | {
+        maxed: number;
+        red: number;
+        orange: number;
+        yellow: number;
+        green: number;
+        blue: number;
+        white: number;
+        purple: number;
+      }
+    | undefined;
   const archetype = row.archetype_id
     ? (gameDb.prepare("SELECT id, name FROM guides.pb_archetypes WHERE id = ?").get(row.archetype_id) as
         | { id: string; name: string }
@@ -192,6 +206,7 @@ function hydrateBuild(gameDb: DatabaseSync, row: BuildRow, toolChains: Map<strin
       phial: weapon?.phial || null,
       shelling: weapon?.shelling ? `${weapon.shelling} ${weapon.shelling_level ?? ""}`.trim() : null,
       kinsect_bonus: weapon?.kinsect_bonus || null,
+      sharpness: sharpness ?? null,
       ranged: getRangedProfile(gameDb, row.weapon_id),
     },
     focus_ammo: row.focus_ammo ? { ammo: row.focus_ammo, level: row.focus_ammo_level ?? 1 } : null,

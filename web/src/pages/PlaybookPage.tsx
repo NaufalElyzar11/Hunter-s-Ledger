@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, type ComboStep, type PlaybookIndexResponse, type PlaybookResponse } from "../lib/api";
+import { api, type ComboStep, type ControlScheme, type PlaybookIndexResponse, type PlaybookResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { WeaponIcon } from "../components/GameIcon";
@@ -27,12 +27,35 @@ const SITUATION_LABEL: Record<string, string> = {
 };
 const SCHEME_LABEL: Record<string, string> = { xbox: "Xbox", ps: "PlayStation", pc: "Keyboard + Mouse" };
 
+const XBOX_TOKEN_CLASS: Record<string, string> = {
+  T: "keycap-xbox-y",
+  C: "keycap-xbox-b",
+  S: "keycap-xbox-x",
+  X: "keycap-xbox-a",
+};
+
+const PS_TOKEN_CLASS: Record<string, string> = {
+  T: "keycap-ps keycap-ps-tri",
+  C: "keycap-ps keycap-ps-cir",
+  S: "keycap-ps keycap-ps-sq",
+  X: "keycap-ps keycap-ps-x",
+};
+
+function keycapClass(scheme: ControlScheme, token: string): string {
+  if (scheme === "xbox" && XBOX_TOKEN_CLASS[token]) return `keycap ${XBOX_TOKEN_CLASS[token]}`;
+  if (scheme === "ps" && PS_TOKEN_CLASS[token]) return `keycap ${PS_TOKEN_CLASS[token]}`;
+  if (scheme === "pc") return "keycap keycap-pc";
+  return "keycap";
+}
+
 function StepInput({
   step,
   tokenMap,
+  scheme,
 }: {
   step: ComboStep;
   tokenMap: Map<string, string>;
+  scheme: ControlScheme;
 }) {
   const prefix = step.mode === "hold" ? "Tahan " : step.mode === "release" ? "Lepas " : "";
   return (
@@ -41,7 +64,7 @@ function StepInput({
       {step.tokens.map((t, i) => (
         <span key={`${t}-${i}`}>
           {i > 0 ? <span className="combo-plus"> + </span> : null}
-          <kbd className="keycap">{tokenMap.get(t) ?? t}</kbd>
+          <kbd className={keycapClass(scheme, t)}>{tokenMap.get(t) ?? t}</kbd>
         </span>
       ))}
     </span>
@@ -259,7 +282,7 @@ function PlaybookDetail({ weapon }: { weapon: string }) {
                     <ol className="combo-steps">
                       {c.steps.map((s, i) => (
                         <li key={`${s.move}-${i}`}>
-                          <StepInput step={s} tokenMap={tokenMap} />
+                          <StepInput step={s} tokenMap={tokenMap} scheme={scheme} />
                           <span className="combo-move">{s.move}</span>
                         </li>
                       ))}
