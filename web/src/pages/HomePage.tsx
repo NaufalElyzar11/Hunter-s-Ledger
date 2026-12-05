@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { api, type WishlistSummaryResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
@@ -9,10 +9,11 @@ import { ItemIcon, MonsterIcon, MonsterPortrait, RegionIcon } from "../component
 import { loadImageManifest } from "../lib/images";
 
 /** Same monster all day, a new one tomorrow: picks among large monsters that have a portrait. */
-function useFeaturedMonster(preferred: { slug: string; name: string } | null) {
+function useFeaturedMonster(preferred: { slug: string; name: string } | null, ready: boolean) {
   const [daily, setDaily] = useState<{ slug: string; name: string } | null>(null);
+  const preferredSlug = preferred?.slug ?? null;
   useEffect(() => {
-    if (preferred) return;
+    if (!ready || preferredSlug) return;
     let alive = true;
     Promise.all([api.browseMonsters("large", ""), loadImageManifest()])
       .then(([res, m]) => {
@@ -26,7 +27,7 @@ function useFeaturedMonster(preferred: { slug: string; name: string } | null) {
     return () => {
       alive = false;
     };
-  }, [preferred]);
+  }, [preferredSlug, ready]);
   return preferred ?? daily;
 }
 
@@ -106,7 +107,7 @@ export function HomePage() {
   const targetMonster = targetGroup?.monster_slug
     ? { slug: targetGroup.monster_slug, name: targetGroup.group_title.replace(/^Hunt (LR|HR|MR): /, "") }
     : null;
-  const featured = useFeaturedMonster(targetMonster);
+  const featured = useFeaturedMonster(targetMonster, !loading);
 
   const lanInterfaces =
     health?.lan_interfaces ?? (health?.lan_urls ?? []).map((url) => ({ url, name: "", virtual: false }));
@@ -155,15 +156,19 @@ export function HomePage() {
           </form>
         </div>
         <div className="hero-figure">
-          <MonsterPortrait slug={featured?.slug ?? null} name={featured?.name ?? "Monster"} size={250} />
           {featured ? (
-            <p className="hero-caption">
-              {targetMonster ? "Target buruan berikutnya" : "Monster hari ini"}
-              <Link to={`/monsters/${featured.slug}`} style={{ textDecoration: "none" }}>
-                <strong>{featured.name}</strong>
-              </Link>
-            </p>
-          ) : null}
+            <>
+              <MonsterPortrait key={featured.slug} slug={featured.slug} name={featured.name} size={250} />
+              <p className="hero-caption">
+                {targetMonster ? "Target buruan berikutnya" : "Monster hari ini"}
+                <Link to={`/monsters/${featured.slug}`} style={{ textDecoration: "none" }}>
+                  <strong>{featured.name}</strong>
+                </Link>
+              </p>
+            </>
+          ) : (
+            <div className="monster-portrait" style={{ "--portrait-size": "250px" } as CSSProperties} aria-hidden="true" />
+          )}
         </div>
       </section>
 

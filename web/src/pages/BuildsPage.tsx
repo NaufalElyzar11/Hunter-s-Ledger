@@ -5,7 +5,7 @@ import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
 import { BUILD_TABS, SectionTabs } from "../components/SectionTabs";
 import { AmmoTable, COATING_LABEL, ammoName, recoilLabel, reloadLabel } from "../components/AmmoTable";
-import { ArmorIcon, DecorationIcon, WeaponIcon } from "../components/GameIcon";
+import { ArmorIcon, DecorationIcon, MonsterIcon, WeaponIcon } from "../components/GameIcon";
 
 const PART_LABEL: Record<string, string> = {
   head: "Kepala",
@@ -542,7 +542,8 @@ export function BuildsPage() {
                   <div className="row-wrap" style={{ gap: "0.4rem" }}>
                     {m.monsters.map((mon) =>
                       mon.slug ? (
-                        <Link key={mon.name} to={`/monsters/${mon.slug}`} className="chip-button">
+                        <Link key={mon.name} to={`/monsters/${mon.slug}`} className="chip-button monster-chip">
+                          <MonsterIcon slug={mon.slug} size={26} />
                           {mon.name}
                         </Link>
                       ) : (
@@ -555,8 +556,13 @@ export function BuildsPage() {
                   <ul className="deco-list">
                     {m.decorations.map((d) => (
                       <li key={d.deco_slug}>
-                        <span className="slot-pill mono">{d.slot}</span>
-                        <span>{d.deco_name}</span>
+                        <span className="deco-slot" aria-label={`Slot Lv ${d.slot}`}>
+                          <DecorationIcon slot={d.slot} size={20} />
+                          <span className="mono">{d.slot}</span>
+                        </span>
+                        <Link to={`/decorations?deco=${encodeURIComponent(d.deco_slug)}`} className="link-button">
+                          {d.deco_name}
+                        </Link>
                         <span className="mono step-detail">x{d.count}</span>
                       </li>
                     ))}

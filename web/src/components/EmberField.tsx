@@ -48,6 +48,7 @@ export function EmberField({ density = 1, className = "" }: { density?: number; 
     let dpr = 1;
     let embers: Ember[] = [];
     let running = false;
+    let inView = false;
     let raf = 0;
     let last = 0;
 
@@ -110,7 +111,7 @@ export function EmberField({ density = 1, className = "" }: { density?: number; 
     };
 
     const start = () => {
-      if (running || document.hidden) return;
+      if (running || document.hidden || !inView) return;
       running = true;
       last = 0;
       raf = requestAnimationFrame(frame);
@@ -123,7 +124,11 @@ export function EmberField({ density = 1, className = "" }: { density?: number; 
     resize();
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
-    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) start();
+      else stop();
+    });
     io.observe(canvas);
     const onVis = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVis);

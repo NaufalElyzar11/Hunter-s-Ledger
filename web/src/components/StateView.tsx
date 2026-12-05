@@ -40,7 +40,7 @@ export function ErrorState({
 }) {
   return (
     <div className="state-box state-box-error" role="alert">
-      <h3 style={{ color: "var(--accent-guild)" }}>{title}</h3>
+      <h3 style={{ color: "var(--tone-ember)" }}>{title}</h3>
       <p style={{ color: "var(--ink-primary)" }}>{message}</p>
       {onRetry ? (
         <button type="button" className="btn btn-primary" onClick={onRetry}>

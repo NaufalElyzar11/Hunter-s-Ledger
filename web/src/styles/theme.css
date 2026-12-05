@@ -213,6 +213,21 @@ a:hover {
   border-left: 3px solid var(--accent-guild);
 }
 
+/* Skipped or already-owned steps: dim the container instead of lowering text opacity below WCAG AA. */
+.paper-card.is-skipped,
+.inset-panel.is-skipped {
+  background-color: var(--bg-inset);
+  background-image: none;
+  border-style: dashed;
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.paper-card.is-skipped::before,
+.paper-card.is-skipped::after {
+  opacity: 0.25;
+}
+
 /* Buttons: brass plates */
 .btn {
   background-color: var(--bg-raised);
@@ -396,6 +411,16 @@ input[type="checkbox"]:checked::before {
   border-color: var(--accent-deep);
 }
 
+.material-row.is-complete {
+  background-color: var(--tone-moss-tint);
+  border-color: var(--tone-moss);
+}
+
+.material-row.is-complete:hover {
+  background-color: #243829;
+  border-color: var(--tone-moss);
+}
+
 .chip-button {
   background-color: var(--bg-raised);
   text-decoration: none;
@@ -408,12 +433,41 @@ input[type="checkbox"]:checked::before {
   background-color: #33271D;
 }
 
+.skill-chip {
+  background-color: var(--bg-raised);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.skill-chip:hover {
+  background-color: #33271D;
+  border-color: var(--accent-guild);
+  color: var(--accent-bright);
+}
+
+.skill-chip.active {
+  background-image: linear-gradient(180deg, #E6C27A, #B98F45);
+  background-color: var(--accent-guild);
+  border-color: #6E5330;
+  color: #1B140F;
+}
+
+.skill-chip.active:hover {
+  background-image: linear-gradient(180deg, #F0D08E, #C99E52);
+  border-color: #6E5330;
+  color: #1B140F;
+}
+
 .link-button:hover {
   color: var(--accent-bright);
 }
 
 .progress-fill {
   background-image: linear-gradient(90deg, #5E9A5E, var(--tone-moss));
+}
+
+.progress-fill.is-over {
+  background-color: var(--tone-ember);
+  background-image: linear-gradient(90deg, #C85B40, var(--tone-ember));
 }
 
 /* Errors and warnings use ember, never the brass accent. */
@@ -515,13 +569,13 @@ input[type="checkbox"]:checked::before {
   align-items: center;
   gap: 0.6rem;
   background-color: var(--bg-raised);
-  border-color: var(--border-subtle);
+  border-color: var(--border-strong);
   transition: border-color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
 }
 
 .weapon-pick:hover:not(:disabled) {
   background-color: #33271D;
-  border-color: var(--accent-deep);
+  border-color: var(--accent-guild);
   transform: translateY(-2px);
 }
 
@@ -581,4 +635,22 @@ input[type="checkbox"]:checked::before {
   background-color: var(--accent-guild);
   border-color: var(--accent-deep);
   color: #1B140F;
+}
+
+/* Focused build card and playbook tile hover aligned with the dark brass layer */
+.build-card-focused {
+  border-color: var(--accent-guild);
+  box-shadow: inset 0 0 0 1px var(--accent-guild), var(--shadow-panel);
+}
+
+a.playbook-tile:hover {
+  border-color: var(--accent-deep);
+}
+
+@media (max-width: 1023px) {
+  .calc-mini {
+    background-color: var(--bg-raised);
+    border-color: var(--accent-deep);
+    box-shadow: var(--shadow-floating);
+  }
 }

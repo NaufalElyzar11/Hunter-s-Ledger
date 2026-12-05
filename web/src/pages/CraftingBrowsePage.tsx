@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateView";
-import { ArmorIcon, ElementIcon, ItemIcon, WeaponIcon } from "../components/GameIcon";
+import { ArmorIcon, ElementIcon, ItemIcon, SlotRow, WeaponIcon } from "../components/GameIcon";
 
 type BrowseTab = "materials" | "charms" | "weapons" | "armors";
 
@@ -302,9 +302,11 @@ export function CraftingBrowsePage() {
                 <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
                   {String(a.skills_summary || "Lihat resep crafting & slot dekorasi")}
                 </div>
-                <div className="mono" style={{ fontSize: "var(--text-xs)" }}>
-                  Slots: [{String(a.slot_1 || "-")}/{String(a.slot_2 || "-")}/{String(a.slot_3 || "-")}] · Def{" "}
-                  {String(a.defense_base ?? "-")}
+                <div className="row-wrap mono" style={{ fontSize: "var(--text-xs)", gap: "0.4rem" }}>
+                  <span className="with-icon" style={{ gap: "0.3rem" }}>
+                    Slots <SlotRow slots={[Number(a.slot_1) || 0, Number(a.slot_2) || 0, Number(a.slot_3) || 0]} size={14} />
+                  </span>
+                  <span>· Def {String(a.defense_base ?? "-")}</span>
                 </div>
               </Link>
             ))}

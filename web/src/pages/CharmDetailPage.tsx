@@ -163,14 +163,14 @@ export function CharmDetailPage() {
               >
                 <span className="with-icon" style={{ minWidth: 0 }}>
                   <ItemIcon slug={m.item_slug} size={34} />
-                  <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
-                    {m.item_name}
-                  </div>
-                  <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
-                    {m.source_hint} · Dipakai di Lv {m.needed_at_levels.join(", ")}
-                  </div>
-                  </div>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: "block", fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
+                      {m.item_name}
+                    </span>
+                    <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                      {m.source_hint} · Dipakai di Lv {m.needed_at_levels.join(", ")}
+                    </span>
+                  </span>
                 </span>
                 <span className="badge badge-ochre mono">x{m.total_quantity}</span>
               </button>
@@ -182,8 +182,8 @@ export function CharmDetailPage() {
           {data.levels.map((lv) => (
             <div
               key={lv.id}
-              className="paper-card stack-sm"
-              style={!lv.in_selected_range ? { opacity: 0.65 } : { borderColor: "var(--border-strong)" }}
+              className={`paper-card stack-sm ${!lv.in_selected_range ? "is-skipped" : ""}`}
+              style={lv.in_selected_range ? { borderColor: "var(--border-strong)" } : undefined}
             >
               <div className="row-wrap" style={{ justifyContent: "space-between" }}>
                 <div className="row-wrap">
@@ -214,12 +214,14 @@ export function CharmDetailPage() {
                   >
                     <span className="with-icon" style={{ minWidth: 0 }}>
                       <ItemIcon slug={m.item_slug} size={34} />
-                      <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
-                        {m.item_name}
-                      </div>
-                      <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                      </div>
+                      <span style={{ minWidth: 0 }}>
+                        <span style={{ display: "block", fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
+                          {m.item_name}
+                        </span>
+                        <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                          {m.source_hint}
+                        </span>
+                      </span>
                     </span>
                     <span className="badge mono">x{m.quantity}</span>
                   </button>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, type SearchHit } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
-import { ArmorIcon, ItemIcon, MonsterIcon, RegionIcon, UiIcon, WeaponIcon } from "./GameIcon";
+import { ArmorIcon, DecorationIcon, ItemIcon, MonsterIcon, RegionIcon, UiIcon, WeaponIcon } from "./GameIcon";
 
 const FILTER_TABS = [
   { id: "", label: "Semua" },
@@ -82,10 +82,33 @@ function HitIcon({ hit }: { hit: SearchHit }) {
       return <WeaponIcon type={/^Weapon - ([a-z-]+)/.exec(hit.subtitle)?.[1] ?? ""} size={34} />;
     case "armor":
       return <ArmorIcon part={/^Armor \((\w+)\)/.exec(hit.subtitle)?.[1] ?? ""} size={34} />;
-    case "decoration":
+    case "decoration": {
+      const slot = Number(/slot\s+(\d)/i.exec(hit.subtitle)?.[1]) || 2;
       return (
         <span className="gi-socket" style={{ "--gi-size": "34px" } as React.CSSProperties} aria-hidden="true">
-          <UiIcon name="decoration_2" size={22} />
+          <DecorationIcon slot={slot} size={22} />
+        </span>
+      );
+    }
+    case "tool":
+      return <ArmorIcon part="mantle" size={34} />;
+    case "unlock":
+      if (hit.slug.startsWith("tool-")) return <ArmorIcon part="mantle" size={34} />;
+      return (
+        <span className="gi-socket" style={{ "--gi-size": "34px" } as React.CSSProperties} aria-hidden="true">
+          <UiIcon name="camp" size={20} />
+        </span>
+      );
+    case "canteen_skill":
+      return (
+        <span className="gi-socket" style={{ "--gi-size": "34px" } as React.CSSProperties} aria-hidden="true">
+          <UiIcon name="armor_skill" size={20} />
+        </span>
+      );
+    case "canteen_ingredient":
+      return (
+        <span className="gi-socket" style={{ "--gi-size": "34px" } as React.CSSProperties} aria-hidden="true">
+          <UiIcon name="crafting" size={20} />
         </span>
       );
     default:
@@ -290,7 +313,7 @@ export function CommandSearch() {
           {loading ? (
             <p style={{ padding: "1rem 0", color: "var(--ink-secondary)" }}>Mencari di indeks SQLite lokal...</p>
           ) : error ? (
-            <p role="alert" style={{ padding: "1rem 0", color: "var(--accent-guild)" }}>
+            <p role="alert" style={{ padding: "1rem 0", color: "var(--tone-ember)" }}>
               Pencarian gagal: {error}
             </p>
           ) : displayedList.length === 0 ? (

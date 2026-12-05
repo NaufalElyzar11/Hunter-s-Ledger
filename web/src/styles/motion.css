@@ -137,6 +137,19 @@
   animation: portrait-reveal 900ms var(--ease-out) both;
 }
 
+.monster-portrait.is-paused .monster-portrait-halo,
+.monster-portrait.is-paused .monster-portrait-halo::after,
+.monster-portrait.is-paused .monster-portrait-art {
+  animation-play-state: paused;
+}
+
+.slot-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  vertical-align: middle;
+}
+
 .monster-portrait-fallback {
   display: grid;
   place-items: center;

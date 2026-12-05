@@ -17,11 +17,17 @@ let pending: Promise<ImageManifest> | null = null;
 export function loadImageManifest(): Promise<ImageManifest> {
   if (resolved) return Promise.resolve(resolved);
   pending ??= fetch("/img/manifest.json")
-    .then((r) => (r.ok ? (r.json() as Promise<ImageManifest>) : EMPTY))
-    .catch(() => EMPTY)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json() as Promise<ImageManifest>;
+    })
     .then((m) => {
       resolved = m;
       return m;
+    })
+    .catch(() => {
+      pending = null;
+      return EMPTY;
     });
   return pending;
 }

@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, type ArmorDetailResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
-import { ArmorIcon, ItemIcon } from "../components/GameIcon";
+import { ArmorIcon, ItemIcon, SlotRow } from "../components/GameIcon";
 
 export function ArmorDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -64,8 +64,8 @@ export function ArmorDetailPage() {
             <span className="badge">
               Def {a.defense_base ?? "-"} (Max {a.defense_max ?? "-"})
             </span>
-            <span className="badge badge-ochre">
-              Slots [{a.slot_1 || "-"}/{a.slot_2 || "-"}/{a.slot_3 || "-"}]
+            <span className="badge badge-ochre with-icon" style={{ gap: "0.35rem" }}>
+              Slots <SlotRow slots={[a.slot_1, a.slot_2, a.slot_3]} size={15} />
             </span>
             {data.skills.map((s) => (
               <span key={s.skill_name} className="badge badge-moss">
@@ -95,12 +95,14 @@ export function ArmorDetailPage() {
             >
               <span className="with-icon" style={{ minWidth: 0 }}>
                 <ItemIcon slug={m.item_slug} size={34} />
-                <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
-                  {m.item_name}
-                </div>
-                <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                </div>
+                <span style={{ minWidth: 0 }}>
+                  <span style={{ display: "block", fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
+                    {m.item_name}
+                  </span>
+                  <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                    {m.source_hint}
+                  </span>
+                </span>
               </span>
               <span className="badge badge-ochre mono">x{m.quantity}</span>
             </button>
@@ -133,8 +135,8 @@ export function ArmorDetailPage() {
                   }}
                 >
                   <span style={{ fontWeight: 700, color: "var(--accent-guild)" }}>{p.name}</span>
-                  <span className="badge mono">
-                    {p.armor_type} [{p.slot_1 || "-"}/{p.slot_2 || "-"}/{p.slot_3 || "-"}]
+                  <span className="badge mono with-icon" style={{ gap: "0.35rem" }}>
+                    {p.armor_type} <SlotRow slots={[p.slot_1, p.slot_2, p.slot_3]} size={14} />
                   </span>
                 </Link>
               ))}

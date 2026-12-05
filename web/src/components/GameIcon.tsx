@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { imgUrl, useImages } from "../lib/images";
 import { usePrefersReducedMotion } from "../lib/motion";
 import { EmberField } from "./EmberField";
@@ -94,6 +94,25 @@ export function SlotIcon({ level, size = 18 }: { level: number; size?: number })
   return <UiIcon name={level > 0 ? `slot_${Math.min(4, level)}_empty` : "slot_none"} size={size} />;
 }
 
+/** Decoration slot triplet using game icons, with a readable label for screen readers. */
+export function SlotRow({
+  slots,
+  size = 16,
+}: {
+  slots: Array<number | null | undefined>;
+  size?: number;
+}) {
+  const levels = slots.map((s) => (typeof s === "number" && s > 0 ? s : 0));
+  const label = `Slots ${levels.map((l) => (l > 0 ? String(l) : "-")).join("/")}`;
+  return (
+    <span className="slot-row" aria-label={label} title={label}>
+      {levels.map((lv, idx) => (
+        <SlotIcon key={idx} level={lv} size={size} />
+      ))}
+    </span>
+  );
+}
+
 export function DecorationIcon({ slot, size = 18 }: { slot: number; size?: number }) {
   return <UiIcon name={`decoration_${Math.min(4, Math.max(1, slot))}`} size={size} />;
 }
@@ -133,10 +152,31 @@ export function MonsterPortrait({
   const m = useImages();
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
   const rel = slug ? m?.monsters[slug] : undefined;
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) {
+      setPaused(false);
+      return;
+    }
+    let inView = true;
+    const sync = () => setPaused(!inView || document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [reduced]);
+
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (reduced || e.pointerType !== "mouse" || !ref.current) return;
+    if (reduced || paused || e.pointerType !== "mouse" || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
@@ -155,7 +195,7 @@ export function MonsterPortrait({
   return (
     <div
       ref={ref}
-      className="monster-portrait"
+      className={`monster-portrait ${paused ? "is-paused" : ""}`}
       style={{ "--portrait-size": `${size}px` } as CSSProperties}
       onPointerMove={onMove}
       onPointerLeave={onLeave}

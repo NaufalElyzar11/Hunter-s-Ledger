@@ -4,7 +4,7 @@ import { api, type WeaponTreeResponse } from "../lib/api";
 import { useLedger } from "../context/LedgerContext";
 import { ErrorState, LoadingState } from "../components/StateView";
 import { AmmoTable } from "../components/AmmoTable";
-import { ItemIcon, WeaponIcon } from "../components/GameIcon";
+import { ItemIcon, SlotRow, WeaponIcon } from "../components/GameIcon";
 
 export function WeaponDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -70,8 +70,8 @@ export function WeaponDetailPage() {
           <div className="row-wrap mono" style={{ marginTop: "0.5rem", fontSize: "var(--text-sm)" }}>
             <span className="badge">ATK {w.attack ?? "-"}</span>
             <span className="badge">Affinity {w.affinity ?? 0}%</span>
-            <span className="badge">
-              Slots [{w.slot_1 || "-"}/{w.slot_2 || "-"}/{w.slot_3 || "-"}]
+            <span className="badge with-icon" style={{ gap: "0.35rem" }}>
+              Slots <SlotRow slots={[w.slot_1, w.slot_2, w.slot_3]} size={15} />
             </span>
             {w.element1 ? (
               <span className="badge badge-ochre">
@@ -145,12 +145,14 @@ export function WeaponDetailPage() {
               >
                 <span className="with-icon" style={{ minWidth: 0 }}>
                   <ItemIcon slug={m.item_slug} size={34} />
-                  <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
-                    {m.item_name}
-                  </div>
-                  <div style={{ fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>{m.source_hint}</div>
-                  </div>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: "block", fontWeight: 700, color: "var(--accent-guild)", textDecoration: "underline" }}>
+                      {m.item_name}
+                    </span>
+                    <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--ink-secondary)" }}>
+                      {m.source_hint}
+                    </span>
+                  </span>
                 </span>
                 <span className="badge badge-ochre mono">x{m.total_quantity}</span>
               </button>
@@ -163,8 +165,8 @@ export function WeaponDetailPage() {
           {data.steps.map((s) => (
             <div
               key={s.id}
-              className="inset-panel stack-sm"
-              style={s.included_in_bom ? { borderColor: "var(--border-strong)" } : { opacity: 0.65 }}
+              className={`inset-panel stack-sm ${!s.included_in_bom ? "is-skipped" : ""}`}
+              style={s.included_in_bom ? { borderColor: "var(--border-strong)" } : undefined}
             >
               <div className="row-wrap" style={{ justifyContent: "space-between" }}>
                 <Link to={`/weapons/${s.slug}`} style={{ fontWeight: 700 }}>
